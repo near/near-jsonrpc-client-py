@@ -372,6 +372,7 @@ if TYPE_CHECKING:
     from .rpc_light_client_next_block_request import RpcLightClientNextBlockRequest
     from .shard_uid import ShardUId
     from .rpc_block_response import RpcBlockResponse
+    from .shard_chunk_endorsements_view import ShardChunkEndorsementsView
     from .rpc_query_request import RpcQueryRequestViewAccountByBlockId
     from .rpc_query_request import RpcQueryRequestViewCodeByBlockId
     from .rpc_query_request import RpcQueryRequestViewStateByBlockId
@@ -2561,6 +2562,7 @@ __all__ = [
     'RpcViewStateResponse',
     'RuntimeConfigView',
     'RuntimeFeesConfigView',
+    'ShardChunkEndorsementsView',
     'ShardId',
     'ShardLayout',
     'ShardLayoutV0',
@@ -3081,6 +3083,7 @@ _CLASS_TO_MODULE = {
     'RpcLightClientNextBlockRequest': 'rpc_light_client_next_block_request',
     'ShardUId': 'shard_uid',
     'RpcBlockResponse': 'rpc_block_response',
+    'ShardChunkEndorsementsView': 'shard_chunk_endorsements_view',
     'RpcQueryRequestViewAccountByBlockId': 'rpc_query_request',
     'RpcQueryRequestViewCodeByBlockId': 'rpc_query_request',
     'RpcQueryRequestViewStateByBlockId': 'rpc_query_request',
