@@ -3,6 +3,7 @@
 from near_jsonrpc_models.current_epoch_validator_info import CurrentEpochValidatorInfo
 from near_jsonrpc_models.near_token import NearToken
 from near_jsonrpc_models.next_epoch_validator_info import NextEpochValidatorInfo
+from near_jsonrpc_models.shard_chunk_endorsements_view import ShardChunkEndorsementsView
 from near_jsonrpc_models.validator_kickout_view import ValidatorKickoutView
 from near_jsonrpc_models.validator_stake_view import ValidatorStakeView
 from pydantic import BaseModel
@@ -13,6 +14,9 @@ from typing import List
 
 
 class RpcValidatorResponse(BaseModel):
+    # Chunk endorsements of each shard so far in the current epoch, summed over the shard's
+    # chunk validators, in shard id order. Empty for a finished epoch.
+    chunk_endorsements_per_shard: List[ShardChunkEndorsementsView] = Field(default_factory=lambda: [ShardChunkEndorsementsView(**item) for item in []])
     # Fishermen for the current epoch
     current_fishermen: List[ValidatorStakeView]
     # Proposals in the current epoch
