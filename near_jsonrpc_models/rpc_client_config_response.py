@@ -180,7 +180,9 @@ class RpcClientConfigResponse(BaseModel):
     # Number of seconds between state requests for view client.
     # Throttling window for state requests (headers and parts).
     state_request_throttle_period: conlist(conint(ge=0, le=18446744073709551615), min_length=2, max_length=2) = None
-    # Maximum number of state requests served per throttle period
+    # Maximum number of state requests admitted per throttle period, per state request server
+    # thread. All the threads share one window, which admits this value times
+    # `state_request_server_threads` requests.
     state_requests_per_throttle_period: conint(ge=0, le=4294967295) = None
     # Options for syncing state.
     state_sync: StateSyncConfig = None
