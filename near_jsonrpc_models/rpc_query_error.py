@@ -4,7 +4,7 @@ from near_jsonrpc_models.block_reference import BlockReference
 from near_jsonrpc_models.crypto_hash import CryptoHash
 from near_jsonrpc_models.function_call_error import FunctionCallError
 from near_jsonrpc_models.global_contract_identifier import GlobalContractIdentifier
-from near_jsonrpc_models.public_key import PublicKey
+from near_jsonrpc_models.public_key_or_handle import PublicKeyOrHandle
 from near_jsonrpc_models.shard_id import ShardId
 from near_jsonrpc_models.tx_execution_error import TxExecutionError
 from pydantic import BaseModel
@@ -97,7 +97,7 @@ class RpcQueryErrorTooLargeContractState(BaseModel):
 class RpcQueryErrorUnknownAccessKeyInfo(BaseModel):
     block_hash: CryptoHash
     block_height: conint(ge=0, le=18446744073709551615)
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
 
 class RpcQueryErrorUnknownAccessKey(BaseModel):
     info: RpcQueryErrorUnknownAccessKeyInfo
@@ -106,7 +106,7 @@ class RpcQueryErrorUnknownAccessKey(BaseModel):
 class RpcQueryErrorUnknownGasKeyInfo(BaseModel):
     block_hash: CryptoHash
     block_height: conint(ge=0, le=18446744073709551615)
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
 
 class RpcQueryErrorUnknownGasKey(BaseModel):
     info: RpcQueryErrorUnknownGasKeyInfo

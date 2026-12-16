@@ -3,8 +3,8 @@ from near_jsonrpc_models.block_id import BlockId
 from near_jsonrpc_models.crypto_hash import CryptoHash
 from near_jsonrpc_models.finality import Finality
 from near_jsonrpc_models.function_args import FunctionArgs
-from near_jsonrpc_models.public_key import PublicKey
 from near_jsonrpc_models.public_key_handle import PublicKeyHandle
+from near_jsonrpc_models.public_key_or_handle import PublicKeyOrHandle
 from near_jsonrpc_models.state_init_view import StateInitView
 from near_jsonrpc_models.store_key import StoreKey
 from near_jsonrpc_models.sync_checkpoint import SyncCheckpoint
@@ -37,7 +37,7 @@ class RpcQueryRequestViewStateByBlockId(BaseModel):
 class RpcQueryRequestViewAccessKeyByBlockId(BaseModel):
     block_id: BlockId
     account_id: AccountId
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
     request_type: Literal['view_access_key']
 
 class RpcQueryRequestViewAccessKeyListByBlockId(BaseModel):
@@ -50,7 +50,7 @@ class RpcQueryRequestViewAccessKeyListByBlockId(BaseModel):
 class RpcQueryRequestViewGasKeyNoncesByBlockId(BaseModel):
     block_id: BlockId
     account_id: AccountId
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
     request_type: Literal['view_gas_key_nonces']
 
 class RpcQueryRequestCallFunctionByBlockId(BaseModel):
@@ -94,7 +94,7 @@ class RpcQueryRequestViewStateByFinality(BaseModel):
 class RpcQueryRequestViewAccessKeyByFinality(BaseModel):
     finality: Finality
     account_id: AccountId
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
     request_type: Literal['view_access_key']
 
 class RpcQueryRequestViewAccessKeyListByFinality(BaseModel):
@@ -107,7 +107,7 @@ class RpcQueryRequestViewAccessKeyListByFinality(BaseModel):
 class RpcQueryRequestViewGasKeyNoncesByFinality(BaseModel):
     finality: Finality
     account_id: AccountId
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
     request_type: Literal['view_gas_key_nonces']
 
 class RpcQueryRequestCallFunctionByFinality(BaseModel):
@@ -151,7 +151,7 @@ class RpcQueryRequestViewStateBySyncCheckpoint(BaseModel):
 class RpcQueryRequestViewAccessKeyBySyncCheckpoint(BaseModel):
     sync_checkpoint: SyncCheckpoint
     account_id: AccountId
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
     request_type: Literal['view_access_key']
 
 class RpcQueryRequestViewAccessKeyListBySyncCheckpoint(BaseModel):
@@ -164,7 +164,7 @@ class RpcQueryRequestViewAccessKeyListBySyncCheckpoint(BaseModel):
 class RpcQueryRequestViewGasKeyNoncesBySyncCheckpoint(BaseModel):
     sync_checkpoint: SyncCheckpoint
     account_id: AccountId
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
     request_type: Literal['view_gas_key_nonces']
 
 class RpcQueryRequestCallFunctionBySyncCheckpoint(BaseModel):
