@@ -1,7 +1,7 @@
 from near_jsonrpc_models.account_id import AccountId
 from near_jsonrpc_models.block_reference import BlockReference
 from near_jsonrpc_models.crypto_hash import CryptoHash
-from near_jsonrpc_models.public_key import PublicKey
+from near_jsonrpc_models.public_key_or_handle import PublicKeyOrHandle
 from pydantic import BaseModel
 from pydantic import RootModel
 from pydantic import conint
@@ -46,7 +46,7 @@ class RpcViewAccessKeyErrorUninitializedAccount(BaseModel):
 class RpcViewAccessKeyErrorUnknownAccessKeyInfo(BaseModel):
     block_hash: CryptoHash
     block_height: conint(ge=0, le=18446744073709551615)
-    public_key: PublicKey
+    public_key: PublicKeyOrHandle
 
 class RpcViewAccessKeyErrorUnknownAccessKey(BaseModel):
     info: RpcViewAccessKeyErrorUnknownAccessKeyInfo

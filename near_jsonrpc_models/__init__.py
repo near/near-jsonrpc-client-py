@@ -54,6 +54,7 @@ if TYPE_CHECKING:
     from .rpc_block_error import RpcBlockErrorInternalErrorInfo
     from .rpc_block_error import RpcBlockErrorInternalError
     from .rpc_block_error import RpcBlockError
+    from .public_key_or_handle import PublicKeyOrHandle
     from .signature import Signature
     from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownBlockInfo
     from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownBlock
@@ -464,6 +465,7 @@ if TYPE_CHECKING:
     from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockError
     from .chunk_distribution_uris import ChunkDistributionUris
     from .validator_stake_view import ValidatorStakeViewValidatorStakeStructVersion
+    from .validator_stake_view import ValidatorStakeViewValidatorStakeStructVersion1
     from .validator_stake_view import ValidatorStakeView
     from .receipt_enum_view import ReceiptEnumViewActionPayload
     from .receipt_enum_view import ReceiptEnumViewAction
@@ -557,6 +559,7 @@ if TYPE_CHECKING:
     from .json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error import JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorError
     from .json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error import JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeError
     from .raw_state_init import RawStateInit
+    from .ml_dsa65public_key_handle import MlDsa65PublicKeyHandle
     from .validator_stake_view_v1 import ValidatorStakeViewV1
     from .rpc_chunk_error import RpcChunkErrorInternalErrorInfo
     from .rpc_chunk_error import RpcChunkErrorInternalError
@@ -1026,6 +1029,7 @@ if TYPE_CHECKING:
     from .direction import Direction
     from .tx_execution_status import TxExecutionStatus
     from .key_handle import KeyHandle
+    from .validator_stake_view_v2 import ValidatorStakeViewV2
     from .json_rpc_request_for_experimental_changes import JsonRpcRequestForExperimentalChanges
     from .json_rpc_request_for_genesis_config import JsonRpcRequestForGenesisConfig
     from .network_info_view import NetworkInfoView
@@ -2071,6 +2075,7 @@ __all__ = [
     'MethodResolveError',
     'MissingTrieValue',
     'MissingTrieValueContext',
+    'MlDsa65PublicKeyHandle',
     'MutableConfigValue',
     'NearGas',
     'NearToken',
@@ -2098,6 +2103,7 @@ __all__ = [
     'ProtocolVersionCheckConfig',
     'PublicKey',
     'PublicKeyHandle',
+    'PublicKeyOrHandle',
     'RangeOfUint64',
     'RawStateInit',
     'ReceiptEnumView',
@@ -2700,7 +2706,9 @@ __all__ = [
     'ValidatorKickoutView',
     'ValidatorStakeView',
     'ValidatorStakeViewV1',
+    'ValidatorStakeViewV2',
     'ValidatorStakeViewValidatorStakeStructVersion',
+    'ValidatorStakeViewValidatorStakeStructVersion1',
     'Version',
     'VersionedDelegateActionPayload',
     'VersionedDelegateActionPayloadV2',
@@ -2765,6 +2773,7 @@ _CLASS_TO_MODULE = {
     'RpcBlockErrorInternalErrorInfo': 'rpc_block_error',
     'RpcBlockErrorInternalError': 'rpc_block_error',
     'RpcBlockError': 'rpc_block_error',
+    'PublicKeyOrHandle': 'public_key_or_handle',
     'Signature': 'signature',
     'RpcViewGasKeyListErrorUnknownBlockInfo': 'rpc_view_gas_key_list_error',
     'RpcViewGasKeyListErrorUnknownBlock': 'rpc_view_gas_key_list_error',
@@ -3175,6 +3184,7 @@ _CLASS_TO_MODULE = {
     'ErrorWrapperForRpcLightClientNextBlockError': 'error_wrapper_for_rpc_light_client_next_block_error',
     'ChunkDistributionUris': 'chunk_distribution_uris',
     'ValidatorStakeViewValidatorStakeStructVersion': 'validator_stake_view',
+    'ValidatorStakeViewValidatorStakeStructVersion1': 'validator_stake_view',
     'ValidatorStakeView': 'validator_stake_view',
     'ReceiptEnumViewActionPayload': 'receipt_enum_view',
     'ReceiptEnumViewAction': 'receipt_enum_view',
@@ -3268,6 +3278,7 @@ _CLASS_TO_MODULE = {
     'JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorError': 'json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error',
     'JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeError': 'json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error',
     'RawStateInit': 'raw_state_init',
+    'MlDsa65PublicKeyHandle': 'ml_dsa65public_key_handle',
     'ValidatorStakeViewV1': 'validator_stake_view_v1',
     'RpcChunkErrorInternalErrorInfo': 'rpc_chunk_error',
     'RpcChunkErrorInternalError': 'rpc_chunk_error',
@@ -3737,6 +3748,7 @@ _CLASS_TO_MODULE = {
     'Direction': 'direction',
     'TxExecutionStatus': 'tx_execution_status',
     'KeyHandle': 'key_handle',
+    'ValidatorStakeViewV2': 'validator_stake_view_v2',
     'JsonRpcRequestForExperimentalChanges': 'json_rpc_request_for_experimental_changes',
     'JsonRpcRequestForGenesisConfig': 'json_rpc_request_for_genesis_config',
     'NetworkInfoView': 'network_info_view',
