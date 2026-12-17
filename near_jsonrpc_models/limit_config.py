@@ -25,6 +25,13 @@ class LimitConfig(BaseModel):
     # Max number of `DeployContract` and `DeployGlobalContract` actions
     # combined within a single receipt.
     max_deploy_actions_per_receipt: conint(ge=0, le=18446744073709551615) = None
+    # If present, stores the maximum sum of entries across all element
+    # segments in a contract. Repeated and overlapping entries are counted
+    # individually.
+    max_element_segment_entries_per_contract: conint(ge=0, le=18446744073709551615) | None = None
+    # If present, stores max number of element segments in a contract,
+    # including empty segments.
+    max_element_segments_per_contract: conint(ge=0, le=18446744073709551615) | None = None
     # If present, stores max number of elements in a single contract's table
     max_elements_per_contract_table: conint(ge=0, le=4294967295) | None = None
     # If present, stores max byte size of a single function body in a contract
