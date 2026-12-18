@@ -3,409 +3,45 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .block_status_view import BlockStatusView
-    from .error_wrapper_for_rpc_block_error import ErrorWrapperForRpcBlockErrorRequestValidationError
-    from .error_wrapper_for_rpc_block_error import ErrorWrapperForRpcBlockErrorHandlerError
-    from .error_wrapper_for_rpc_block_error import ErrorWrapperForRpcBlockErrorInternalError
-    from .error_wrapper_for_rpc_block_error import ErrorWrapperForRpcBlockError
-    from .rpc_client_config_response import RpcClientConfigResponse
-    from .execution_status_view import ExecutionStatusViewUnknown
-    from .execution_status_view import ExecutionStatusViewFailure
-    from .execution_status_view import ExecutionStatusViewSuccessValue
-    from .execution_status_view import ExecutionStatusViewSuccessReceiptId
-    from .execution_status_view import ExecutionStatusView
-    from .bandwidth_request_bitmap import BandwidthRequestBitmap
-    from .json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error import JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsErrorResult
-    from .json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error import JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsErrorError
-    from .json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error import JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsError
-    from .access_key_permission import AccessKeyPermissionFunctionCall
-    from .access_key_permission import AccessKeyPermissionFullAccess
-    from .access_key_permission import AccessKeyPermissionGasKeyFunctionCall
-    from .access_key_permission import AccessKeyPermissionGasKeyFullAccess
-    from .access_key_permission import AccessKeyPermission
-    from .spice_chunk_id import SpiceChunkId
-    from .block_reference import BlockReferenceBlockId
-    from .block_reference import BlockReferenceFinality
-    from .block_reference import BlockReferenceSyncCheckpoint
-    from .block_reference import BlockReference
-    from .shard_layout_v2 import ShardLayoutV2
-    from .deploy_contract_action import DeployContractAction
-    from .delegate_action import DelegateAction
-    from .json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error import JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigErrorResult
-    from .json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error import JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigErrorError
-    from .json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error import JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigError
-    from .congestion_control_config_view import CongestionControlConfigView
-    from .json_rpc_response_for_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForCryptoHashAndRpcTransactionErrorResult
-    from .json_rpc_response_for_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForCryptoHashAndRpcTransactionErrorError
-    from .json_rpc_response_for_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForCryptoHashAndRpcTransactionError
-    from .json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error import JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkErrorResult
-    from .json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error import JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkErrorError
-    from .json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error import JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkError
-    from .tx_execution_error import TxExecutionErrorActionError
-    from .tx_execution_error import TxExecutionErrorInvalidTxError
-    from .tx_execution_error import TxExecutionError
-    from .deploy_global_contract_action import DeployGlobalContractAction
-    from .json_rpc_request_for_experimental_protocol_config import JsonRpcRequestForExperimentalProtocolConfig
-    from .indexer_transaction_with_outcome import IndexerTransactionWithOutcome
-    from .deterministic_account_state_init import DeterministicAccountStateInitV1Option
-    from .deterministic_account_state_init import DeterministicAccountStateInit
-    from .rpc_block_error import RpcBlockErrorUnknownBlock
-    from .rpc_block_error import RpcBlockErrorNotSyncedYet
-    from .rpc_block_error import RpcBlockErrorInternalErrorInfo
-    from .rpc_block_error import RpcBlockErrorInternalError
-    from .rpc_block_error import RpcBlockError
-    from .public_key_or_handle import PublicKeyOrHandle
-    from .signature import Signature
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownBlockInfo
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownBlock
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorInvalidAccountInfo
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorInvalidAccount
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownAccountInfo
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownAccount
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorInternalErrorInfo
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorInternalError
-    from .rpc_view_gas_key_list_error import RpcViewGasKeyListError
-    from .json_rpc_request_for_experimental_congestion_level import JsonRpcRequestForExperimentalCongestionLevel
-    from .chunk_distribution_network_config import ChunkDistributionNetworkConfig
-    from .shard_id import ShardId
-    from .rpc_receipt_to_tx_request import RpcReceiptToTxRequest
-    from .rpc_state_changes_error import RpcStateChangesErrorUnknownBlock
-    from .rpc_state_changes_error import RpcStateChangesErrorNotSyncedYet
-    from .rpc_state_changes_error import RpcStateChangesErrorInternalErrorInfo
-    from .rpc_state_changes_error import RpcStateChangesErrorInternalError
-    from .rpc_state_changes_error import RpcStateChangesErrorShardNotAppliedInfo
-    from .rpc_state_changes_error import RpcStateChangesErrorShardNotApplied
-    from .rpc_state_changes_error import RpcStateChangesError
-    from .json_rpc_request_for_experimental_light_client_proof import JsonRpcRequestForExperimentalLightClientProof
-    from .public_key_handle import PublicKeyHandle
-    from .access_key_list import AccessKeyList
-    from .final_execution_status import FinalExecutionStatusNotStarted
-    from .final_execution_status import FinalExecutionStatusStarted
-    from .final_execution_status import FinalExecutionStatusFailure
-    from .final_execution_status import FinalExecutionStatusSuccessValue
-    from .final_execution_status import FinalExecutionStatus
-    from .account_id import AccountId
-    from .bandwidth_request import BandwidthRequest
-    from .tier1proxy_view import Tier1ProxyView
-    from .json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForNullableCryptoHashAndRpcTransactionErrorResult
-    from .json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForNullableCryptoHashAndRpcTransactionErrorError
-    from .json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForNullableCryptoHashAndRpcTransactionError
-    from .cloud_archival_writer_config import CloudArchivalWriterConfig
-    from .crypto_hash import CryptoHash
-    from .ext_costs_config_view import ExtCostsConfigView
-    from .gas_key_view import GasKeyView
-    from .rpc_view_gas_key_list_request import RpcViewGasKeyListRequestBlockId
-    from .rpc_view_gas_key_list_request import RpcViewGasKeyListRequestFinality
-    from .rpc_view_gas_key_list_request import RpcViewGasKeyListRequestSyncCheckpoint
-    from .rpc_view_gas_key_list_request import RpcViewGasKeyListRequest
-    from .error_wrapper_for_rpc_view_gas_key_list_error import ErrorWrapperForRpcViewGasKeyListErrorRequestValidationError
-    from .error_wrapper_for_rpc_view_gas_key_list_error import ErrorWrapperForRpcViewGasKeyListErrorHandlerError
-    from .error_wrapper_for_rpc_view_gas_key_list_error import ErrorWrapperForRpcViewGasKeyListErrorInternalError
-    from .error_wrapper_for_rpc_view_gas_key_list_error import ErrorWrapperForRpcViewGasKeyListError
-    from .protocol_version_check_config import ProtocolVersionCheckConfig
-    from .public_key import PublicKey
-    from .error_wrapper_for_rpc_status_error import ErrorWrapperForRpcStatusErrorRequestValidationError
-    from .error_wrapper_for_rpc_status_error import ErrorWrapperForRpcStatusErrorHandlerError
-    from .error_wrapper_for_rpc_status_error import ErrorWrapperForRpcStatusErrorInternalError
-    from .error_wrapper_for_rpc_status_error import ErrorWrapperForRpcStatusError
-    from .json_rpc_request_for_experimental_view_access_key import JsonRpcRequestForExperimentalViewAccessKey
-    from .rpc_status_request import RpcStatusRequest
-    from .mutable_config_value import MutableConfigValue
-    from .rpc_view_access_key_response import RpcViewAccessKeyResponse
-    from .state_init_view import StateInitViewDeterministicPayload
-    from .state_init_view import StateInitViewDeterministic
-    from .state_init_view import StateInitViewUniversal
-    from .state_init_view import StateInitView
-    from .rpc_split_storage_info_response import RpcSplitStorageInfoResponse
-    from .json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error import JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionErrorResult
-    from .json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error import JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionErrorError
-    from .json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error import JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionError
-    from .rpc_protocol_config_error import RpcProtocolConfigErrorUnknownBlock
-    from .rpc_protocol_config_error import RpcProtocolConfigErrorInternalErrorInfo
-    from .rpc_protocol_config_error import RpcProtocolConfigErrorInternalError
-    from .rpc_protocol_config_error import RpcProtocolConfigError
-    from .withdraw_from_gas_key_action import WithdrawFromGasKeyAction
-    from .json_rpc_request_for_gas_price import JsonRpcRequestForGasPrice
-    from .execution_outcome_with_id_view import ExecutionOutcomeWithIdView
-    from .json_rpc_request_for_block_effects import JsonRpcRequestForBlockEffects
-    from .json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofErrorResult
-    from .json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofErrorError
-    from .json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofError
-    from .cost_gas_used import CostGasUsed
-    from .error_wrapper_for_rpc_split_storage_info_error import ErrorWrapperForRpcSplitStorageInfoErrorRequestValidationError
-    from .error_wrapper_for_rpc_split_storage_info_error import ErrorWrapperForRpcSplitStorageInfoErrorHandlerError
-    from .error_wrapper_for_rpc_split_storage_info_error import ErrorWrapperForRpcSplitStorageInfoErrorInternalError
-    from .error_wrapper_for_rpc_split_storage_info_error import ErrorWrapperForRpcSplitStorageInfoError
-    from .rpc_send_transaction_request import RpcSendTransactionRequest
-    from .chunk_execution_roots import ChunkExecutionRootsV1Option
-    from .chunk_execution_roots import ChunkExecutionRoots
-    from .delete_gas_key_action import DeleteGasKeyAction
-    from .json_rpc_request_for_query import JsonRpcRequestForQuery
-    from .json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error import JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorErrorResult
-    from .json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error import JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorErrorError
-    from .json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error import JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorError
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownBlockInfo
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownBlock
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorInvalidAccountInfo
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorInvalidAccount
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownAccountInfo
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownAccount
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUninitializedAccountInfo
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUninitializedAccount
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownAccessKeyInfo
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownAccessKey
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorInternalErrorInfo
-    from .rpc_view_access_key_error import RpcViewAccessKeyErrorInternalError
-    from .rpc_view_access_key_error import RpcViewAccessKeyError
-    from .indexer_chunk_view import IndexerChunkView
-    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorInternalErrorInfo
-    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorInternalError
-    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorUnknownBlock
-    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorEpochOutOfBoundsInfo
-    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorEpochOutOfBounds
-    from .rpc_light_client_next_block_error import RpcLightClientNextBlockError
-    from .function_call_error import FunctionCallErrorWasmUnknownError
-    from .function_call_error import FunctionCallErrorCompilationError
-    from .function_call_error import FunctionCallErrorLinkErrorPayload
-    from .function_call_error import FunctionCallErrorLinkError
-    from .function_call_error import FunctionCallErrorMethodResolveError
-    from .function_call_error import FunctionCallErrorWasmTrap
-    from .function_call_error import FunctionCallErrorHostError
-    from .function_call_error import FunctionCallErrorExecutionError
-    from .function_call_error import FunctionCallError
-    from .rpc_congestion_level_response import RpcCongestionLevelResponse
-    from .json_rpc_request_for_network_info import JsonRpcRequestForNetworkInfo
-    from .rpc_indexer_block_response import RpcIndexerBlockResponse
-    from .global_contract_identifier_view import GlobalContractIdentifierViewHash
-    from .global_contract_identifier_view import GlobalContractIdentifierViewAccountId
-    from .global_contract_identifier_view import GlobalContractIdentifierView
-    from .rpc_validator_error import RpcValidatorErrorUnknownEpoch
-    from .rpc_validator_error import RpcValidatorErrorValidatorInfoUnavailable
-    from .rpc_validator_error import RpcValidatorErrorInternalErrorInfo
-    from .rpc_validator_error import RpcValidatorErrorInternalError
-    from .rpc_validator_error import RpcValidatorError
-    from .json_rpc_request_for_client_config import JsonRpcRequestForClientConfig
-    from .version import Version
-    from .epoch_sync_config import EpochSyncConfig
-    from .error_wrapper_for_rpc_transaction_error import ErrorWrapperForRpcTransactionErrorRequestValidationError
-    from .error_wrapper_for_rpc_transaction_error import ErrorWrapperForRpcTransactionErrorHandlerError
-    from .error_wrapper_for_rpc_transaction_error import ErrorWrapperForRpcTransactionErrorInternalError
-    from .error_wrapper_for_rpc_transaction_error import ErrorWrapperForRpcTransactionError
-    from .rpc_gas_price_error import RpcGasPriceErrorInternalErrorInfo
-    from .rpc_gas_price_error import RpcGasPriceErrorInternalError
-    from .rpc_gas_price_error import RpcGasPriceErrorUnknownBlock
-    from .rpc_gas_price_error import RpcGasPriceError
-    from .shard_layout_v1 import ShardLayoutV1
-    from .action_creation_config_view import ActionCreationConfigView
-    from .rpc_maintenance_windows_error import RpcMaintenanceWindowsErrorInternalErrorInfo
-    from .rpc_maintenance_windows_error import RpcMaintenanceWindowsErrorInternalError
-    from .rpc_maintenance_windows_error import RpcMaintenanceWindowsError
-    from .shard_layout_v0 import ShardLayoutV0
-    from .error_wrapper_for_rpc_receipt_error import ErrorWrapperForRpcReceiptErrorRequestValidationError
-    from .error_wrapper_for_rpc_receipt_error import ErrorWrapperForRpcReceiptErrorHandlerError
-    from .error_wrapper_for_rpc_receipt_error import ErrorWrapperForRpcReceiptErrorInternalError
-    from .error_wrapper_for_rpc_receipt_error import ErrorWrapperForRpcReceiptError
-    from .rpc_gas_price_request import RpcGasPriceRequest
-    from .receipt_validation_error import ReceiptValidationErrorInvalidPredecessorIdPayload
-    from .receipt_validation_error import ReceiptValidationErrorInvalidPredecessorId
-    from .receipt_validation_error import ReceiptValidationErrorInvalidReceiverIdPayload
-    from .receipt_validation_error import ReceiptValidationErrorInvalidReceiverId
-    from .receipt_validation_error import ReceiptValidationErrorInvalidSignerIdPayload
-    from .receipt_validation_error import ReceiptValidationErrorInvalidSignerId
-    from .receipt_validation_error import ReceiptValidationErrorInvalidDataReceiverIdPayload
-    from .receipt_validation_error import ReceiptValidationErrorInvalidDataReceiverId
-    from .receipt_validation_error import ReceiptValidationErrorReturnedValueLengthExceededPayload
-    from .receipt_validation_error import ReceiptValidationErrorReturnedValueLengthExceeded
-    from .receipt_validation_error import ReceiptValidationErrorNumberInputDataDependenciesExceededPayload
-    from .receipt_validation_error import ReceiptValidationErrorNumberInputDataDependenciesExceeded
-    from .receipt_validation_error import ReceiptValidationErrorActionsValidation
-    from .receipt_validation_error import ReceiptValidationErrorReceiptSizeExceededPayload
-    from .receipt_validation_error import ReceiptValidationErrorReceiptSizeExceeded
-    from .receipt_validation_error import ReceiptValidationErrorInvalidRefundToPayload
-    from .receipt_validation_error import ReceiptValidationErrorInvalidRefundTo
-    from .receipt_validation_error import ReceiptValidationErrorInvalidPromiseYieldInputDataCountPayload
-    from .receipt_validation_error import ReceiptValidationErrorInvalidPromiseYieldInputDataCount
-    from .receipt_validation_error import ReceiptValidationErrorDuplicateInputDataIdPayload
-    from .receipt_validation_error import ReceiptValidationErrorDuplicateInputDataId
-    from .receipt_validation_error import ReceiptValidationError
-    from .json_rpc_response_for_genesis_config_and_genesis_config_error import JsonRpcResponseForGenesisConfigAndGenesisConfigErrorResult
-    from .json_rpc_response_for_genesis_config_and_genesis_config_error import JsonRpcResponseForGenesisConfigAndGenesisConfigErrorError
-    from .json_rpc_response_for_genesis_config_and_genesis_config_error import JsonRpcResponseForGenesisConfigAndGenesisConfigError
-    from .rpc_validators_ordered_request import RpcValidatorsOrderedRequest
-    from .account_state import AccountState
-    from .json_rpc_response_for_rpc_query_response_and_rpc_query_error import JsonRpcResponseForRpcQueryResponseAndRpcQueryErrorResult
-    from .json_rpc_response_for_rpc_query_response_and_rpc_query_error import JsonRpcResponseForRpcQueryResponseAndRpcQueryErrorError
-    from .json_rpc_response_for_rpc_query_response_and_rpc_query_error import JsonRpcResponseForRpcQueryResponseAndRpcQueryError
-    from .state_change_kind_view import StateChangeKindViewAccountTouched
-    from .state_change_kind_view import StateChangeKindViewAccessKeyTouched
-    from .state_change_kind_view import StateChangeKindViewDataTouched
-    from .state_change_kind_view import StateChangeKindViewContractCodeTouched
-    from .state_change_kind_view import StateChangeKindView
-    from .error_wrapper_for_rpc_state_changes_error import ErrorWrapperForRpcStateChangesErrorRequestValidationError
-    from .error_wrapper_for_rpc_state_changes_error import ErrorWrapperForRpcStateChangesErrorHandlerError
-    from .error_wrapper_for_rpc_state_changes_error import ErrorWrapperForRpcStateChangesErrorInternalError
-    from .error_wrapper_for_rpc_state_changes_error import ErrorWrapperForRpcStateChangesError
-    from .rpc_state_changes_in_block_request import RpcStateChangesInBlockRequestBlockId
-    from .rpc_state_changes_in_block_request import RpcStateChangesInBlockRequestFinality
-    from .rpc_state_changes_in_block_request import RpcStateChangesInBlockRequestSyncCheckpoint
-    from .rpc_state_changes_in_block_request import RpcStateChangesInBlockRequest
-    from .json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error import JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListErrorResult
-    from .json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error import JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListErrorError
-    from .json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error import JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListError
-    from .access_key import AccessKey
-    from .json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error import JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceErrorResult
-    from .json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error import JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceErrorError
-    from .json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error import JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceError
-    from .vmconfig_view import VMConfigView
-    from .rpc_view_gas_key_list_response import RpcViewGasKeyListResponse
-    from .json_rpc_request_for_experimental_receipt import JsonRpcRequestForExperimentalReceipt
-    from .json_rpc_request_for_experimental_view_account import JsonRpcRequestForExperimentalViewAccount
-    from .delegate_action_v2 import DelegateActionV2
-    from .function_call_action import FunctionCallAction
+    from .storage_error import StorageErrorStorageInternalError
+    from .storage_error import StorageErrorMissingTrieValue
+    from .storage_error import StorageErrorUnexpectedTrieValue
+    from .storage_error import StorageErrorStorageInconsistentState
+    from .storage_error import StorageErrorFlatStorageBlockNotSupported
+    from .storage_error import StorageErrorMemTrieLoadingError
+    from .storage_error import StorageErrorRecordingBudgetExceededPayload
+    from .storage_error import StorageErrorRecordingBudgetExceeded
+    from .storage_error import StorageError
+    from .final_execution_outcome_view import FinalExecutionOutcomeView
     from .json_rpc_response_for_rpc_chunk_response_and_rpc_chunk_error import JsonRpcResponseForRpcChunkResponseAndRpcChunkErrorResult
     from .json_rpc_response_for_rpc_chunk_response_and_rpc_chunk_error import JsonRpcResponseForRpcChunkResponseAndRpcChunkErrorError
     from .json_rpc_response_for_rpc_chunk_response_and_rpc_chunk_error import JsonRpcResponseForRpcChunkResponseAndRpcChunkError
-    from .state_change_cause_view import StateChangeCauseViewNotWritableToDisk
-    from .state_change_cause_view import StateChangeCauseViewInitialState
-    from .state_change_cause_view import StateChangeCauseViewTransactionProcessing
-    from .state_change_cause_view import StateChangeCauseViewActionReceiptProcessingStarted
-    from .state_change_cause_view import StateChangeCauseViewActionReceiptGasReward
-    from .state_change_cause_view import StateChangeCauseViewReceiptProcessing
-    from .state_change_cause_view import StateChangeCauseViewPostponedReceipt
-    from .state_change_cause_view import StateChangeCauseViewUpdatedDelayedReceipts
-    from .state_change_cause_view import StateChangeCauseViewValidatorAccountsUpdate
-    from .state_change_cause_view import StateChangeCauseViewMigration
-    from .state_change_cause_view import StateChangeCauseViewBandwidthSchedulerStateUpdate
-    from .state_change_cause_view import StateChangeCauseViewContractCompilationStatusUpdate
-    from .state_change_cause_view import StateChangeCauseViewExternalCallProcessing
-    from .state_change_cause_view import StateChangeCauseView
-    from .global_contract_deploy_mode import GlobalContractDeployMode
-    from .external_storage_location import ExternalStorageLocationS3Payload
-    from .external_storage_location import ExternalStorageLocationS3
-    from .external_storage_location import ExternalStorageLocationFilesystemPayload
-    from .external_storage_location import ExternalStorageLocationFilesystem
-    from .external_storage_location import ExternalStorageLocationGcsPayload
-    from .external_storage_location import ExternalStorageLocationGcs
-    from .external_storage_location import ExternalStorageLocation
-    from .peer_id import PeerId
-    from .json_rpc_request_for_light_client_proof import JsonRpcRequestForLightClientProof
-    from .json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofErrorResult
-    from .json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofErrorError
-    from .json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofError
-    from .rpc_view_account_response import RpcViewAccountResponse
-    from .rpc_light_client_chunk_execution_proof_response import RpcLightClientChunkExecutionProofResponse
-    from .rpc_query_response import RpcQueryResponseAccountView
-    from .rpc_query_response import RpcQueryResponseContractCodeView
-    from .rpc_query_response import RpcQueryResponseViewStateResult
-    from .rpc_query_response import RpcQueryResponseCallResult
-    from .rpc_query_response import RpcQueryResponseAccessKeyView
-    from .rpc_query_response import RpcQueryResponseAccessKeyList
-    from .rpc_query_response import RpcQueryResponseGasKeyNoncesView
-    from .rpc_query_response import RpcQueryResponse
-    from .json_rpc_request_for_experimental_light_client_state_proof import JsonRpcRequestForExperimentalLightClientStateProof
-    from .store_value import StoreValue
-    from .signed_delegate_action import SignedDelegateAction
-    from .json_rpc_request_for_experimental_view_gas_key import JsonRpcRequestForExperimentalViewGasKey
-    from .versioned_signed_delegate_action import VersionedSignedDelegateAction
-    from .rpc_light_client_execution_outcome_proof_response import RpcLightClientExecutionOutcomeProofResponse
-    from .transfer_action import TransferAction
-    from .actions_validation_error import ActionsValidationErrorDeleteActionMustBeFinal
-    from .actions_validation_error import ActionsValidationErrorTotalPrepaidGasExceededPayload
-    from .actions_validation_error import ActionsValidationErrorTotalPrepaidGasExceeded
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfActionsExceededPayload
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfActionsExceeded
-    from .actions_validation_error import ActionsValidationErrorAddKeyMethodNamesNumberOfBytesExceededPayload
-    from .actions_validation_error import ActionsValidationErrorAddKeyMethodNamesNumberOfBytesExceeded
-    from .actions_validation_error import ActionsValidationErrorAddKeyMethodNameLengthExceededPayload
-    from .actions_validation_error import ActionsValidationErrorAddKeyMethodNameLengthExceeded
-    from .actions_validation_error import ActionsValidationErrorIntegerOverflow
-    from .actions_validation_error import ActionsValidationErrorInvalidAccountIdPayload
-    from .actions_validation_error import ActionsValidationErrorInvalidAccountId
-    from .actions_validation_error import ActionsValidationErrorContractSizeExceededPayload
-    from .actions_validation_error import ActionsValidationErrorContractSizeExceeded
-    from .actions_validation_error import ActionsValidationErrorFunctionCallMethodNameLengthExceededPayload
-    from .actions_validation_error import ActionsValidationErrorFunctionCallMethodNameLengthExceeded
-    from .actions_validation_error import ActionsValidationErrorFunctionCallArgumentsLengthExceededPayload
-    from .actions_validation_error import ActionsValidationErrorFunctionCallArgumentsLengthExceeded
-    from .actions_validation_error import ActionsValidationErrorUnsuitableStakingKeyPayload
-    from .actions_validation_error import ActionsValidationErrorUnsuitableStakingKey
-    from .actions_validation_error import ActionsValidationErrorFunctionCallZeroAttachedGas
-    from .actions_validation_error import ActionsValidationErrorDelegateActionMustBeOnlyOne
-    from .actions_validation_error import ActionsValidationErrorUnsupportedProtocolFeaturePayload
-    from .actions_validation_error import ActionsValidationErrorUnsupportedProtocolFeature
-    from .actions_validation_error import ActionsValidationErrorInvalidDeterministicStateInitReceiverPayload
-    from .actions_validation_error import ActionsValidationErrorInvalidDeterministicStateInitReceiver
-    from .actions_validation_error import ActionsValidationErrorDeterministicStateInitKeyLengthExceededPayload
-    from .actions_validation_error import ActionsValidationErrorDeterministicStateInitKeyLengthExceeded
-    from .actions_validation_error import ActionsValidationErrorDeterministicStateInitValueLengthExceededPayload
-    from .actions_validation_error import ActionsValidationErrorDeterministicStateInitValueLengthExceeded
-    from .actions_validation_error import ActionsValidationErrorGasKeyInvalidNumNoncesPayload
-    from .actions_validation_error import ActionsValidationErrorGasKeyInvalidNumNonces
-    from .actions_validation_error import ActionsValidationErrorAddGasKeyWithNonZeroBalancePayload
-    from .actions_validation_error import ActionsValidationErrorAddGasKeyWithNonZeroBalance
-    from .actions_validation_error import ActionsValidationErrorGasKeyFunctionCallAllowanceNotAllowed
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfDeployActionsExceededPayload
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfDeployActionsExceeded
-    from .actions_validation_error import ActionsValidationErrorFunctionCallEmptyMethodName
-    from .actions_validation_error import ActionsValidationErrorInvalidUniversalStateInitReceiverPayload
-    from .actions_validation_error import ActionsValidationErrorInvalidUniversalStateInitReceiver
-    from .actions_validation_error import ActionsValidationErrorUniversalStateInitKeyLengthExceededPayload
-    from .actions_validation_error import ActionsValidationErrorUniversalStateInitKeyLengthExceeded
-    from .actions_validation_error import ActionsValidationErrorUniversalStateInitValueLengthExceededPayload
-    from .actions_validation_error import ActionsValidationErrorUniversalStateInitValueLengthExceeded
-    from .actions_validation_error import ActionsValidationErrorMalformedUniversalStateInit
-    from .actions_validation_error import ActionsValidationErrorRemovedProtocolFeaturePayload
-    from .actions_validation_error import ActionsValidationErrorRemovedProtocolFeature
-    from .actions_validation_error import ActionsValidationErrorWithdrawFromGasKeyNotAllowedInDelegate
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfStateInitKeysExceededPayload
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfStateInitKeysExceeded
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfStateInitEntriesExceededPayload
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfStateInitEntriesExceeded
-    from .actions_validation_error import ActionsValidationErrorTransferToUniversalAccountNotAllowedPayload
-    from .actions_validation_error import ActionsValidationErrorTransferToUniversalAccountNotAllowed
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfGasKeyNoncesAddedExceededPayload
-    from .actions_validation_error import ActionsValidationErrorTotalNumberOfGasKeyNoncesAddedExceeded
-    from .actions_validation_error import ActionsValidationError
-    from .rpc_view_account_request import RpcViewAccountRequestBlockId
-    from .rpc_view_account_request import RpcViewAccountRequestFinality
-    from .rpc_view_account_request import RpcViewAccountRequestSyncCheckpoint
-    from .rpc_view_account_request import RpcViewAccountRequest
-    from .rpc_light_client_next_block_request import RpcLightClientNextBlockRequest
-    from .shard_uid import ShardUId
-    from .rpc_block_response import RpcBlockResponse
-    from .shard_chunk_endorsements_view import ShardChunkEndorsementsView
-    from .rpc_query_request import RpcQueryRequestViewAccountByBlockId
-    from .rpc_query_request import RpcQueryRequestViewCodeByBlockId
-    from .rpc_query_request import RpcQueryRequestViewStateByBlockId
-    from .rpc_query_request import RpcQueryRequestViewAccessKeyByBlockId
-    from .rpc_query_request import RpcQueryRequestViewAccessKeyListByBlockId
-    from .rpc_query_request import RpcQueryRequestViewGasKeyNoncesByBlockId
-    from .rpc_query_request import RpcQueryRequestCallFunctionByBlockId
-    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByBlockId
-    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByAccountIdByBlockId
-    from .rpc_query_request import RpcQueryRequestViewAccountByFinality
-    from .rpc_query_request import RpcQueryRequestViewCodeByFinality
-    from .rpc_query_request import RpcQueryRequestViewStateByFinality
-    from .rpc_query_request import RpcQueryRequestViewAccessKeyByFinality
-    from .rpc_query_request import RpcQueryRequestViewAccessKeyListByFinality
-    from .rpc_query_request import RpcQueryRequestViewGasKeyNoncesByFinality
-    from .rpc_query_request import RpcQueryRequestCallFunctionByFinality
-    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByFinality
-    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByAccountIdByFinality
-    from .rpc_query_request import RpcQueryRequestViewAccountBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequestViewCodeBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequestViewStateBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequestViewAccessKeyBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequestViewAccessKeyListBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequestViewGasKeyNoncesBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequestCallFunctionBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByAccountIdBySyncCheckpoint
-    from .rpc_query_request import RpcQueryRequest
-    from .json_rpc_request_for_experimental_validators_ordered import JsonRpcRequestForExperimentalValidatorsOrdered
-    from .gas_key_info import GasKeyInfo
-    from .rpc_light_client_chunk_execution_proof_request import RpcLightClientChunkExecutionProofRequest
-    from .indexer_execution_outcome_with_optional_receipt import IndexerExecutionOutcomeWithOptionalReceipt
+    from .error_wrapper_for_rpc_indexer_block_error import ErrorWrapperForRpcIndexerBlockErrorRequestValidationError
+    from .error_wrapper_for_rpc_indexer_block_error import ErrorWrapperForRpcIndexerBlockErrorHandlerError
+    from .error_wrapper_for_rpc_indexer_block_error import ErrorWrapperForRpcIndexerBlockErrorInternalError
+    from .error_wrapper_for_rpc_indexer_block_error import ErrorWrapperForRpcIndexerBlockError
+    from .rpc_split_storage_info_response import RpcSplitStorageInfoResponse
+    from .deploy_global_contract_action import DeployGlobalContractAction
+    from .json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForNullableCryptoHashAndRpcTransactionErrorResult
+    from .json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForNullableCryptoHashAndRpcTransactionErrorError
+    from .json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForNullableCryptoHashAndRpcTransactionError
+    from .block_view import BlockView
+    from .json_rpc_request_for_experimental_light_client_chunk_execution_proof import JsonRpcRequestForExperimentalLightClientChunkExecutionProof
+    from .state_proof_view import StateProofView
+    from .validator_kickout_reason import ValidatorKickoutReasonUnusedSlashed
+    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughBlocksPayload
+    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughBlocks
+    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughChunksPayload
+    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughChunks
+    from .validator_kickout_reason import ValidatorKickoutReasonUnstaked
+    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughStakePayload
+    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughStake
+    from .validator_kickout_reason import ValidatorKickoutReasonDidNotGetASeat
+    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughChunkEndorsementsPayload
+    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughChunkEndorsements
+    from .validator_kickout_reason import ValidatorKickoutReasonProtocolVersionTooOldPayload
+    from .validator_kickout_reason import ValidatorKickoutReasonProtocolVersionTooOld
+    from .validator_kickout_reason import ValidatorKickoutReason
     from .rpc_transaction_error import RpcTransactionErrorInvalidTransaction
     from .rpc_transaction_error import RpcTransactionErrorDoesNotTrackShard
     from .rpc_transaction_error import RpcTransactionErrorRequestRoutedInfo
@@ -416,6 +52,103 @@ if TYPE_CHECKING:
     from .rpc_transaction_error import RpcTransactionErrorInternalError
     from .rpc_transaction_error import RpcTransactionErrorTimeoutError
     from .rpc_transaction_error import RpcTransactionError
+    from .vmkind import VMKind
+    from .rpc_status_response import RpcStatusResponse
+    from .current_epoch_validator_info import CurrentEpochValidatorInfo
+    from .public_key_or_handle import PublicKeyOrHandle
+    from .rpc_view_account_error import RpcViewAccountErrorUnknownBlockInfo
+    from .rpc_view_account_error import RpcViewAccountErrorUnknownBlock
+    from .rpc_view_account_error import RpcViewAccountErrorInvalidAccountInfo
+    from .rpc_view_account_error import RpcViewAccountErrorInvalidAccount
+    from .rpc_view_account_error import RpcViewAccountErrorUnknownAccountInfo
+    from .rpc_view_account_error import RpcViewAccountErrorUnknownAccount
+    from .rpc_view_account_error import RpcViewAccountErrorInternalErrorInfo
+    from .rpc_view_account_error import RpcViewAccountErrorInternalError
+    from .rpc_view_account_error import RpcViewAccountError
+    from .json_rpc_request_for_health import JsonRpcRequestForHealth
+    from .rpc_view_access_key_response import RpcViewAccessKeyResponse
+    from .shard_layout_v3 import ShardLayoutV3
+    from .rpc_client_config_error import RpcClientConfigErrorInternalErrorInfo
+    from .rpc_client_config_error import RpcClientConfigErrorInternalError
+    from .rpc_client_config_error import RpcClientConfigError
+    from .json_rpc_request_for_experimental_receipt import JsonRpcRequestForExperimentalReceipt
+    from .rpc_view_state_response import RpcViewStateResponse
+    from .tx_execution_status import TxExecutionStatus
+    from .genesis_config_request import GenesisConfigRequest
+    from .delete_account_action import DeleteAccountAction
+    from .trie_split import TrieSplit
+    from .gas_key_view import GasKeyView
+    from .raw_state_init import RawStateInit
+    from .json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error import JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountErrorResult
+    from .json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error import JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountErrorError
+    from .json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error import JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountError
+    from .versioned_signed_delegate_action import VersionedSignedDelegateAction
+    from .near_gas import NearGas
+    from .network_info_view import NetworkInfoView
+    from .json_rpc_request_for_chunk import JsonRpcRequestForChunk
+    from .block_header_inner_lite_view import BlockHeaderInnerLiteView
+    from .json_rpc_request_for_experimental_view_state import JsonRpcRequestForExperimentalViewState
+    from .account_creation_config_view import AccountCreationConfigView
+    from .indexer_shard import IndexerShard
+    from .withdraw_from_gas_key_action import WithdrawFromGasKeyAction
+    from .account_data_view import AccountDataView
+    from .store_value import StoreValue
+    from .shard_layout import ShardLayoutV0Option
+    from .shard_layout import ShardLayoutV1Option
+    from .shard_layout import ShardLayoutV2Option
+    from .shard_layout import ShardLayoutV3Option
+    from .shard_layout import ShardLayout
+    from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockErrorRequestValidationError
+    from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockErrorHandlerError
+    from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockErrorInternalError
+    from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockError
+    from .signature import Signature
+    from .error_wrapper_for_rpc_light_client_proof_error import ErrorWrapperForRpcLightClientProofErrorRequestValidationError
+    from .error_wrapper_for_rpc_light_client_proof_error import ErrorWrapperForRpcLightClientProofErrorHandlerError
+    from .error_wrapper_for_rpc_light_client_proof_error import ErrorWrapperForRpcLightClientProofErrorInternalError
+    from .error_wrapper_for_rpc_light_client_proof_error import ErrorWrapperForRpcLightClientProofError
+    from .error_wrapper_for_rpc_transaction_error import ErrorWrapperForRpcTransactionErrorRequestValidationError
+    from .error_wrapper_for_rpc_transaction_error import ErrorWrapperForRpcTransactionErrorHandlerError
+    from .error_wrapper_for_rpc_transaction_error import ErrorWrapperForRpcTransactionErrorInternalError
+    from .error_wrapper_for_rpc_transaction_error import ErrorWrapperForRpcTransactionError
+    from .json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error import JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockErrorResult
+    from .json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error import JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockErrorError
+    from .json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error import JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockError
+    from .non_delegate_action import NonDelegateActionCreateAccount
+    from .non_delegate_action import NonDelegateActionDeployContract
+    from .non_delegate_action import NonDelegateActionFunctionCall
+    from .non_delegate_action import NonDelegateActionTransfer
+    from .non_delegate_action import NonDelegateActionStake
+    from .non_delegate_action import NonDelegateActionAddKey
+    from .non_delegate_action import NonDelegateActionDeleteKey
+    from .non_delegate_action import NonDelegateActionDeleteAccount
+    from .non_delegate_action import NonDelegateActionDeployGlobalContract
+    from .non_delegate_action import NonDelegateActionUseGlobalContract
+    from .non_delegate_action import NonDelegateActionDeterministicStateInit
+    from .non_delegate_action import NonDelegateActionTransferToGasKey
+    from .non_delegate_action import NonDelegateActionWithdrawFromGasKey
+    from .non_delegate_action import NonDelegateActionUniversalStateInit
+    from .non_delegate_action import NonDelegateAction
+    from .rpc_light_client_execution_outcome_proof_response import RpcLightClientExecutionOutcomeProofResponse
+    from .json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofErrorResult
+    from .json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofErrorError
+    from .json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofError
+    from .json_rpc_request_for_experimental_view_code import JsonRpcRequestForExperimentalViewCode
+    from .account_id_validity_rules_version import AccountIdValidityRulesVersion
+    from .rpc_view_access_key_list_request import RpcViewAccessKeyListRequestBlockId
+    from .rpc_view_access_key_list_request import RpcViewAccessKeyListRequestFinality
+    from .rpc_view_access_key_list_request import RpcViewAccessKeyListRequestSyncCheckpoint
+    from .rpc_view_access_key_list_request import RpcViewAccessKeyListRequest
+    from .rpc_status_request import RpcStatusRequest
+    from .chunk_ecc_transaction_view import ChunkEccTransactionView
+    from .state_sync_config import StateSyncConfig
+    from .chunk_execution_roots_v1 import ChunkExecutionRootsV1
+    from .rpc_protocol_config_response import RpcProtocolConfigResponse
+    from .rpc_protocol_config_response import s
+    from .error_wrapper_for_rpc_view_gas_key_list_error import ErrorWrapperForRpcViewGasKeyListErrorRequestValidationError
+    from .error_wrapper_for_rpc_view_gas_key_list_error import ErrorWrapperForRpcViewGasKeyListErrorHandlerError
+    from .error_wrapper_for_rpc_view_gas_key_list_error import ErrorWrapperForRpcViewGasKeyListErrorInternalError
+    from .error_wrapper_for_rpc_view_gas_key_list_error import ErrorWrapperForRpcViewGasKeyListError
     from .action_view import ActionViewCreateAccount
     from .action_view import ActionViewDeployContractPayload
     from .action_view import ActionViewDeployContract
@@ -452,21 +185,22 @@ if TYPE_CHECKING:
     from .action_view import ActionViewUniversalStateInitPayload
     from .action_view import ActionViewUniversalStateInit
     from .action_view import ActionView
-    from .error_wrapper_for_rpc_receipt_to_tx_error import ErrorWrapperForRpcReceiptToTxErrorRequestValidationError
-    from .error_wrapper_for_rpc_receipt_to_tx_error import ErrorWrapperForRpcReceiptToTxErrorHandlerError
-    from .error_wrapper_for_rpc_receipt_to_tx_error import ErrorWrapperForRpcReceiptToTxErrorInternalError
-    from .error_wrapper_for_rpc_receipt_to_tx_error import ErrorWrapperForRpcReceiptToTxError
-    from .json_rpc_request_for_broadcast_tx_commit import JsonRpcRequestForBroadcastTxCommit
-    from .shard_layout_v3 import ShardLayoutV3
+    from .error_wrapper_for_rpc_query_error import ErrorWrapperForRpcQueryErrorRequestValidationError
+    from .error_wrapper_for_rpc_query_error import ErrorWrapperForRpcQueryErrorHandlerError
+    from .error_wrapper_for_rpc_query_error import ErrorWrapperForRpcQueryErrorInternalError
+    from .error_wrapper_for_rpc_query_error import ErrorWrapperForRpcQueryError
+    from .delegate_action_v2 import DelegateActionV2
+    from .chunk_execution_proof_view import ChunkExecutionProofView
+    from .rpc_receipt_response import RpcReceiptResponse
     from .json_rpc_request_for_status import JsonRpcRequestForStatus
-    from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockErrorRequestValidationError
-    from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockErrorHandlerError
-    from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockErrorInternalError
-    from .error_wrapper_for_rpc_light_client_next_block_error import ErrorWrapperForRpcLightClientNextBlockError
-    from .chunk_distribution_uris import ChunkDistributionUris
-    from .validator_stake_view import ValidatorStakeViewValidatorStakeStructVersion
-    from .validator_stake_view import ValidatorStakeViewValidatorStakeStructVersion1
-    from .validator_stake_view import ValidatorStakeView
+    from .crypto_hash import CryptoHash
+    from .json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error import JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorErrorResult
+    from .json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error import JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorErrorError
+    from .json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error import JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorError
+    from .error_wrapper_for_rpc_validator_error import ErrorWrapperForRpcValidatorErrorRequestValidationError
+    from .error_wrapper_for_rpc_validator_error import ErrorWrapperForRpcValidatorErrorHandlerError
+    from .error_wrapper_for_rpc_validator_error import ErrorWrapperForRpcValidatorErrorInternalError
+    from .error_wrapper_for_rpc_validator_error import ErrorWrapperForRpcValidatorError
     from .receipt_enum_view import ReceiptEnumViewActionPayload
     from .receipt_enum_view import ReceiptEnumViewAction
     from .receipt_enum_view import ReceiptEnumViewDataPayload
@@ -474,93 +208,156 @@ if TYPE_CHECKING:
     from .receipt_enum_view import ReceiptEnumViewGlobalContractDistributionPayload
     from .receipt_enum_view import ReceiptEnumViewGlobalContractDistribution
     from .receipt_enum_view import ReceiptEnumView
-    from .json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error import JsonRpcResponseForRpcReceiptResponseAndRpcReceiptErrorResult
-    from .json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error import JsonRpcResponseForRpcReceiptResponseAndRpcReceiptErrorError
-    from .json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error import JsonRpcResponseForRpcReceiptResponseAndRpcReceiptError
-    from .rpc_light_client_block_proof_request import RpcLightClientBlockProofRequest
-    from .error_wrapper_for_rpc_chunk_error import ErrorWrapperForRpcChunkErrorRequestValidationError
-    from .error_wrapper_for_rpc_chunk_error import ErrorWrapperForRpcChunkErrorHandlerError
-    from .error_wrapper_for_rpc_chunk_error import ErrorWrapperForRpcChunkErrorInternalError
-    from .error_wrapper_for_rpc_chunk_error import ErrorWrapperForRpcChunkError
-    from .rpc_maintenance_windows_request import RpcMaintenanceWindowsRequest
-    from .rpc_view_state_response import RpcViewStateResponse
+    from .shard_layout_v0 import ShardLayoutV0
+    from .rpc_split_storage_info_request import RpcSplitStorageInfoRequest
+    from .gas_key_nonces_view import GasKeyNoncesView
+    from .version import Version
+    from .validator_stake_view import ValidatorStakeViewValidatorStakeStructVersion
+    from .validator_stake_view import ValidatorStakeViewValidatorStakeStructVersion1
+    from .validator_stake_view import ValidatorStakeView
+    from .json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofErrorResult
+    from .json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofErrorError
+    from .json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofError
+    from .duration_as_std_schema_provider import DurationAsStdSchemaProvider
+    from .json_rpc_request_for_experimental_indexer_block import JsonRpcRequestForExperimentalIndexerBlock
+    from .block_id import BlockIdBlockHeight
+    from .block_id import BlockIdCryptoHash
+    from .block_id import BlockId
+    from .public_key_handle import PublicKeyHandle
+    from .rpc_block_error import RpcBlockErrorUnknownBlock
+    from .rpc_block_error import RpcBlockErrorNotSyncedYet
+    from .rpc_block_error import RpcBlockErrorInternalErrorInfo
+    from .rpc_block_error import RpcBlockErrorInternalError
+    from .rpc_block_error import RpcBlockError
+    from .genesis_config import GenesisConfig
+    from .genesis_config import s
+    from .dynamic_resharding_config_view import DynamicReshardingConfigView
     from .finality import Finality
-    from .function_args import FunctionArgs
-    from .state_item import StateItem
-    from .rpc_light_client_execution_proof_request import RpcLightClientExecutionProofRequestTransaction
-    from .rpc_light_client_execution_proof_request import RpcLightClientExecutionProofRequestReceipt
-    from .rpc_light_client_execution_proof_request import RpcLightClientExecutionProofRequest
-    from .rpc_health_request import RpcHealthRequest
-    from .next_epoch_validator_info import NextEpochValidatorInfo
-    from .gas_key import GasKey
-    from .rpc_protocol_config_request import RpcProtocolConfigRequestBlockId
-    from .rpc_protocol_config_request import RpcProtocolConfigRequestFinality
-    from .rpc_protocol_config_request import RpcProtocolConfigRequestSyncCheckpoint
-    from .rpc_protocol_config_request import RpcProtocolConfigRequest
-    from .spice_chunk_endorsement_stats import SpiceChunkEndorsementStats
-    from .state_proof_view import StateProofView
-    from .epoch_id import EpochId
-    from .function_call_permission import FunctionCallPermission
-    from .json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error import JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountErrorResult
-    from .json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error import JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountErrorError
-    from .json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error import JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountError
-    from .error_wrapper_for_rpc_network_info_error import ErrorWrapperForRpcNetworkInfoErrorRequestValidationError
-    from .error_wrapper_for_rpc_network_info_error import ErrorWrapperForRpcNetworkInfoErrorHandlerError
-    from .error_wrapper_for_rpc_network_info_error import ErrorWrapperForRpcNetworkInfoErrorInternalError
-    from .error_wrapper_for_rpc_network_info_error import ErrorWrapperForRpcNetworkInfoError
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorUnknownReceiptInfo
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorUnknownReceipt
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorDepthExceededInfo
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorDepthExceeded
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorUnsupportedInfo
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorUnsupported
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorInternalErrorInfo
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorInternalError
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorOutcomesNotStored
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorWindowTooLargeInfo
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorWindowTooLarge
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorMalformedHintInfo
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorMalformedHint
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorBudgetExceededInfo
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorBudgetExceeded
-    from .rpc_receipt_to_tx_error import RpcReceiptToTxError
-    from .json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error import JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxErrorResult
-    from .json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error import JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxErrorError
-    from .json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error import JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxError
-    from .error_wrapper_for_rpc_call_function_error import ErrorWrapperForRpcCallFunctionErrorRequestValidationError
-    from .error_wrapper_for_rpc_call_function_error import ErrorWrapperForRpcCallFunctionErrorHandlerError
-    from .error_wrapper_for_rpc_call_function_error import ErrorWrapperForRpcCallFunctionErrorInternalError
-    from .error_wrapper_for_rpc_call_function_error import ErrorWrapperForRpcCallFunctionError
-    from .rpc_congestion_level_request import RpcCongestionLevelRequestBlockShardId
-    from .rpc_congestion_level_request import RpcCongestionLevelRequestChunkHash
-    from .rpc_congestion_level_request import RpcCongestionLevelRequest
+    from .error_wrapper_for_rpc_view_access_key_error import ErrorWrapperForRpcViewAccessKeyErrorRequestValidationError
+    from .error_wrapper_for_rpc_view_access_key_error import ErrorWrapperForRpcViewAccessKeyErrorHandlerError
+    from .error_wrapper_for_rpc_view_access_key_error import ErrorWrapperForRpcViewAccessKeyErrorInternalError
+    from .error_wrapper_for_rpc_view_access_key_error import ErrorWrapperForRpcViewAccessKeyError
+    from .rpc_view_gas_key_request import RpcViewGasKeyRequestBlockId
+    from .rpc_view_gas_key_request import RpcViewGasKeyRequestFinality
+    from .rpc_view_gas_key_request import RpcViewGasKeyRequestSyncCheckpoint
+    from .rpc_view_gas_key_request import RpcViewGasKeyRequest
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownBlockInfo
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownBlock
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorInvalidAccountInfo
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorInvalidAccount
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownAccountInfo
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownAccount
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUninitializedAccountInfo
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUninitializedAccount
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownAccessKeyInfo
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorUnknownAccessKey
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorInternalErrorInfo
+    from .rpc_view_access_key_error import RpcViewAccessKeyErrorInternalError
+    from .rpc_view_access_key_error import RpcViewAccessKeyError
+    from .chunk_distribution_network_config import ChunkDistributionNetworkConfig
+    from .access_key_creation_config_view import AccessKeyCreationConfigView
+    from .rpc_state_changes_error import RpcStateChangesErrorUnknownBlock
+    from .rpc_state_changes_error import RpcStateChangesErrorNotSyncedYet
+    from .rpc_state_changes_error import RpcStateChangesErrorInternalErrorInfo
+    from .rpc_state_changes_error import RpcStateChangesErrorInternalError
+    from .rpc_state_changes_error import RpcStateChangesErrorShardNotAppliedInfo
+    from .rpc_state_changes_error import RpcStateChangesErrorShardNotApplied
+    from .rpc_state_changes_error import RpcStateChangesError
+    from .json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error import JsonRpcResponseForRpcViewStateResponseAndRpcViewStateErrorResult
+    from .json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error import JsonRpcResponseForRpcViewStateResponseAndRpcViewStateErrorError
+    from .json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error import JsonRpcResponseForRpcViewStateResponseAndRpcViewStateError
     from .error_wrapper_for_rpc_view_account_error import ErrorWrapperForRpcViewAccountErrorRequestValidationError
     from .error_wrapper_for_rpc_view_account_error import ErrorWrapperForRpcViewAccountErrorHandlerError
     from .error_wrapper_for_rpc_view_account_error import ErrorWrapperForRpcViewAccountErrorInternalError
     from .error_wrapper_for_rpc_view_account_error import ErrorWrapperForRpcViewAccountError
-    from .rpc_client_config_error import RpcClientConfigErrorInternalErrorInfo
-    from .rpc_client_config_error import RpcClientConfigErrorInternalError
-    from .rpc_client_config_error import RpcClientConfigError
-    from .error_wrapper_for_rpc_validator_error import ErrorWrapperForRpcValidatorErrorRequestValidationError
-    from .error_wrapper_for_rpc_validator_error import ErrorWrapperForRpcValidatorErrorHandlerError
-    from .error_wrapper_for_rpc_validator_error import ErrorWrapperForRpcValidatorErrorInternalError
-    from .error_wrapper_for_rpc_validator_error import ErrorWrapperForRpcValidatorError
-    from .rpc_state_changes_in_block_response import RpcStateChangesInBlockResponse
+    from .peer_id import PeerId
+    from .add_gas_key_action import AddGasKeyAction
+    from .gcconfig import GCConfig
+    from .delegate_action import DelegateAction
+    from .epoch_id import EpochId
+    from .rpc_chunk_request import RpcChunkRequestBlockShardId
+    from .rpc_chunk_request import RpcChunkRequestChunkHash
+    from .rpc_chunk_request import RpcChunkRequest
     from .gas_key_list import GasKeyList
-    from .rpc_validator_response import RpcValidatorResponse
-    from .log_summary_style import LogSummaryStyle
-    from .json_rpc_request_for_experimental_changes_in_block import JsonRpcRequestForExperimentalChangesInBlock
-    from .detailed_debug_status import DetailedDebugStatus
-    from .rpc_known_producer import RpcKnownProducer
-    from .chunk_execution_roots_v1 import ChunkExecutionRootsV1
-    from .json_rpc_request_for_next_light_client_block import JsonRpcRequestForNextLightClientBlock
-    from .external_storage_config import ExternalStorageConfig
-    from .json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error import JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorResult
-    from .json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error import JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorError
-    from .json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error import JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeError
-    from .raw_state_init import RawStateInit
-    from .ml_dsa65public_key_handle import MlDsa65PublicKeyHandle
-    from .validator_stake_view_v1 import ValidatorStakeViewV1
+    from .ext_costs_config_view import ExtCostsConfigView
+    from .cost_gas_used import CostGasUsed
+    from .wasm_trap import WasmTrap
+    from .rpc_state_changes_in_block_response import RpcStateChangesInBlockResponse
+    from .cloud_archival_writer_config import CloudArchivalWriterConfig
+    from .rpc_gas_price_error import RpcGasPriceErrorInternalErrorInfo
+    from .rpc_gas_price_error import RpcGasPriceErrorInternalError
+    from .rpc_gas_price_error import RpcGasPriceErrorUnknownBlock
+    from .rpc_gas_price_error import RpcGasPriceError
+    from .rpc_gas_price_response import RpcGasPriceResponse
+    from .rpc_state_changes_in_block_by_type_response import RpcStateChangesInBlockByTypeResponse
+    from .rpc_light_client_execution_proof_request import RpcLightClientExecutionProofRequestTransaction
+    from .rpc_light_client_execution_proof_request import RpcLightClientExecutionProofRequestReceipt
+    from .rpc_light_client_execution_proof_request import RpcLightClientExecutionProofRequest
+    from .bandwidth_request_bitmap import BandwidthRequestBitmap
+    from .json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofErrorResult
+    from .json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofErrorError
+    from .json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofError
+    from .error_wrapper_for_rpc_client_config_error import ErrorWrapperForRpcClientConfigErrorRequestValidationError
+    from .error_wrapper_for_rpc_client_config_error import ErrorWrapperForRpcClientConfigErrorHandlerError
+    from .error_wrapper_for_rpc_client_config_error import ErrorWrapperForRpcClientConfigErrorInternalError
+    from .error_wrapper_for_rpc_client_config_error import ErrorWrapperForRpcClientConfigError
+    from .json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error import JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockErrorResult
+    from .json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error import JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockErrorError
+    from .json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error import JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockError
+    from .account_view import AccountView
+    from .json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error import JsonRpcResponseForRpcTransactionResponseAndRpcTransactionErrorResult
+    from .json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error import JsonRpcResponseForRpcTransactionResponseAndRpcTransactionErrorError
+    from .json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error import JsonRpcResponseForRpcTransactionResponseAndRpcTransactionError
+    from .rpc_send_transaction_request import RpcSendTransactionRequest
+    from .execution_outcome_view import ExecutionOutcomeView
+    from .rpc_receipt_request import RpcReceiptRequest
+    from .spice_chunk_id import SpiceChunkId
+    from .method_resolve_error import MethodResolveError
+    from .error_wrapper_for_rpc_status_error import ErrorWrapperForRpcStatusErrorRequestValidationError
+    from .error_wrapper_for_rpc_status_error import ErrorWrapperForRpcStatusErrorHandlerError
+    from .error_wrapper_for_rpc_status_error import ErrorWrapperForRpcStatusErrorInternalError
+    from .error_wrapper_for_rpc_status_error import ErrorWrapperForRpcStatusError
+    from .external_calls_config_view import ExternalCallsConfigView
+    from .shard_uid import ShardUId
+    from .rpc_light_client_next_block_request import RpcLightClientNextBlockRequest
+    from .error_wrapper_for_rpc_view_access_key_list_error import ErrorWrapperForRpcViewAccessKeyListErrorRequestValidationError
+    from .error_wrapper_for_rpc_view_access_key_list_error import ErrorWrapperForRpcViewAccessKeyListErrorHandlerError
+    from .error_wrapper_for_rpc_view_access_key_list_error import ErrorWrapperForRpcViewAccessKeyListErrorInternalError
+    from .error_wrapper_for_rpc_view_access_key_list_error import ErrorWrapperForRpcViewAccessKeyListError
+    from .view_state_result import ViewStateResult
+    from .rpc_chunk_response import RpcChunkResponse
+    from .error_wrapper_for_rpc_view_code_error import ErrorWrapperForRpcViewCodeErrorRequestValidationError
+    from .error_wrapper_for_rpc_view_code_error import ErrorWrapperForRpcViewCodeErrorHandlerError
+    from .error_wrapper_for_rpc_view_code_error import ErrorWrapperForRpcViewCodeErrorInternalError
+    from .error_wrapper_for_rpc_view_code_error import ErrorWrapperForRpcViewCodeError
+    from .json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesErrorResult
+    from .json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesErrorError
+    from .json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesError
+    from .error_wrapper_for_rpc_call_function_error import ErrorWrapperForRpcCallFunctionErrorRequestValidationError
+    from .error_wrapper_for_rpc_call_function_error import ErrorWrapperForRpcCallFunctionErrorHandlerError
+    from .error_wrapper_for_rpc_call_function_error import ErrorWrapperForRpcCallFunctionErrorInternalError
+    from .error_wrapper_for_rpc_call_function_error import ErrorWrapperForRpcCallFunctionError
+    from .json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error import JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceErrorResult
+    from .json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error import JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceErrorError
+    from .json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error import JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceError
+    from .rpc_query_response import RpcQueryResponseAccountView
+    from .rpc_query_response import RpcQueryResponseContractCodeView
+    from .rpc_query_response import RpcQueryResponseViewStateResult
+    from .rpc_query_response import RpcQueryResponseCallResult
+    from .rpc_query_response import RpcQueryResponseAccessKeyView
+    from .rpc_query_response import RpcQueryResponseAccessKeyList
+    from .rpc_query_response import RpcQueryResponseGasKeyNoncesView
+    from .rpc_query_response import RpcQueryResponse
+    from .rpc_transaction_response import RpcTransactionResponseFinalExecutionOutcomeWithReceiptView
+    from .rpc_transaction_response import RpcTransactionResponseFinalExecutionOutcomeView
+    from .rpc_transaction_response import RpcTransactionResponse
+    from .rpc_receipt_to_tx_request import RpcReceiptToTxRequest
+    from .fee import Fee
+    from .json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error import JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxErrorResult
+    from .json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error import JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxErrorError
+    from .json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error import JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxError
+    from .indexer_chunk_view import IndexerChunkView
+    from .contract_code_view import ContractCodeView
     from .rpc_chunk_error import RpcChunkErrorInternalErrorInfo
     from .rpc_chunk_error import RpcChunkErrorInternalError
     from .rpc_chunk_error import RpcChunkErrorUnknownBlock
@@ -570,669 +367,35 @@ if TYPE_CHECKING:
     from .rpc_chunk_error import RpcChunkErrorUnknownChunk
     from .rpc_chunk_error import RpcChunkError
     from .json_rpc_request_for_experimental_light_client_block_proof import JsonRpcRequestForExperimentalLightClientBlockProof
-    from .invalid_tx_error import InvalidTxErrorInvalidAccessKeyError
-    from .invalid_tx_error import InvalidTxErrorInvalidSignerIdPayload
-    from .invalid_tx_error import InvalidTxErrorInvalidSignerId
-    from .invalid_tx_error import InvalidTxErrorSignerDoesNotExistPayload
-    from .invalid_tx_error import InvalidTxErrorSignerDoesNotExist
-    from .invalid_tx_error import InvalidTxErrorInvalidNoncePayload
-    from .invalid_tx_error import InvalidTxErrorInvalidNonce
-    from .invalid_tx_error import InvalidTxErrorNonceTooLargePayload
-    from .invalid_tx_error import InvalidTxErrorNonceTooLarge
-    from .invalid_tx_error import InvalidTxErrorInvalidReceiverIdPayload
-    from .invalid_tx_error import InvalidTxErrorInvalidReceiverId
-    from .invalid_tx_error import InvalidTxErrorInvalidSignature
-    from .invalid_tx_error import InvalidTxErrorNotEnoughBalancePayload
-    from .invalid_tx_error import InvalidTxErrorNotEnoughBalance
-    from .invalid_tx_error import InvalidTxErrorLackBalanceForStatePayload
-    from .invalid_tx_error import InvalidTxErrorLackBalanceForState
-    from .invalid_tx_error import InvalidTxErrorCostOverflow
-    from .invalid_tx_error import InvalidTxErrorInvalidChain
-    from .invalid_tx_error import InvalidTxErrorExpired
-    from .invalid_tx_error import InvalidTxErrorActionsValidation
-    from .invalid_tx_error import InvalidTxErrorTransactionSizeExceededPayload
-    from .invalid_tx_error import InvalidTxErrorTransactionSizeExceeded
-    from .invalid_tx_error import InvalidTxErrorInvalidTransactionVersion
-    from .invalid_tx_error import InvalidTxErrorStorageError
-    from .invalid_tx_error import InvalidTxErrorShardCongestedPayload
-    from .invalid_tx_error import InvalidTxErrorShardCongested
-    from .invalid_tx_error import InvalidTxErrorShardStuckPayload
-    from .invalid_tx_error import InvalidTxErrorShardStuck
-    from .invalid_tx_error import InvalidTxErrorInvalidNonceIndexPayload
-    from .invalid_tx_error import InvalidTxErrorInvalidNonceIndex
-    from .invalid_tx_error import InvalidTxErrorNotEnoughGasKeyBalancePayload
-    from .invalid_tx_error import InvalidTxErrorNotEnoughGasKeyBalance
-    from .invalid_tx_error import InvalidTxErrorNotEnoughBalanceForDepositPayload
-    from .invalid_tx_error import InvalidTxErrorNotEnoughBalanceForDeposit
-    from .invalid_tx_error import InvalidTxErrorContractNotFoundPayload
-    from .invalid_tx_error import InvalidTxErrorContractNotFound
-    from .invalid_tx_error import InvalidTxErrorExternalCallChunkShareReachedPayload
-    from .invalid_tx_error import InvalidTxErrorExternalCallChunkShareReached
-    from .invalid_tx_error import InvalidTxError
-    from .json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesErrorResult
-    from .json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesErrorError
-    from .json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesError
-    from .rpc_transaction_response import RpcTransactionResponseFinalExecutionOutcomeWithReceiptView
-    from .rpc_transaction_response import RpcTransactionResponseFinalExecutionOutcomeView
-    from .rpc_transaction_response import RpcTransactionResponse
-    from .rpc_light_client_execution_proof_response import RpcLightClientExecutionProofResponse
+    from .error_wrapper_for_rpc_state_changes_error import ErrorWrapperForRpcStateChangesErrorRequestValidationError
+    from .error_wrapper_for_rpc_state_changes_error import ErrorWrapperForRpcStateChangesErrorHandlerError
+    from .error_wrapper_for_rpc_state_changes_error import ErrorWrapperForRpcStateChangesErrorInternalError
+    from .error_wrapper_for_rpc_state_changes_error import ErrorWrapperForRpcStateChangesError
+    from .use_global_contract_action import UseGlobalContractAction
+    from .genesis_config_error import GenesisConfigError
+    from .rpc_block_response import RpcBlockResponse
+    from .rpc_view_state_request import RpcViewStateRequestBlockId
+    from .rpc_view_state_request import RpcViewStateRequestFinality
+    from .rpc_view_state_request import RpcViewStateRequestSyncCheckpoint
+    from .rpc_view_state_request import RpcViewStateRequest
+    from .json_rpc_request_for_experimental_receipt_to_tx import JsonRpcRequestForExperimentalReceiptToTx
+    from .next_epoch_validator_info import NextEpochValidatorInfo
+    from .deterministic_state_init_action import DeterministicStateInitAction
+    from .rpc_maintenance_windows_error import RpcMaintenanceWindowsErrorInternalErrorInfo
+    from .rpc_maintenance_windows_error import RpcMaintenanceWindowsErrorInternalError
+    from .rpc_maintenance_windows_error import RpcMaintenanceWindowsError
     from .rpc_receipt_error import RpcReceiptErrorInternalErrorInfo
     from .rpc_receipt_error import RpcReceiptErrorInternalError
     from .rpc_receipt_error import RpcReceiptErrorUnknownReceiptInfo
     from .rpc_receipt_error import RpcReceiptErrorUnknownReceipt
     from .rpc_receipt_error import RpcReceiptError
-    from .json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error import JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockErrorResult
-    from .json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error import JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockErrorError
-    from .json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error import JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockError
-    from .duration_as_std_schema_provider import DurationAsStdSchemaProvider
-    from .account_id_validity_rules_version import AccountIdValidityRulesVersion
-    from .rpc_chunk_request import RpcChunkRequestBlockShardId
-    from .rpc_chunk_request import RpcChunkRequestChunkHash
-    from .rpc_chunk_request import RpcChunkRequest
-    from .timeout_error_cause import TimeoutErrorCauseCause
-    from .timeout_error_cause import TimeoutErrorCauseCauseStatus
-    from .timeout_error_cause import TimeoutErrorCauseCauseShardId
-    from .timeout_error_cause import TimeoutErrorCauseCauseDebugInfo
-    from .timeout_error_cause import TimeoutErrorCause
-    from .error_wrapper_for_rpc_indexer_block_error import ErrorWrapperForRpcIndexerBlockErrorRequestValidationError
-    from .error_wrapper_for_rpc_indexer_block_error import ErrorWrapperForRpcIndexerBlockErrorHandlerError
-    from .error_wrapper_for_rpc_indexer_block_error import ErrorWrapperForRpcIndexerBlockErrorInternalError
-    from .error_wrapper_for_rpc_indexer_block_error import ErrorWrapperForRpcIndexerBlockError
-    from .sync_concurrency import SyncConcurrency
-    from .deterministic_state_init_action import DeterministicStateInitAction
-    from .json_rpc_response_for_rpc_block_response_and_rpc_block_error import JsonRpcResponseForRpcBlockResponseAndRpcBlockErrorResult
-    from .json_rpc_response_for_rpc_block_response_and_rpc_block_error import JsonRpcResponseForRpcBlockResponseAndRpcBlockErrorError
-    from .json_rpc_response_for_rpc_block_response_and_rpc_block_error import JsonRpcResponseForRpcBlockResponseAndRpcBlockError
-    from .json_rpc_request_for_maintenance_windows import JsonRpcRequestForMaintenanceWindows
-    from .json_rpc_request_for_tx_status import JsonRpcRequestForTxStatus
-    from .json_rpc_response_for_rpc_validator_response_and_rpc_validator_error import JsonRpcResponseForRpcValidatorResponseAndRpcValidatorErrorResult
-    from .json_rpc_response_for_rpc_validator_response_and_rpc_validator_error import JsonRpcResponseForRpcValidatorResponseAndRpcValidatorErrorError
-    from .json_rpc_response_for_rpc_validator_response_and_rpc_validator_error import JsonRpcResponseForRpcValidatorResponseAndRpcValidatorError
-    from .rpc_call_function_response import RpcCallFunctionResponse
-    from .use_global_contract_action import UseGlobalContractAction
-    from .account_info import AccountInfo
-    from .json_rpc_request_for_health import JsonRpcRequestForHealth
-    from .json_rpc_request_for_block import JsonRpcRequestForBlock
-    from .error_wrapper_for_genesis_config_error import ErrorWrapperForGenesisConfigErrorRequestValidationError
-    from .error_wrapper_for_genesis_config_error import ErrorWrapperForGenesisConfigErrorHandlerError
-    from .error_wrapper_for_genesis_config_error import ErrorWrapperForGenesisConfigErrorInternalError
-    from .error_wrapper_for_genesis_config_error import ErrorWrapperForGenesisConfigError
-    from .sync_config import SyncConfig
-    from .delete_key_action import DeleteKeyAction
-    from .error_wrapper_for_rpc_view_code_error import ErrorWrapperForRpcViewCodeErrorRequestValidationError
-    from .error_wrapper_for_rpc_view_code_error import ErrorWrapperForRpcViewCodeErrorHandlerError
-    from .error_wrapper_for_rpc_view_code_error import ErrorWrapperForRpcViewCodeErrorInternalError
-    from .error_wrapper_for_rpc_view_code_error import ErrorWrapperForRpcViewCodeError
-    from .json_rpc_request_for_experimental_light_client_chunk_execution_proof import JsonRpcRequestForExperimentalLightClientChunkExecutionProof
-    from .wasm_trap import WasmTrap
-    from .json_rpc_request_for_experimental_receipt_to_tx import JsonRpcRequestForExperimentalReceiptToTx
-    from .error_wrapper_for_rpc_client_config_error import ErrorWrapperForRpcClientConfigErrorRequestValidationError
-    from .error_wrapper_for_rpc_client_config_error import ErrorWrapperForRpcClientConfigErrorHandlerError
-    from .error_wrapper_for_rpc_client_config_error import ErrorWrapperForRpcClientConfigErrorInternalError
-    from .error_wrapper_for_rpc_client_config_error import ErrorWrapperForRpcClientConfigError
-    from .validator_kickout_view import ValidatorKickoutView
-    from .current_epoch_validator_info import CurrentEpochValidatorInfo
-    from .json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error import JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockErrorResult
-    from .json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error import JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockErrorError
-    from .json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error import JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockError
-    from .json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error import JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoErrorResult
-    from .json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error import JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoErrorError
-    from .json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error import JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoError
-    from .near_gas import NearGas
-    from .strict_model import StrictBaseModel
-    from .rpc_state_changes_in_block_by_type_response import RpcStateChangesInBlockByTypeResponse
-    from .rpc_network_info_request import RpcNetworkInfoRequest
-    from .error_wrapper_for_rpc_protocol_config_error import ErrorWrapperForRpcProtocolConfigErrorRequestValidationError
-    from .error_wrapper_for_rpc_protocol_config_error import ErrorWrapperForRpcProtocolConfigErrorHandlerError
-    from .error_wrapper_for_rpc_protocol_config_error import ErrorWrapperForRpcProtocolConfigErrorInternalError
-    from .error_wrapper_for_rpc_protocol_config_error import ErrorWrapperForRpcProtocolConfigError
-    from .json_rpc_request_for_experimental_view_access_key_list import JsonRpcRequestForExperimentalViewAccessKeyList
-    from .nonce_mode import NonceMode
-    from .rpc_view_code_error import RpcViewCodeErrorUnknownBlockInfo
-    from .rpc_view_code_error import RpcViewCodeErrorUnknownBlock
-    from .rpc_view_code_error import RpcViewCodeErrorInvalidAccountInfo
-    from .rpc_view_code_error import RpcViewCodeErrorInvalidAccount
-    from .rpc_view_code_error import RpcViewCodeErrorUnknownAccountInfo
-    from .rpc_view_code_error import RpcViewCodeErrorUnknownAccount
-    from .rpc_view_code_error import RpcViewCodeErrorUninitializedAccountInfo
-    from .rpc_view_code_error import RpcViewCodeErrorUninitializedAccount
-    from .rpc_view_code_error import RpcViewCodeErrorNoContractCodeInfo
-    from .rpc_view_code_error import RpcViewCodeErrorNoContractCode
-    from .rpc_view_code_error import RpcViewCodeErrorInternalErrorInfo
-    from .rpc_view_code_error import RpcViewCodeErrorInternalError
-    from .rpc_view_code_error import RpcViewCodeError
-    from .rpc_light_client_state_proof_request import RpcLightClientStateProofRequest
-    from .witness_config_view import WitnessConfigView
-    from .final_execution_outcome_view import FinalExecutionOutcomeView
-    from .sync_checkpoint import SyncCheckpoint
-    from .rpc_indexer_block_request import RpcIndexerBlockRequest
-    from .call_result import CallResult
-    from .rpc_network_info_response import RpcNetworkInfoResponse
-    from .account_creation_config_view import AccountCreationConfigView
-    from .rpc_receipt_to_tx_response import RpcReceiptToTxResponse
-    from .status_sync_info import StatusSyncInfo
-    from .rpc_view_access_key_list_response import RpcViewAccessKeyListResponse
-    from .rpc_receipt_response import RpcReceiptResponse
-    from .json_rpc_request_for_experimental_genesis_config import JsonRpcRequestForExperimentalGenesisConfig
-    from .json_rpc_request_for_experimental_split_storage_info import JsonRpcRequestForExperimentalSplitStorageInfo
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUnknownBlockInfo
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUnknownBlock
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorInvalidAccountInfo
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorInvalidAccount
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUnknownAccountInfo
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUnknownAccount
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUninitializedAccountInfo
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUninitializedAccount
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorTooManyAccessKeysInfo
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorTooManyAccessKeys
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorInternalErrorInfo
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorInternalError
-    from .rpc_view_access_key_list_error import RpcViewAccessKeyListError
-    from .indexer_shard import IndexerShard
-    from .gas_key_nonces_view import GasKeyNoncesView
-    from .deterministic_account_state_init_v1 import DeterministicAccountStateInitV1
-    from .fee import Fee
-    from .rpc_view_access_key_list_request import RpcViewAccessKeyListRequestBlockId
-    from .rpc_view_access_key_list_request import RpcViewAccessKeyListRequestFinality
-    from .rpc_view_access_key_list_request import RpcViewAccessKeyListRequestSyncCheckpoint
-    from .rpc_view_access_key_list_request import RpcViewAccessKeyListRequest
-    from .transfer_to_gas_key_action import TransferToGasKeyAction
-    from .json_rpc_request_for_broadcast_tx_async import JsonRpcRequestForBroadcastTxAsync
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownBlockInfo
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownBlock
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorInvalidAccountInfo
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorInvalidAccount
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownAccountInfo
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownAccount
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownGasKeyInfo
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownGasKey
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorInternalErrorInfo
-    from .rpc_view_gas_key_error import RpcViewGasKeyErrorInternalError
-    from .rpc_view_gas_key_error import RpcViewGasKeyError
-    from .missing_trie_value import MissingTrieValue
-    from .authorization_context import AuthorizationContextExternalContractCall
-    from .authorization_context import AuthorizationContextAccessKey
-    from .authorization_context import AuthorizationContext
-    from .trie_split import TrieSplit
-    from .error_wrapper_for_rpc_view_state_error import ErrorWrapperForRpcViewStateErrorRequestValidationError
-    from .error_wrapper_for_rpc_view_state_error import ErrorWrapperForRpcViewStateErrorHandlerError
-    from .error_wrapper_for_rpc_view_state_error import ErrorWrapperForRpcViewStateErrorInternalError
-    from .error_wrapper_for_rpc_view_state_error import ErrorWrapperForRpcViewStateError
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorDataUnavailableInfo
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorDataUnavailable
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorIncompleteDataInfo
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorIncompleteData
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorUnsupportedInfo
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorUnsupported
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorLimitExceeded
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorBusy
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorInternalErrorInfo
-    from .rpc_indexer_block_error import RpcIndexerBlockErrorInternalError
-    from .rpc_indexer_block_error import RpcIndexerBlockError
-    from .invalid_access_key_error import InvalidAccessKeyErrorAccessKeyNotFoundPayload
-    from .invalid_access_key_error import InvalidAccessKeyErrorAccessKeyNotFound
-    from .invalid_access_key_error import InvalidAccessKeyErrorReceiverMismatchPayload
-    from .invalid_access_key_error import InvalidAccessKeyErrorReceiverMismatch
-    from .invalid_access_key_error import InvalidAccessKeyErrorMethodNameMismatchPayload
-    from .invalid_access_key_error import InvalidAccessKeyErrorMethodNameMismatch
-    from .invalid_access_key_error import InvalidAccessKeyErrorRequiresFullAccess
-    from .invalid_access_key_error import InvalidAccessKeyErrorNotEnoughAllowancePayload
-    from .invalid_access_key_error import InvalidAccessKeyErrorNotEnoughAllowance
-    from .invalid_access_key_error import InvalidAccessKeyErrorDepositWithFunctionCall
-    from .invalid_access_key_error import InvalidAccessKeyErrorDelegateActionRequiresNonGasKey
-    from .invalid_access_key_error import InvalidAccessKeyErrorDelegateActionRequiresGasKey
-    from .invalid_access_key_error import InvalidAccessKeyError
-    from .json_rpc_response_for_rpc_status_response_and_rpc_status_error import JsonRpcResponseForRpcStatusResponseAndRpcStatusErrorResult
-    from .json_rpc_response_for_rpc_status_response_and_rpc_status_error import JsonRpcResponseForRpcStatusResponseAndRpcStatusErrorError
-    from .json_rpc_response_for_rpc_status_response_and_rpc_status_error import JsonRpcResponseForRpcStatusResponseAndRpcStatusError
-    from .json_rpc_request_for_tx import JsonRpcRequestForTx
-    from .account_with_public_key import AccountWithPublicKey
-    from .json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error import JsonRpcResponseForRpcViewStateResponseAndRpcViewStateErrorResult
-    from .json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error import JsonRpcResponseForRpcViewStateResponseAndRpcViewStateErrorError
-    from .json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error import JsonRpcResponseForRpcViewStateResponseAndRpcViewStateError
-    from .rpc_light_client_block_proof_response import RpcLightClientBlockProofResponse
-    from .ecc_transaction import EccTransaction
-    from .json_rpc_request_for_chunk import JsonRpcRequestForChunk
-    from .json_rpc_request_for_experimental_view_code import JsonRpcRequestForExperimentalViewCode
-    from .prepare_error import PrepareError
-    from .rpc_health_response import RpcHealthResponse
-    from .chunk_execution_proof_view import ChunkExecutionProofView
-    from .json_rpc_request_for_validators import JsonRpcRequestForValidators
-    from .json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error import JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyErrorResult
-    from .json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error import JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyErrorError
-    from .json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error import JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyError
-    from .json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error import JsonRpcResponseForRpcTransactionResponseAndRpcTransactionErrorResult
-    from .json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error import JsonRpcResponseForRpcTransactionResponseAndRpcTransactionErrorError
-    from .json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error import JsonRpcResponseForRpcTransactionResponseAndRpcTransactionError
-    from .gas_key_info_view import GasKeyInfoView
-    from .rpc_split_storage_info_request import RpcSplitStorageInfoRequest
-    from .rpc_query_error import RpcQueryErrorNoSyncedBlocks
-    from .rpc_query_error import RpcQueryErrorUnavailableShardInfo
-    from .rpc_query_error import RpcQueryErrorUnavailableShard
-    from .rpc_query_error import RpcQueryErrorGarbageCollectedBlockInfo
-    from .rpc_query_error import RpcQueryErrorGarbageCollectedBlock
-    from .rpc_query_error import RpcQueryErrorUnknownBlockInfo
-    from .rpc_query_error import RpcQueryErrorUnknownBlock
-    from .rpc_query_error import RpcQueryErrorInvalidAccountInfo
-    from .rpc_query_error import RpcQueryErrorInvalidAccount
-    from .rpc_query_error import RpcQueryErrorUnknownAccountInfo
-    from .rpc_query_error import RpcQueryErrorUnknownAccount
-    from .rpc_query_error import RpcQueryErrorUninitializedAccountInfo
-    from .rpc_query_error import RpcQueryErrorUninitializedAccount
-    from .rpc_query_error import RpcQueryErrorInvalidStateInitInfo
-    from .rpc_query_error import RpcQueryErrorInvalidStateInit
-    from .rpc_query_error import RpcQueryErrorNoContractCodeInfo
-    from .rpc_query_error import RpcQueryErrorNoContractCode
-    from .rpc_query_error import RpcQueryErrorTooLargeContractStateInfo
-    from .rpc_query_error import RpcQueryErrorTooLargeContractState
-    from .rpc_query_error import RpcQueryErrorUnknownAccessKeyInfo
-    from .rpc_query_error import RpcQueryErrorUnknownAccessKey
-    from .rpc_query_error import RpcQueryErrorUnknownGasKeyInfo
-    from .rpc_query_error import RpcQueryErrorUnknownGasKey
-    from .rpc_query_error import RpcQueryErrorTooManyAccessKeysInfo
-    from .rpc_query_error import RpcQueryErrorTooManyAccessKeys
-    from .rpc_query_error import RpcQueryErrorContractExecutionErrorInfo
-    from .rpc_query_error import RpcQueryErrorContractExecutionError
-    from .rpc_query_error import RpcQueryErrorExternalCallRefusedInfo
-    from .rpc_query_error import RpcQueryErrorExternalCallRefused
-    from .rpc_query_error import RpcQueryErrorNoGlobalContractCodeInfo
-    from .rpc_query_error import RpcQueryErrorNoGlobalContractCode
-    from .rpc_query_error import RpcQueryErrorInternalErrorInfo
-    from .rpc_query_error import RpcQueryErrorInternalError
-    from .rpc_query_error import RpcQueryError
-    from .data_receipt_creation_config_view import DataReceiptCreationConfigView
-    from .json_rpc_request_for_experimental_maintenance_windows import JsonRpcRequestForExperimentalMaintenanceWindows
-    from .peer_info_view import PeerInfoView
-    from .rpc_call_function_error import RpcCallFunctionErrorUnknownBlockInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorUnknownBlock
-    from .rpc_call_function_error import RpcCallFunctionErrorInvalidAccountInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorInvalidAccount
-    from .rpc_call_function_error import RpcCallFunctionErrorUnknownAccountInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorUnknownAccount
-    from .rpc_call_function_error import RpcCallFunctionErrorUninitializedAccountInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorUninitializedAccount
-    from .rpc_call_function_error import RpcCallFunctionErrorInvalidStateInitInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorInvalidStateInit
-    from .rpc_call_function_error import RpcCallFunctionErrorNoContractCodeInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorNoContractCode
-    from .rpc_call_function_error import RpcCallFunctionErrorNoGlobalContractCodeInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorNoGlobalContractCode
-    from .rpc_call_function_error import RpcCallFunctionErrorContractExecutionErrorInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorContractExecutionError
-    from .rpc_call_function_error import RpcCallFunctionErrorExternalCallRefusedInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorExternalCallRefused
-    from .rpc_call_function_error import RpcCallFunctionErrorInternalErrorInfo
-    from .rpc_call_function_error import RpcCallFunctionErrorInternalError
-    from .rpc_call_function_error import RpcCallFunctionError
-    from .congestion_info_view import CongestionInfoView
-    from .error_wrapper_for_rpc_gas_price_error import ErrorWrapperForRpcGasPriceErrorRequestValidationError
-    from .error_wrapper_for_rpc_gas_price_error import ErrorWrapperForRpcGasPriceErrorHandlerError
-    from .error_wrapper_for_rpc_gas_price_error import ErrorWrapperForRpcGasPriceErrorInternalError
-    from .error_wrapper_for_rpc_gas_price_error import ErrorWrapperForRpcGasPriceError
-    from .dynamic_resharding_config_view import DynamicReshardingConfigView
-    from .account_data_view import AccountDataView
-    from .add_key_action import AddKeyAction
-    from .error_wrapper_for_rpc_query_error import ErrorWrapperForRpcQueryErrorRequestValidationError
-    from .error_wrapper_for_rpc_query_error import ErrorWrapperForRpcQueryErrorHandlerError
-    from .error_wrapper_for_rpc_query_error import ErrorWrapperForRpcQueryErrorInternalError
-    from .error_wrapper_for_rpc_query_error import ErrorWrapperForRpcQueryError
-    from .json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error import JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyErrorResult
-    from .json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error import JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyErrorError
-    from .json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error import JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyError
-    from .signed_transaction_view import SignedTransactionView
-    from .tracked_shards_config import TrackedShardsConfigNoShards
-    from .tracked_shards_config import TrackedShardsConfigShards
-    from .tracked_shards_config import TrackedShardsConfigAllShards
-    from .tracked_shards_config import TrackedShardsConfigShadowValidator
-    from .tracked_shards_config import TrackedShardsConfigSchedule
-    from .tracked_shards_config import TrackedShardsConfigAccounts
-    from .tracked_shards_config import TrackedShardsConfig
-    from .execution_outcome_view import ExecutionOutcomeView
-    from .runtime_fees_config_view import RuntimeFeesConfigView
-    from .state_sync_config import StateSyncConfig
-    from .rpc_light_client_state_proof_response import RpcLightClientStateProofResponse
-    from .json_rpc_request_for_experimental_indexer_block import JsonRpcRequestForExperimentalIndexerBlock
-    from .rpc_gas_price_response import RpcGasPriceResponse
-    from .rpc_view_code_response import RpcViewCodeResponse
-    from .json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error import JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListErrorResult
-    from .json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error import JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListErrorError
-    from .json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error import JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListError
-    from .delete_account_action import DeleteAccountAction
-    from .chunk_header_view import ChunkHeaderView
-    from .range_of_uint64 import RangeOfUint64
-    from .access_key_view import AccessKeyView
-    from .rpc_receipt_request import RpcReceiptRequest
-    from .runtime_config_view import RuntimeConfigView
-    from .storage_get_mode import StorageGetMode
-    from .chunk_transaction_view import ChunkTransactionViewKind
-    from .chunk_transaction_view import ChunkTransactionViewKind1
-    from .chunk_transaction_view import ChunkTransactionView
-    from .json_rpc_request_for_changes import JsonRpcRequestForChanges
-    from .rpc_transaction_status_request import RpcTransactionStatusRequestSignedTxBase64
-    from .rpc_transaction_status_request import RpcTransactionStatusRequestSenderAccountIdTxHash
-    from .rpc_transaction_status_request import RpcTransactionStatusRequest
-    from .access_key_permission_view import AccessKeyPermissionViewFullAccess
-    from .access_key_permission_view import AccessKeyPermissionViewFunctionCallPayload
-    from .access_key_permission_view import AccessKeyPermissionViewFunctionCall
-    from .access_key_permission_view import AccessKeyPermissionViewGasKeyFunctionCallPayload
-    from .access_key_permission_view import AccessKeyPermissionViewGasKeyFunctionCall
-    from .access_key_permission_view import AccessKeyPermissionViewGasKeyFullAccessPayload
-    from .access_key_permission_view import AccessKeyPermissionViewGasKeyFullAccess
-    from .access_key_permission_view import AccessKeyPermissionView
-    from .error_wrapper_for_rpc_view_gas_key_error import ErrorWrapperForRpcViewGasKeyErrorRequestValidationError
-    from .error_wrapper_for_rpc_view_gas_key_error import ErrorWrapperForRpcViewGasKeyErrorHandlerError
-    from .error_wrapper_for_rpc_view_gas_key_error import ErrorWrapperForRpcViewGasKeyErrorInternalError
-    from .error_wrapper_for_rpc_view_gas_key_error import ErrorWrapperForRpcViewGasKeyError
-    from .rpc_status_error import RpcStatusErrorNodeIsSyncing
-    from .rpc_status_error import RpcStatusErrorNoNewBlocksInfo
-    from .rpc_status_error import RpcStatusErrorNoNewBlocks
-    from .rpc_status_error import RpcStatusErrorEpochOutOfBoundsInfo
-    from .rpc_status_error import RpcStatusErrorEpochOutOfBounds
-    from .rpc_status_error import RpcStatusErrorInternalErrorInfo
-    from .rpc_status_error import RpcStatusErrorInternalError
-    from .rpc_status_error import RpcStatusError
-    from .rpc_call_function_request import RpcCallFunctionRequestBlockId
-    from .rpc_call_function_request import RpcCallFunctionRequestFinality
-    from .rpc_call_function_request import RpcCallFunctionRequestSyncCheckpoint
-    from .rpc_call_function_request import RpcCallFunctionRequest
-    from .json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error import JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoErrorResult
-    from .json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error import JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoErrorError
-    from .json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error import JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoError
-    from .error_wrapper_for_rpc_light_client_proof_error import ErrorWrapperForRpcLightClientProofErrorRequestValidationError
-    from .error_wrapper_for_rpc_light_client_proof_error import ErrorWrapperForRpcLightClientProofErrorHandlerError
-    from .error_wrapper_for_rpc_light_client_proof_error import ErrorWrapperForRpcLightClientProofErrorInternalError
-    from .error_wrapper_for_rpc_light_client_proof_error import ErrorWrapperForRpcLightClientProofError
-    from .account_view import AccountView
-    from .rpc_view_state_error import RpcViewStateErrorUnknownBlockInfo
-    from .rpc_view_state_error import RpcViewStateErrorUnknownBlock
-    from .rpc_view_state_error import RpcViewStateErrorInvalidAccountInfo
-    from .rpc_view_state_error import RpcViewStateErrorInvalidAccount
-    from .rpc_view_state_error import RpcViewStateErrorUnknownAccountInfo
-    from .rpc_view_state_error import RpcViewStateErrorUnknownAccount
-    from .rpc_view_state_error import RpcViewStateErrorUninitializedAccountInfo
-    from .rpc_view_state_error import RpcViewStateErrorUninitializedAccount
-    from .rpc_view_state_error import RpcViewStateErrorTooLargeContractStateInfo
-    from .rpc_view_state_error import RpcViewStateErrorTooLargeContractState
-    from .rpc_view_state_error import RpcViewStateErrorInternalErrorInfo
-    from .rpc_view_state_error import RpcViewStateErrorInternalError
-    from .rpc_view_state_error import RpcViewStateError
-    from .transaction_nonce import TransactionNonceNoncePayload
-    from .transaction_nonce import TransactionNonceNonce
-    from .transaction_nonce import TransactionNonceGasKeyNoncePayload
-    from .transaction_nonce import TransactionNonceGasKeyNonce
-    from .transaction_nonce import TransactionNonce
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnknownBlock
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorInconsistentStateInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorInconsistentState
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorNotConfirmedInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorNotConfirmed
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnknownTransactionOrReceiptInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnknownTransactionOrReceipt
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnavailableShardInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnavailableShard
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorShardNotTrackedInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorShardNotTracked
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorTargetShardMismatchInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorTargetShardMismatch
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorStateNotAvailableInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorStateNotAvailable
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorChunkNotCertifiedInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorChunkNotCertified
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorLightClientHeadTooOldInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorLightClientHeadTooOld
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorInternalErrorInfo
-    from .rpc_light_client_proof_error import RpcLightClientProofErrorInternalError
-    from .rpc_light_client_proof_error import RpcLightClientProofError
-    from .known_producer_view import KnownProducerView
-    from .signed_transaction import SignedTransaction
-    from .rpc_validator_request import RpcValidatorRequestEpochId
-    from .rpc_validator_request import RpcValidatorRequestBlockId
-    from .rpc_validator_request import RpcValidatorRequestLatest
-    from .rpc_validator_request import RpcValidatorRequest
-    from .block_id import BlockIdBlockHeight
-    from .block_id import BlockIdCryptoHash
-    from .block_id import BlockId
-    from .genesis_config_request import GenesisConfigRequest
-    from .json_rpc_request_for_experimental_tx_status import JsonRpcRequestForExperimentalTxStatus
-    from .merkle_path_item import MerklePathItem
-    from .create_account_action import CreateAccountAction
-    from .rpc_view_state_request import RpcViewStateRequestBlockId
-    from .rpc_view_state_request import RpcViewStateRequestFinality
-    from .rpc_view_state_request import RpcViewStateRequestSyncCheckpoint
-    from .rpc_view_state_request import RpcViewStateRequest
-    from .json_rpc_request_for_experimental_light_client_execution_outcome_proof import JsonRpcRequestForExperimentalLightClientExecutionOutcomeProof
-    from .access_key_info_view import AccessKeyInfoView
-    from .final_execution_outcome_with_receipt_view import FinalExecutionOutcomeWithReceiptView
-    from .rpc_view_access_key_request import RpcViewAccessKeyRequestBlockId
-    from .rpc_view_access_key_request import RpcViewAccessKeyRequestFinality
-    from .rpc_view_access_key_request import RpcViewAccessKeyRequestSyncCheckpoint
-    from .rpc_view_access_key_request import RpcViewAccessKeyRequest
-    from .rpc_view_account_error import RpcViewAccountErrorUnknownBlockInfo
-    from .rpc_view_account_error import RpcViewAccountErrorUnknownBlock
-    from .rpc_view_account_error import RpcViewAccountErrorInvalidAccountInfo
-    from .rpc_view_account_error import RpcViewAccountErrorInvalidAccount
-    from .rpc_view_account_error import RpcViewAccountErrorUnknownAccountInfo
-    from .rpc_view_account_error import RpcViewAccountErrorUnknownAccount
-    from .rpc_view_account_error import RpcViewAccountErrorInternalErrorInfo
-    from .rpc_view_account_error import RpcViewAccountErrorInternalError
-    from .rpc_view_account_error import RpcViewAccountError
+    from .state_change_kind_view import StateChangeKindViewAccountTouched
+    from .state_change_kind_view import StateChangeKindViewAccessKeyTouched
+    from .state_change_kind_view import StateChangeKindViewDataTouched
+    from .state_change_kind_view import StateChangeKindViewContractCodeTouched
+    from .state_change_kind_view import StateChangeKindView
+    from .congestion_control_config_view import CongestionControlConfigView
     from .execution_metadata_view import ExecutionMetadataView
-    from .block_header_inner_lite_view import BlockHeaderInnerLiteView
-    from .json_rpc_request_for_experimental_view_state import JsonRpcRequestForExperimentalViewState
-    from .rpc_client_config_request import RpcClientConfigRequest
-    from .missing_trie_value_context import MissingTrieValueContext
-    from .rpc_network_info_error import RpcNetworkInfoErrorInternalErrorInfo
-    from .rpc_network_info_error import RpcNetworkInfoErrorInternalError
-    from .rpc_network_info_error import RpcNetworkInfoError
-    from .data_receiver_view import DataReceiverView
-    from .limit_config import LimitConfig
-    from .direction import Direction
-    from .tx_execution_status import TxExecutionStatus
-    from .key_handle import KeyHandle
-    from .validator_stake_view_v2 import ValidatorStakeViewV2
-    from .json_rpc_request_for_experimental_changes import JsonRpcRequestForExperimentalChanges
-    from .json_rpc_request_for_genesis_config import JsonRpcRequestForGenesisConfig
-    from .network_info_view import NetworkInfoView
-    from .validator_info import ValidatorInfo
-    from .external_calls_config_view import ExternalCallsConfigView
-    from .rpc_light_client_execution_outcome_proof_request import RpcLightClientExecutionOutcomeProofRequestTransaction
-    from .rpc_light_client_execution_outcome_proof_request import RpcLightClientExecutionOutcomeProofRequestReceipt
-    from .rpc_light_client_execution_outcome_proof_request import RpcLightClientExecutionOutcomeProofRequest
-    from .genesis_config import GenesisConfig
-    from .genesis_config import s
-    from .versioned_delegate_action_payload import VersionedDelegateActionPayloadV2
-    from .versioned_delegate_action_payload import VersionedDelegateActionPayload
-    from .json_rpc_request_for_send_tx import JsonRpcRequestForSendTx
-    from .json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error import JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigErrorResult
-    from .json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error import JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigErrorError
-    from .json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error import JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigError
-    from .external_call_chunk_limit import ExternalCallChunkLimitComputePayload
-    from .external_call_chunk_limit import ExternalCallChunkLimitCompute
-    from .external_call_chunk_limit import ExternalCallChunkLimitStorageProofPayload
-    from .external_call_chunk_limit import ExternalCallChunkLimitStorageProof
-    from .external_call_chunk_limit import ExternalCallChunkLimit
-    from .rpc_protocol_config_response import RpcProtocolConfigResponse
-    from .rpc_protocol_config_response import s
-    from .rpc_chunk_response import RpcChunkResponse
-    from .transaction_envelope_view import TransactionEnvelopeViewKind
-    from .transaction_envelope_view import TransactionEnvelopeViewKind1
-    from .transaction_envelope_view import TransactionEnvelopeView
-    from .genesis_config_error import GenesisConfigError
-    from .block_header_view import BlockHeaderView
-    from .json_rpc_request_for_experimental_call_function import JsonRpcRequestForExperimentalCallFunction
-    from .rpc_light_client_next_block_response import RpcLightClientNextBlockResponse
-    from .error_wrapper_for_rpc_maintenance_windows_error import ErrorWrapperForRpcMaintenanceWindowsErrorRequestValidationError
-    from .error_wrapper_for_rpc_maintenance_windows_error import ErrorWrapperForRpcMaintenanceWindowsErrorHandlerError
-    from .error_wrapper_for_rpc_maintenance_windows_error import ErrorWrapperForRpcMaintenanceWindowsErrorInternalError
-    from .error_wrapper_for_rpc_maintenance_windows_error import ErrorWrapperForRpcMaintenanceWindowsError
-    from .rpc_view_gas_key_response import RpcViewGasKeyResponse
-    from .json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesErrorResult
-    from .json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesErrorError
-    from .json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesError
-    from .gcconfig import GCConfig
-    from .internal_error import InternalErrorInternalErrorInfo
-    from .internal_error import InternalErrorInternalError
-    from .internal_error import InternalError
-    from .shard_layout import ShardLayoutV0Option
-    from .shard_layout import ShardLayoutV1Option
-    from .shard_layout import ShardLayoutV2Option
-    from .shard_layout import ShardLayoutV3Option
-    from .shard_layout import ShardLayout
-    from .bandwidth_requests_v1 import BandwidthRequestsV1
-    from .access_key_creation_config_view import AccessKeyCreationConfigView
-    from .indexer_execution_outcome_with_receipt import IndexerExecutionOutcomeWithReceipt
-    from .error_wrapper_for_rpc_view_access_key_list_error import ErrorWrapperForRpcViewAccessKeyListErrorRequestValidationError
-    from .error_wrapper_for_rpc_view_access_key_list_error import ErrorWrapperForRpcViewAccessKeyListErrorHandlerError
-    from .error_wrapper_for_rpc_view_access_key_list_error import ErrorWrapperForRpcViewAccessKeyListErrorInternalError
-    from .error_wrapper_for_rpc_view_access_key_list_error import ErrorWrapperForRpcViewAccessKeyListError
-    from .global_contract_identifier import GlobalContractIdentifierHash
-    from .global_contract_identifier import GlobalContractIdentifierAccountId
-    from .global_contract_identifier import GlobalContractIdentifier
-    from .compilation_error import CompilationErrorCodeDoesNotExistPayload
-    from .compilation_error import CompilationErrorCodeDoesNotExist
-    from .compilation_error import CompilationErrorPrepareError
-    from .compilation_error import CompilationErrorWasmerCompileErrorPayload
-    from .compilation_error import CompilationErrorWasmerCompileError
-    from .compilation_error import CompilationError
-    from .storage_error import StorageErrorStorageInternalError
-    from .storage_error import StorageErrorMissingTrieValue
-    from .storage_error import StorageErrorUnexpectedTrieValue
-    from .storage_error import StorageErrorStorageInconsistentState
-    from .storage_error import StorageErrorFlatStorageBlockNotSupported
-    from .storage_error import StorageErrorMemTrieLoadingError
-    from .storage_error import StorageErrorRecordingBudgetExceededPayload
-    from .storage_error import StorageErrorRecordingBudgetExceeded
-    from .storage_error import StorageError
-    from .non_delegate_action import NonDelegateActionCreateAccount
-    from .non_delegate_action import NonDelegateActionDeployContract
-    from .non_delegate_action import NonDelegateActionFunctionCall
-    from .non_delegate_action import NonDelegateActionTransfer
-    from .non_delegate_action import NonDelegateActionStake
-    from .non_delegate_action import NonDelegateActionAddKey
-    from .non_delegate_action import NonDelegateActionDeleteKey
-    from .non_delegate_action import NonDelegateActionDeleteAccount
-    from .non_delegate_action import NonDelegateActionDeployGlobalContract
-    from .non_delegate_action import NonDelegateActionUseGlobalContract
-    from .non_delegate_action import NonDelegateActionDeterministicStateInit
-    from .non_delegate_action import NonDelegateActionTransferToGasKey
-    from .non_delegate_action import NonDelegateActionWithdrawFromGasKey
-    from .non_delegate_action import NonDelegateActionUniversalStateInit
-    from .non_delegate_action import NonDelegateAction
-    from .receipt_view import ReceiptView
-    from .ecc_transaction_view import EccTransactionView
-    from .near_token import NearToken
-    from .json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofErrorResult
-    from .json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofErrorError
-    from .json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofError
-    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKindMethodNotFoundInfo
-    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKindMethodNotFound
-    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKindParseErrorInfo
-    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKindParseError
-    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKind
-    from .json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofErrorResult
-    from .json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofErrorError
-    from .json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofError
-    from .state_proof_target import StateProofTargetAccountIdTargetType
-    from .state_proof_target import StateProofTargetAccountIdTargetType1
-    from .state_proof_target import StateProofTargetAccountIdKeyTargetType
-    from .state_proof_target import StateProofTargetAccountIdPublicKeyTargetType
-    from .state_proof_target import StateProofTarget
-    from .light_client_block_lite_view import LightClientBlockLiteView
-    from .stake_action import StakeAction
-    from .slashed_validator import SlashedValidator
-    from .view_state_result import ViewStateResult
-    from .catchup_status_view import CatchupStatusView
-    from .rpc_peer_info import RpcPeerInfo
-    from .chunk_ecc_transaction_view import ChunkEccTransactionView
-    from .method_resolve_error import MethodResolveError
-    from .rpc_block_request import RpcBlockRequestBlockId
-    from .rpc_block_request import RpcBlockRequestFinality
-    from .rpc_block_request import RpcBlockRequestSyncCheckpoint
-    from .rpc_block_request import RpcBlockRequest
-    from .rpc_view_code_request import RpcViewCodeRequestBlockId
-    from .rpc_view_code_request import RpcViewCodeRequestFinality
-    from .rpc_view_code_request import RpcViewCodeRequestSyncCheckpoint
-    from .rpc_view_code_request import RpcViewCodeRequest
-    from .rpc_split_storage_info_error import RpcSplitStorageInfoErrorInternalErrorInfo
-    from .rpc_split_storage_info_error import RpcSplitStorageInfoErrorInternalError
-    from .rpc_split_storage_info_error import RpcSplitStorageInfoError
-    from .json_rpc_request_for_experimental_view_gas_key_list import JsonRpcRequestForExperimentalViewGasKeyList
-    from .error_wrapper_for_rpc_view_access_key_error import ErrorWrapperForRpcViewAccessKeyErrorRequestValidationError
-    from .error_wrapper_for_rpc_view_access_key_error import ErrorWrapperForRpcViewAccessKeyErrorHandlerError
-    from .error_wrapper_for_rpc_view_access_key_error import ErrorWrapperForRpcViewAccessKeyErrorInternalError
-    from .error_wrapper_for_rpc_view_access_key_error import ErrorWrapperForRpcViewAccessKeyError
-    from .action_error import ActionError
-    from .deposit_cost_failure_reason import DepositCostFailureReason
-    from .rpc_view_gas_key_request import RpcViewGasKeyRequestBlockId
-    from .rpc_view_gas_key_request import RpcViewGasKeyRequestFinality
-    from .rpc_view_gas_key_request import RpcViewGasKeyRequestSyncCheckpoint
-    from .rpc_view_gas_key_request import RpcViewGasKeyRequest
-    from .validator_kickout_reason import ValidatorKickoutReasonUnusedSlashed
-    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughBlocksPayload
-    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughBlocks
-    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughChunksPayload
-    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughChunks
-    from .validator_kickout_reason import ValidatorKickoutReasonUnstaked
-    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughStakePayload
-    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughStake
-    from .validator_kickout_reason import ValidatorKickoutReasonDidNotGetASeat
-    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughChunkEndorsementsPayload
-    from .validator_kickout_reason import ValidatorKickoutReasonNotEnoughChunkEndorsements
-    from .validator_kickout_reason import ValidatorKickoutReasonProtocolVersionTooOldPayload
-    from .validator_kickout_reason import ValidatorKickoutReasonProtocolVersionTooOld
-    from .validator_kickout_reason import ValidatorKickoutReason
-    from .json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofErrorResult
-    from .json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofErrorError
-    from .json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofError
-    from .dump_config import DumpConfig
-    from .chunk_hash import ChunkHash
-    from .store_key import StoreKey
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAccountChangesByBlockId
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesByBlockId
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesByBlockId
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestContractCodeChangesByBlockId
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestDataChangesByBlockId
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAccountChangesByFinality
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesByFinality
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesByFinality
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestContractCodeChangesByFinality
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestDataChangesByFinality
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAccountChangesBySyncCheckpoint
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesBySyncCheckpoint
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesBySyncCheckpoint
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestContractCodeChangesBySyncCheckpoint
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestDataChangesBySyncCheckpoint
-    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequest
-    from .state_change_with_cause_view import StateChangeWithCauseViewAccountUpdateChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewAccountUpdate
-    from .state_change_with_cause_view import StateChangeWithCauseViewAccountDeletionChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewAccountDeletion
-    from .state_change_with_cause_view import StateChangeWithCauseViewAccessKeyUpdateChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewAccessKeyUpdate
-    from .state_change_with_cause_view import StateChangeWithCauseViewAccessKeyDeletionChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewAccessKeyDeletion
-    from .state_change_with_cause_view import StateChangeWithCauseViewGasKeyNonceUpdateChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewGasKeyNonceUpdate
-    from .state_change_with_cause_view import StateChangeWithCauseViewDataUpdateChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewDataUpdate
-    from .state_change_with_cause_view import StateChangeWithCauseViewDataDeletionChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewDataDeletion
-    from .state_change_with_cause_view import StateChangeWithCauseViewContractCodeUpdateChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewContractCodeUpdate
-    from .state_change_with_cause_view import StateChangeWithCauseViewContractCodeDeletionChange
-    from .state_change_with_cause_view import StateChangeWithCauseViewContractCodeDeletion
-    from .state_change_with_cause_view import StateChangeWithCauseView
-    from .account_contract_view import AccountContractViewLocal
-    from .account_contract_view import AccountContractViewGlobalHash
-    from .account_contract_view import AccountContractViewGlobalAccountId
-    from .account_contract_view import AccountContractView
-    from .block_view import BlockView
-    from .contract_code_view import ContractCodeView
-    from .rpc_status_response import RpcStatusResponse
-    from .universal_state_init_action import UniversalStateInitAction
-    from .json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error import JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusErrorResult
-    from .json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error import JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusErrorError
-    from .json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error import JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusError
     from .host_error import HostErrorBadUTF16
     from .host_error import HostErrorBadUTF8
     from .host_error import HostErrorGasExceeded
@@ -1294,9 +457,258 @@ if TYPE_CHECKING:
     from .host_error import HostErrorProhibitedInExternalCall
     from .host_error import HostErrorDepositInExternalCall
     from .host_error import HostError
+    from .final_execution_status import FinalExecutionStatusNotStarted
+    from .final_execution_status import FinalExecutionStatusStarted
+    from .final_execution_status import FinalExecutionStatusFailure
+    from .final_execution_status import FinalExecutionStatusSuccessValue
+    from .final_execution_status import FinalExecutionStatus
+    from .spice_chunk_endorsement_stats import SpiceChunkEndorsementStats
+    from .data_receiver_view import DataReceiverView
+    from .json_rpc_request_for_changes import JsonRpcRequestForChanges
+    from .indexer_transaction_with_outcome import IndexerTransactionWithOutcome
+    from .access_key_permission import AccessKeyPermissionFunctionCall
+    from .access_key_permission import AccessKeyPermissionFullAccess
+    from .access_key_permission import AccessKeyPermissionGasKeyFunctionCall
+    from .access_key_permission import AccessKeyPermissionGasKeyFullAccess
+    from .access_key_permission import AccessKeyPermission
+    from .json_rpc_request_for_query import JsonRpcRequestForQuery
+    from .deposit_cost_failure_reason import DepositCostFailureReason
+    from .json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error import JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigErrorResult
+    from .json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error import JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigErrorError
+    from .json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error import JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigError
+    from .call_result import CallResult
+    from .signed_transaction_view import SignedTransactionView
+    from .rpc_light_client_chunk_execution_proof_request import RpcLightClientChunkExecutionProofRequest
+    from .known_producer_view import KnownProducerView
+    from .state_change_with_cause_view import StateChangeWithCauseViewAccountUpdateChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewAccountUpdate
+    from .state_change_with_cause_view import StateChangeWithCauseViewAccountDeletionChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewAccountDeletion
+    from .state_change_with_cause_view import StateChangeWithCauseViewAccessKeyUpdateChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewAccessKeyUpdate
+    from .state_change_with_cause_view import StateChangeWithCauseViewAccessKeyDeletionChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewAccessKeyDeletion
+    from .state_change_with_cause_view import StateChangeWithCauseViewGasKeyNonceUpdateChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewGasKeyNonceUpdate
+    from .state_change_with_cause_view import StateChangeWithCauseViewDataUpdateChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewDataUpdate
+    from .state_change_with_cause_view import StateChangeWithCauseViewDataDeletionChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewDataDeletion
+    from .state_change_with_cause_view import StateChangeWithCauseViewContractCodeUpdateChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewContractCodeUpdate
+    from .state_change_with_cause_view import StateChangeWithCauseViewContractCodeDeletionChange
+    from .state_change_with_cause_view import StateChangeWithCauseViewContractCodeDeletion
+    from .state_change_with_cause_view import StateChangeWithCauseView
+    from .actions_validation_error import ActionsValidationErrorDeleteActionMustBeFinal
+    from .actions_validation_error import ActionsValidationErrorTotalPrepaidGasExceededPayload
+    from .actions_validation_error import ActionsValidationErrorTotalPrepaidGasExceeded
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfActionsExceededPayload
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfActionsExceeded
+    from .actions_validation_error import ActionsValidationErrorAddKeyMethodNamesNumberOfBytesExceededPayload
+    from .actions_validation_error import ActionsValidationErrorAddKeyMethodNamesNumberOfBytesExceeded
+    from .actions_validation_error import ActionsValidationErrorAddKeyMethodNameLengthExceededPayload
+    from .actions_validation_error import ActionsValidationErrorAddKeyMethodNameLengthExceeded
+    from .actions_validation_error import ActionsValidationErrorIntegerOverflow
+    from .actions_validation_error import ActionsValidationErrorInvalidAccountIdPayload
+    from .actions_validation_error import ActionsValidationErrorInvalidAccountId
+    from .actions_validation_error import ActionsValidationErrorContractSizeExceededPayload
+    from .actions_validation_error import ActionsValidationErrorContractSizeExceeded
+    from .actions_validation_error import ActionsValidationErrorFunctionCallMethodNameLengthExceededPayload
+    from .actions_validation_error import ActionsValidationErrorFunctionCallMethodNameLengthExceeded
+    from .actions_validation_error import ActionsValidationErrorFunctionCallArgumentsLengthExceededPayload
+    from .actions_validation_error import ActionsValidationErrorFunctionCallArgumentsLengthExceeded
+    from .actions_validation_error import ActionsValidationErrorUnsuitableStakingKeyPayload
+    from .actions_validation_error import ActionsValidationErrorUnsuitableStakingKey
+    from .actions_validation_error import ActionsValidationErrorFunctionCallZeroAttachedGas
+    from .actions_validation_error import ActionsValidationErrorDelegateActionMustBeOnlyOne
+    from .actions_validation_error import ActionsValidationErrorUnsupportedProtocolFeaturePayload
+    from .actions_validation_error import ActionsValidationErrorUnsupportedProtocolFeature
+    from .actions_validation_error import ActionsValidationErrorInvalidDeterministicStateInitReceiverPayload
+    from .actions_validation_error import ActionsValidationErrorInvalidDeterministicStateInitReceiver
+    from .actions_validation_error import ActionsValidationErrorDeterministicStateInitKeyLengthExceededPayload
+    from .actions_validation_error import ActionsValidationErrorDeterministicStateInitKeyLengthExceeded
+    from .actions_validation_error import ActionsValidationErrorDeterministicStateInitValueLengthExceededPayload
+    from .actions_validation_error import ActionsValidationErrorDeterministicStateInitValueLengthExceeded
+    from .actions_validation_error import ActionsValidationErrorGasKeyInvalidNumNoncesPayload
+    from .actions_validation_error import ActionsValidationErrorGasKeyInvalidNumNonces
+    from .actions_validation_error import ActionsValidationErrorAddGasKeyWithNonZeroBalancePayload
+    from .actions_validation_error import ActionsValidationErrorAddGasKeyWithNonZeroBalance
+    from .actions_validation_error import ActionsValidationErrorGasKeyFunctionCallAllowanceNotAllowed
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfDeployActionsExceededPayload
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfDeployActionsExceeded
+    from .actions_validation_error import ActionsValidationErrorFunctionCallEmptyMethodName
+    from .actions_validation_error import ActionsValidationErrorInvalidUniversalStateInitReceiverPayload
+    from .actions_validation_error import ActionsValidationErrorInvalidUniversalStateInitReceiver
+    from .actions_validation_error import ActionsValidationErrorUniversalStateInitKeyLengthExceededPayload
+    from .actions_validation_error import ActionsValidationErrorUniversalStateInitKeyLengthExceeded
+    from .actions_validation_error import ActionsValidationErrorUniversalStateInitValueLengthExceededPayload
+    from .actions_validation_error import ActionsValidationErrorUniversalStateInitValueLengthExceeded
+    from .actions_validation_error import ActionsValidationErrorMalformedUniversalStateInit
+    from .actions_validation_error import ActionsValidationErrorRemovedProtocolFeaturePayload
+    from .actions_validation_error import ActionsValidationErrorRemovedProtocolFeature
+    from .actions_validation_error import ActionsValidationErrorWithdrawFromGasKeyNotAllowedInDelegate
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfStateInitKeysExceededPayload
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfStateInitKeysExceeded
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfStateInitEntriesExceededPayload
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfStateInitEntriesExceeded
+    from .actions_validation_error import ActionsValidationErrorTransferToUniversalAccountNotAllowedPayload
+    from .actions_validation_error import ActionsValidationErrorTransferToUniversalAccountNotAllowed
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfGasKeyNoncesAddedExceededPayload
+    from .actions_validation_error import ActionsValidationErrorTotalNumberOfGasKeyNoncesAddedExceeded
+    from .actions_validation_error import ActionsValidationError
+    from .rpc_protocol_config_request import RpcProtocolConfigRequestBlockId
+    from .rpc_protocol_config_request import RpcProtocolConfigRequestFinality
+    from .rpc_protocol_config_request import RpcProtocolConfigRequestSyncCheckpoint
+    from .rpc_protocol_config_request import RpcProtocolConfigRequest
+    from .json_rpc_request_for_tx_status import JsonRpcRequestForTxStatus
+    from .access_key_info_view import AccessKeyInfoView
+    from .rpc_light_client_state_proof_response import RpcLightClientStateProofResponse
+    from .state_change_cause_view import StateChangeCauseViewNotWritableToDisk
+    from .state_change_cause_view import StateChangeCauseViewInitialState
+    from .state_change_cause_view import StateChangeCauseViewTransactionProcessing
+    from .state_change_cause_view import StateChangeCauseViewActionReceiptProcessingStarted
+    from .state_change_cause_view import StateChangeCauseViewActionReceiptGasReward
+    from .state_change_cause_view import StateChangeCauseViewReceiptProcessing
+    from .state_change_cause_view import StateChangeCauseViewPostponedReceipt
+    from .state_change_cause_view import StateChangeCauseViewUpdatedDelayedReceipts
+    from .state_change_cause_view import StateChangeCauseViewValidatorAccountsUpdate
+    from .state_change_cause_view import StateChangeCauseViewMigration
+    from .state_change_cause_view import StateChangeCauseViewBandwidthSchedulerStateUpdate
+    from .state_change_cause_view import StateChangeCauseViewContractCompilationStatusUpdate
+    from .state_change_cause_view import StateChangeCauseViewExternalCallProcessing
+    from .state_change_cause_view import StateChangeCauseView
+    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorInternalErrorInfo
+    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorInternalError
+    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorUnknownBlock
+    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorEpochOutOfBoundsInfo
+    from .rpc_light_client_next_block_error import RpcLightClientNextBlockErrorEpochOutOfBounds
+    from .rpc_light_client_next_block_error import RpcLightClientNextBlockError
+    from .access_key_list import AccessKeyList
+    from .error_wrapper_for_rpc_protocol_config_error import ErrorWrapperForRpcProtocolConfigErrorRequestValidationError
+    from .error_wrapper_for_rpc_protocol_config_error import ErrorWrapperForRpcProtocolConfigErrorHandlerError
+    from .error_wrapper_for_rpc_protocol_config_error import ErrorWrapperForRpcProtocolConfigErrorInternalError
+    from .error_wrapper_for_rpc_protocol_config_error import ErrorWrapperForRpcProtocolConfigError
+    from .rpc_health_response import RpcHealthResponse
+    from .indexer_execution_outcome_with_optional_receipt import IndexerExecutionOutcomeWithOptionalReceipt
+    from .internal_error import InternalErrorInternalErrorInfo
+    from .internal_error import InternalErrorInternalError
+    from .internal_error import InternalError
+    from .json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error import JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorResult
+    from .json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error import JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorError
+    from .json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error import JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeError
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownBlockInfo
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownBlock
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorInvalidAccountInfo
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorInvalidAccount
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownAccountInfo
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownAccount
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownGasKeyInfo
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorUnknownGasKey
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorInternalErrorInfo
+    from .rpc_view_gas_key_error import RpcViewGasKeyErrorInternalError
+    from .rpc_view_gas_key_error import RpcViewGasKeyError
     from .bandwidth_requests import BandwidthRequestsV1Option
     from .bandwidth_requests import BandwidthRequests
-    from .vmkind import VMKind
+    from .external_storage_location import ExternalStorageLocationS3Payload
+    from .external_storage_location import ExternalStorageLocationS3
+    from .external_storage_location import ExternalStorageLocationFilesystemPayload
+    from .external_storage_location import ExternalStorageLocationFilesystem
+    from .external_storage_location import ExternalStorageLocationGcsPayload
+    from .external_storage_location import ExternalStorageLocationGcs
+    from .external_storage_location import ExternalStorageLocation
+    from .rpc_client_config_response import RpcClientConfigResponse
+    from .state_item import StateItem
+    from .state_proof_target import StateProofTargetAccountIdTargetType
+    from .state_proof_target import StateProofTargetAccountIdTargetType1
+    from .state_proof_target import StateProofTargetAccountIdKeyTargetType
+    from .state_proof_target import StateProofTargetAccountIdPublicKeyTargetType
+    from .state_proof_target import StateProofTarget
+    from .access_key_view import AccessKeyView
+    from .error_wrapper_for_rpc_gas_price_error import ErrorWrapperForRpcGasPriceErrorRequestValidationError
+    from .error_wrapper_for_rpc_gas_price_error import ErrorWrapperForRpcGasPriceErrorHandlerError
+    from .error_wrapper_for_rpc_gas_price_error import ErrorWrapperForRpcGasPriceErrorInternalError
+    from .error_wrapper_for_rpc_gas_price_error import ErrorWrapperForRpcGasPriceError
+    from .global_contract_deploy_mode import GlobalContractDeployMode
+    from .json_rpc_request_for_experimental_call_function import JsonRpcRequestForExperimentalCallFunction
+    from .direction import Direction
+    from .error_wrapper_for_rpc_view_state_error import ErrorWrapperForRpcViewStateErrorRequestValidationError
+    from .error_wrapper_for_rpc_view_state_error import ErrorWrapperForRpcViewStateErrorHandlerError
+    from .error_wrapper_for_rpc_view_state_error import ErrorWrapperForRpcViewStateErrorInternalError
+    from .error_wrapper_for_rpc_view_state_error import ErrorWrapperForRpcViewStateError
+    from .rpc_transaction_status_request import RpcTransactionStatusRequestSignedTxBase64
+    from .rpc_transaction_status_request import RpcTransactionStatusRequestSenderAccountIdTxHash
+    from .rpc_transaction_status_request import RpcTransactionStatusRequest
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnknownBlock
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorInconsistentStateInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorInconsistentState
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorNotConfirmedInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorNotConfirmed
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnknownTransactionOrReceiptInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnknownTransactionOrReceipt
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnavailableShardInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorUnavailableShard
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorShardNotTrackedInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorShardNotTracked
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorTargetShardMismatchInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorTargetShardMismatch
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorStateNotAvailableInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorStateNotAvailable
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorChunkNotCertifiedInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorChunkNotCertified
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorLightClientHeadTooOldInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorLightClientHeadTooOld
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorInternalErrorInfo
+    from .rpc_light_client_proof_error import RpcLightClientProofErrorInternalError
+    from .rpc_light_client_proof_error import RpcLightClientProofError
+    from .function_call_permission import FunctionCallPermission
+    from .rpc_client_config_request import RpcClientConfigRequest
+    from .rpc_query_request import RpcQueryRequestViewAccountByBlockId
+    from .rpc_query_request import RpcQueryRequestViewCodeByBlockId
+    from .rpc_query_request import RpcQueryRequestViewStateByBlockId
+    from .rpc_query_request import RpcQueryRequestViewAccessKeyByBlockId
+    from .rpc_query_request import RpcQueryRequestViewAccessKeyListByBlockId
+    from .rpc_query_request import RpcQueryRequestViewGasKeyNoncesByBlockId
+    from .rpc_query_request import RpcQueryRequestCallFunctionByBlockId
+    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByBlockId
+    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByAccountIdByBlockId
+    from .rpc_query_request import RpcQueryRequestViewAccountByFinality
+    from .rpc_query_request import RpcQueryRequestViewCodeByFinality
+    from .rpc_query_request import RpcQueryRequestViewStateByFinality
+    from .rpc_query_request import RpcQueryRequestViewAccessKeyByFinality
+    from .rpc_query_request import RpcQueryRequestViewAccessKeyListByFinality
+    from .rpc_query_request import RpcQueryRequestViewGasKeyNoncesByFinality
+    from .rpc_query_request import RpcQueryRequestCallFunctionByFinality
+    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByFinality
+    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByAccountIdByFinality
+    from .rpc_query_request import RpcQueryRequestViewAccountBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequestViewCodeBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequestViewStateBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequestViewAccessKeyBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequestViewAccessKeyListBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequestViewGasKeyNoncesBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequestCallFunctionBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequestViewGlobalContractCodeByAccountIdBySyncCheckpoint
+    from .rpc_query_request import RpcQueryRequest
+    from .account_contract_view import AccountContractViewLocal
+    from .account_contract_view import AccountContractViewGlobalHash
+    from .account_contract_view import AccountContractViewGlobalAccountId
+    from .account_contract_view import AccountContractView
+    from .rpc_view_code_error import RpcViewCodeErrorUnknownBlockInfo
+    from .rpc_view_code_error import RpcViewCodeErrorUnknownBlock
+    from .rpc_view_code_error import RpcViewCodeErrorInvalidAccountInfo
+    from .rpc_view_code_error import RpcViewCodeErrorInvalidAccount
+    from .rpc_view_code_error import RpcViewCodeErrorUnknownAccountInfo
+    from .rpc_view_code_error import RpcViewCodeErrorUnknownAccount
+    from .rpc_view_code_error import RpcViewCodeErrorUninitializedAccountInfo
+    from .rpc_view_code_error import RpcViewCodeErrorUninitializedAccount
+    from .rpc_view_code_error import RpcViewCodeErrorNoContractCodeInfo
+    from .rpc_view_code_error import RpcViewCodeErrorNoContractCode
+    from .rpc_view_code_error import RpcViewCodeErrorInternalErrorInfo
+    from .rpc_view_code_error import RpcViewCodeErrorInternalError
+    from .rpc_view_code_error import RpcViewCodeError
+    from .function_call_action import FunctionCallAction
+    from .missing_trie_value_context import MissingTrieValueContext
     from .action_error_kind import ActionErrorKindAccountAlreadyExistsPayload
     from .action_error_kind import ActionErrorKindAccountAlreadyExists
     from .action_error_kind import ActionErrorKindAccountDoesNotExistPayload
@@ -1358,8 +770,596 @@ if TYPE_CHECKING:
     from .action_error_kind import ActionErrorKindTotalNumberOfGasKeyNoncesRemovedExceededPayload
     from .action_error_kind import ActionErrorKindTotalNumberOfGasKeyNoncesRemovedExceeded
     from .action_error_kind import ActionErrorKind
+    from .action_creation_config_view import ActionCreationConfigView
+    from .access_key import AccessKey
+    from .json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error import JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionErrorResult
+    from .json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error import JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionErrorError
+    from .json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error import JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionError
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownBlockInfo
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownBlock
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorInvalidAccountInfo
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorInvalidAccount
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownAccountInfo
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorUnknownAccount
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorInternalErrorInfo
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListErrorInternalError
+    from .rpc_view_gas_key_list_error import RpcViewGasKeyListError
+    from .json_rpc_request_for_experimental_tx_status import JsonRpcRequestForExperimentalTxStatus
+    from .account_state import AccountState
+    from .rpc_validator_response import RpcValidatorResponse
+    from .rpc_view_gas_key_list_response import RpcViewGasKeyListResponse
+    from .data_receipt_creation_config_view import DataReceiptCreationConfigView
+    from .bandwidth_requests_v1 import BandwidthRequestsV1
+    from .account_info import AccountInfo
+    from .congestion_info_view import CongestionInfoView
+    from .deploy_contract_action import DeployContractAction
+    from .deterministic_account_state_init import DeterministicAccountStateInitV1Option
+    from .deterministic_account_state_init import DeterministicAccountStateInit
+    from .json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error import JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsErrorResult
+    from .json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error import JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsErrorError
+    from .json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error import JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsError
+    from .delete_key_action import DeleteKeyAction
+    from .error_wrapper_for_rpc_maintenance_windows_error import ErrorWrapperForRpcMaintenanceWindowsErrorRequestValidationError
+    from .error_wrapper_for_rpc_maintenance_windows_error import ErrorWrapperForRpcMaintenanceWindowsErrorHandlerError
+    from .error_wrapper_for_rpc_maintenance_windows_error import ErrorWrapperForRpcMaintenanceWindowsErrorInternalError
+    from .error_wrapper_for_rpc_maintenance_windows_error import ErrorWrapperForRpcMaintenanceWindowsError
+    from .status_sync_info import StatusSyncInfo
+    from .json_rpc_request_for_validators import JsonRpcRequestForValidators
+    from .execution_outcome_with_id_view import ExecutionOutcomeWithIdView
+    from .account_id import AccountId
+    from .rpc_network_info_error import RpcNetworkInfoErrorInternalErrorInfo
+    from .rpc_network_info_error import RpcNetworkInfoErrorInternalError
+    from .rpc_network_info_error import RpcNetworkInfoError
+    from .gas_key_info_view import GasKeyInfoView
+    from .rpc_congestion_level_request import RpcCongestionLevelRequestBlockShardId
+    from .rpc_congestion_level_request import RpcCongestionLevelRequestChunkHash
+    from .rpc_congestion_level_request import RpcCongestionLevelRequest
+    from .rpc_view_account_request import RpcViewAccountRequestBlockId
+    from .rpc_view_account_request import RpcViewAccountRequestFinality
+    from .rpc_view_account_request import RpcViewAccountRequestSyncCheckpoint
+    from .rpc_view_account_request import RpcViewAccountRequest
+    from .json_rpc_request_for_broadcast_tx_commit import JsonRpcRequestForBroadcastTxCommit
+    from .account_with_public_key import AccountWithPublicKey
+    from .sync_concurrency import SyncConcurrency
+    from .chunk_execution_roots import ChunkExecutionRootsV1Option
+    from .chunk_execution_roots import ChunkExecutionRoots
+    from .json_rpc_request_for_experimental_view_access_key_list import JsonRpcRequestForExperimentalViewAccessKeyList
+    from .rpc_status_error import RpcStatusErrorNodeIsSyncing
+    from .rpc_status_error import RpcStatusErrorNoNewBlocksInfo
+    from .rpc_status_error import RpcStatusErrorNoNewBlocks
+    from .rpc_status_error import RpcStatusErrorEpochOutOfBoundsInfo
+    from .rpc_status_error import RpcStatusErrorEpochOutOfBounds
+    from .rpc_status_error import RpcStatusErrorInternalErrorInfo
+    from .rpc_status_error import RpcStatusErrorInternalError
+    from .rpc_status_error import RpcStatusError
+    from .json_rpc_request_for_experimental_view_account import JsonRpcRequestForExperimentalViewAccount
+    from .rpc_view_code_response import RpcViewCodeResponse
+    from .shard_layout_v1 import ShardLayoutV1
+    from .tracked_shards_config import TrackedShardsConfigNoShards
+    from .tracked_shards_config import TrackedShardsConfigShards
+    from .tracked_shards_config import TrackedShardsConfigAllShards
+    from .tracked_shards_config import TrackedShardsConfigShadowValidator
+    from .tracked_shards_config import TrackedShardsConfigSchedule
+    from .tracked_shards_config import TrackedShardsConfigAccounts
+    from .tracked_shards_config import TrackedShardsConfig
+    from .receipt_validation_error import ReceiptValidationErrorInvalidPredecessorIdPayload
+    from .receipt_validation_error import ReceiptValidationErrorInvalidPredecessorId
+    from .receipt_validation_error import ReceiptValidationErrorInvalidReceiverIdPayload
+    from .receipt_validation_error import ReceiptValidationErrorInvalidReceiverId
+    from .receipt_validation_error import ReceiptValidationErrorInvalidSignerIdPayload
+    from .receipt_validation_error import ReceiptValidationErrorInvalidSignerId
+    from .receipt_validation_error import ReceiptValidationErrorInvalidDataReceiverIdPayload
+    from .receipt_validation_error import ReceiptValidationErrorInvalidDataReceiverId
+    from .receipt_validation_error import ReceiptValidationErrorReturnedValueLengthExceededPayload
+    from .receipt_validation_error import ReceiptValidationErrorReturnedValueLengthExceeded
+    from .receipt_validation_error import ReceiptValidationErrorNumberInputDataDependenciesExceededPayload
+    from .receipt_validation_error import ReceiptValidationErrorNumberInputDataDependenciesExceeded
+    from .receipt_validation_error import ReceiptValidationErrorActionsValidation
+    from .receipt_validation_error import ReceiptValidationErrorReceiptSizeExceededPayload
+    from .receipt_validation_error import ReceiptValidationErrorReceiptSizeExceeded
+    from .receipt_validation_error import ReceiptValidationErrorInvalidRefundToPayload
+    from .receipt_validation_error import ReceiptValidationErrorInvalidRefundTo
+    from .receipt_validation_error import ReceiptValidationErrorInvalidPromiseYieldInputDataCountPayload
+    from .receipt_validation_error import ReceiptValidationErrorInvalidPromiseYieldInputDataCount
+    from .receipt_validation_error import ReceiptValidationErrorDuplicateInputDataIdPayload
+    from .receipt_validation_error import ReceiptValidationErrorDuplicateInputDataId
+    from .receipt_validation_error import ReceiptValidationError
+    from .json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error import JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusErrorResult
+    from .json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error import JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusErrorError
+    from .json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error import JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusError
+    from .versioned_delegate_action_payload import VersionedDelegateActionPayloadV2
+    from .versioned_delegate_action_payload import VersionedDelegateActionPayload
+    from .public_key import PublicKey
+    from .indexer_execution_outcome_with_receipt import IndexerExecutionOutcomeWithReceipt
+    from .transaction_nonce import TransactionNonceNoncePayload
+    from .transaction_nonce import TransactionNonceNonce
+    from .transaction_nonce import TransactionNonceGasKeyNoncePayload
+    from .transaction_nonce import TransactionNonceGasKeyNonce
+    from .transaction_nonce import TransactionNonce
+    from .transfer_to_gas_key_action import TransferToGasKeyAction
+    from .rpc_call_function_error import RpcCallFunctionErrorUnknownBlockInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorUnknownBlock
+    from .rpc_call_function_error import RpcCallFunctionErrorInvalidAccountInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorInvalidAccount
+    from .rpc_call_function_error import RpcCallFunctionErrorUnknownAccountInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorUnknownAccount
+    from .rpc_call_function_error import RpcCallFunctionErrorUninitializedAccountInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorUninitializedAccount
+    from .rpc_call_function_error import RpcCallFunctionErrorInvalidStateInitInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorInvalidStateInit
+    from .rpc_call_function_error import RpcCallFunctionErrorNoContractCodeInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorNoContractCode
+    from .rpc_call_function_error import RpcCallFunctionErrorNoGlobalContractCodeInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorNoGlobalContractCode
+    from .rpc_call_function_error import RpcCallFunctionErrorContractExecutionErrorInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorContractExecutionError
+    from .rpc_call_function_error import RpcCallFunctionErrorExternalCallRefusedInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorExternalCallRefused
+    from .rpc_call_function_error import RpcCallFunctionErrorInternalErrorInfo
+    from .rpc_call_function_error import RpcCallFunctionErrorInternalError
+    from .rpc_call_function_error import RpcCallFunctionError
+    from .json_rpc_response_for_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForCryptoHashAndRpcTransactionErrorResult
+    from .json_rpc_response_for_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForCryptoHashAndRpcTransactionErrorError
+    from .json_rpc_response_for_crypto_hash_and_rpc_transaction_error import JsonRpcResponseForCryptoHashAndRpcTransactionError
+    from .sync_config import SyncConfig
+    from .json_rpc_request_for_maintenance_windows import JsonRpcRequestForMaintenanceWindows
+    from .rpc_receipt_to_tx_response import RpcReceiptToTxResponse
+    from .nonce_mode import NonceMode
+    from .rpc_call_function_response import RpcCallFunctionResponse
+    from .log_summary_style import LogSummaryStyle
+    from .rpc_validator_request import RpcValidatorRequestEpochId
+    from .rpc_validator_request import RpcValidatorRequestBlockId
+    from .rpc_validator_request import RpcValidatorRequestLatest
+    from .rpc_validator_request import RpcValidatorRequest
     from .storage_usage_config_view import StorageUsageConfigView
-    from .add_gas_key_action import AddGasKeyAction
+    from .json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error import JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoErrorResult
+    from .json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error import JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoErrorError
+    from .json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error import JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoError
+    from .json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofErrorResult
+    from .json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofErrorError
+    from .json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofError
+    from .universal_state_init_action import UniversalStateInitAction
+    from .shard_layout_v2 import ShardLayoutV2
+    from .rpc_congestion_level_response import RpcCongestionLevelResponse
+    from .transaction_envelope_view import TransactionEnvelopeViewKind
+    from .transaction_envelope_view import TransactionEnvelopeViewKind1
+    from .transaction_envelope_view import TransactionEnvelopeView
+    from .rpc_view_state_error import RpcViewStateErrorUnknownBlockInfo
+    from .rpc_view_state_error import RpcViewStateErrorUnknownBlock
+    from .rpc_view_state_error import RpcViewStateErrorInvalidAccountInfo
+    from .rpc_view_state_error import RpcViewStateErrorInvalidAccount
+    from .rpc_view_state_error import RpcViewStateErrorUnknownAccountInfo
+    from .rpc_view_state_error import RpcViewStateErrorUnknownAccount
+    from .rpc_view_state_error import RpcViewStateErrorUninitializedAccountInfo
+    from .rpc_view_state_error import RpcViewStateErrorUninitializedAccount
+    from .rpc_view_state_error import RpcViewStateErrorTooLargeContractStateInfo
+    from .rpc_view_state_error import RpcViewStateErrorTooLargeContractState
+    from .rpc_view_state_error import RpcViewStateErrorInternalErrorInfo
+    from .rpc_view_state_error import RpcViewStateErrorInternalError
+    from .rpc_view_state_error import RpcViewStateError
+    from .json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error import JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyErrorResult
+    from .json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error import JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyErrorError
+    from .json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error import JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyError
+    from .ml_dsa65public_key_handle import MlDsa65PublicKeyHandle
+    from .runtime_fees_config_view import RuntimeFeesConfigView
+    from .validator_kickout_view import ValidatorKickoutView
+    from .signed_transaction import SignedTransaction
+    from .json_rpc_request_for_client_config import JsonRpcRequestForClientConfig
+    from .error_wrapper_for_rpc_view_gas_key_error import ErrorWrapperForRpcViewGasKeyErrorRequestValidationError
+    from .error_wrapper_for_rpc_view_gas_key_error import ErrorWrapperForRpcViewGasKeyErrorHandlerError
+    from .error_wrapper_for_rpc_view_gas_key_error import ErrorWrapperForRpcViewGasKeyErrorInternalError
+    from .error_wrapper_for_rpc_view_gas_key_error import ErrorWrapperForRpcViewGasKeyError
+    from .stake_action import StakeAction
+    from .json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error import JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigErrorResult
+    from .json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error import JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigErrorError
+    from .json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error import JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigError
+    from .json_rpc_request_for_experimental_view_access_key import JsonRpcRequestForExperimentalViewAccessKey
+    from .json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error import JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListErrorResult
+    from .json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error import JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListErrorError
+    from .json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error import JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListError
+    from .add_key_action import AddKeyAction
+    from .limit_config import LimitConfig
+    from .missing_trie_value import MissingTrieValue
+    from .action_error import ActionError
+    from .chunk_header_view import ChunkHeaderView
+    from .json_rpc_request_for_experimental_changes_in_block import JsonRpcRequestForExperimentalChangesInBlock
+    from .merkle_path_item import MerklePathItem
+    from .rpc_gas_price_request import RpcGasPriceRequest
+    from .error_wrapper_for_rpc_split_storage_info_error import ErrorWrapperForRpcSplitStorageInfoErrorRequestValidationError
+    from .error_wrapper_for_rpc_split_storage_info_error import ErrorWrapperForRpcSplitStorageInfoErrorHandlerError
+    from .error_wrapper_for_rpc_split_storage_info_error import ErrorWrapperForRpcSplitStorageInfoErrorInternalError
+    from .error_wrapper_for_rpc_split_storage_info_error import ErrorWrapperForRpcSplitStorageInfoError
+    from .key_handle import KeyHandle
+    from .json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error import JsonRpcResponseForRpcReceiptResponseAndRpcReceiptErrorResult
+    from .json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error import JsonRpcResponseForRpcReceiptResponseAndRpcReceiptErrorError
+    from .json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error import JsonRpcResponseForRpcReceiptResponseAndRpcReceiptError
+    from .ecc_transaction_view import EccTransactionView
+    from .dump_config import DumpConfig
+    from .error_wrapper_for_rpc_receipt_to_tx_error import ErrorWrapperForRpcReceiptToTxErrorRequestValidationError
+    from .error_wrapper_for_rpc_receipt_to_tx_error import ErrorWrapperForRpcReceiptToTxErrorHandlerError
+    from .error_wrapper_for_rpc_receipt_to_tx_error import ErrorWrapperForRpcReceiptToTxErrorInternalError
+    from .error_wrapper_for_rpc_receipt_to_tx_error import ErrorWrapperForRpcReceiptToTxError
+    from .storage_get_mode import StorageGetMode
+    from .invalid_tx_error import InvalidTxErrorInvalidAccessKeyError
+    from .invalid_tx_error import InvalidTxErrorInvalidSignerIdPayload
+    from .invalid_tx_error import InvalidTxErrorInvalidSignerId
+    from .invalid_tx_error import InvalidTxErrorSignerDoesNotExistPayload
+    from .invalid_tx_error import InvalidTxErrorSignerDoesNotExist
+    from .invalid_tx_error import InvalidTxErrorInvalidNoncePayload
+    from .invalid_tx_error import InvalidTxErrorInvalidNonce
+    from .invalid_tx_error import InvalidTxErrorNonceTooLargePayload
+    from .invalid_tx_error import InvalidTxErrorNonceTooLarge
+    from .invalid_tx_error import InvalidTxErrorInvalidReceiverIdPayload
+    from .invalid_tx_error import InvalidTxErrorInvalidReceiverId
+    from .invalid_tx_error import InvalidTxErrorInvalidSignature
+    from .invalid_tx_error import InvalidTxErrorNotEnoughBalancePayload
+    from .invalid_tx_error import InvalidTxErrorNotEnoughBalance
+    from .invalid_tx_error import InvalidTxErrorLackBalanceForStatePayload
+    from .invalid_tx_error import InvalidTxErrorLackBalanceForState
+    from .invalid_tx_error import InvalidTxErrorCostOverflow
+    from .invalid_tx_error import InvalidTxErrorInvalidChain
+    from .invalid_tx_error import InvalidTxErrorExpired
+    from .invalid_tx_error import InvalidTxErrorActionsValidation
+    from .invalid_tx_error import InvalidTxErrorTransactionSizeExceededPayload
+    from .invalid_tx_error import InvalidTxErrorTransactionSizeExceeded
+    from .invalid_tx_error import InvalidTxErrorInvalidTransactionVersion
+    from .invalid_tx_error import InvalidTxErrorStorageError
+    from .invalid_tx_error import InvalidTxErrorShardCongestedPayload
+    from .invalid_tx_error import InvalidTxErrorShardCongested
+    from .invalid_tx_error import InvalidTxErrorShardStuckPayload
+    from .invalid_tx_error import InvalidTxErrorShardStuck
+    from .invalid_tx_error import InvalidTxErrorInvalidNonceIndexPayload
+    from .invalid_tx_error import InvalidTxErrorInvalidNonceIndex
+    from .invalid_tx_error import InvalidTxErrorNotEnoughGasKeyBalancePayload
+    from .invalid_tx_error import InvalidTxErrorNotEnoughGasKeyBalance
+    from .invalid_tx_error import InvalidTxErrorNotEnoughBalanceForDepositPayload
+    from .invalid_tx_error import InvalidTxErrorNotEnoughBalanceForDeposit
+    from .invalid_tx_error import InvalidTxErrorContractNotFoundPayload
+    from .invalid_tx_error import InvalidTxErrorContractNotFound
+    from .invalid_tx_error import InvalidTxErrorExternalCallChunkShareReachedPayload
+    from .invalid_tx_error import InvalidTxErrorExternalCallChunkShareReached
+    from .invalid_tx_error import InvalidTxError
+    from .rpc_view_gas_key_list_request import RpcViewGasKeyListRequestBlockId
+    from .rpc_view_gas_key_list_request import RpcViewGasKeyListRequestFinality
+    from .rpc_view_gas_key_list_request import RpcViewGasKeyListRequestSyncCheckpoint
+    from .rpc_view_gas_key_list_request import RpcViewGasKeyListRequest
+    from .rpc_light_client_state_proof_request import RpcLightClientStateProofRequest
+    from .near_token import NearToken
+    from .rpc_view_account_response import RpcViewAccountResponse
+    from .ecc_transaction import EccTransaction
+    from .json_rpc_request_for_experimental_changes import JsonRpcRequestForExperimentalChanges
+    from .rpc_indexer_block_response import RpcIndexerBlockResponse
+    from .block_reference import BlockReferenceBlockId
+    from .block_reference import BlockReferenceFinality
+    from .block_reference import BlockReferenceSyncCheckpoint
+    from .block_reference import BlockReference
+    from .json_rpc_request_for_experimental_light_client_execution_outcome_proof import JsonRpcRequestForExperimentalLightClientExecutionOutcomeProof
+    from .validator_stake_view_v1 import ValidatorStakeViewV1
+    from .json_rpc_request_for_network_info import JsonRpcRequestForNetworkInfo
+    from .json_rpc_response_for_rpc_status_response_and_rpc_status_error import JsonRpcResponseForRpcStatusResponseAndRpcStatusErrorResult
+    from .json_rpc_response_for_rpc_status_response_and_rpc_status_error import JsonRpcResponseForRpcStatusResponseAndRpcStatusErrorError
+    from .json_rpc_response_for_rpc_status_response_and_rpc_status_error import JsonRpcResponseForRpcStatusResponseAndRpcStatusError
+    from .external_storage_config import ExternalStorageConfig
+    from .catchup_status_view import CatchupStatusView
+    from .gas_key_info import GasKeyInfo
+    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKindMethodNotFoundInfo
+    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKindMethodNotFound
+    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKindParseErrorInfo
+    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKindParseError
+    from .rpc_request_validation_error_kind import RpcRequestValidationErrorKind
+    from .json_rpc_request_for_experimental_validators_ordered import JsonRpcRequestForExperimentalValidatorsOrdered
+    from .delete_gas_key_action import DeleteGasKeyAction
+    from .json_rpc_response_for_rpc_validator_response_and_rpc_validator_error import JsonRpcResponseForRpcValidatorResponseAndRpcValidatorErrorResult
+    from .json_rpc_response_for_rpc_validator_response_and_rpc_validator_error import JsonRpcResponseForRpcValidatorResponseAndRpcValidatorErrorError
+    from .json_rpc_response_for_rpc_validator_response_and_rpc_validator_error import JsonRpcResponseForRpcValidatorResponseAndRpcValidatorError
+    from .prepare_error import PrepareError
+    from .error_wrapper_for_genesis_config_error import ErrorWrapperForGenesisConfigErrorRequestValidationError
+    from .error_wrapper_for_genesis_config_error import ErrorWrapperForGenesisConfigErrorHandlerError
+    from .error_wrapper_for_genesis_config_error import ErrorWrapperForGenesisConfigErrorInternalError
+    from .error_wrapper_for_genesis_config_error import ErrorWrapperForGenesisConfigError
+    from .rpc_protocol_config_error import RpcProtocolConfigErrorUnknownBlock
+    from .rpc_protocol_config_error import RpcProtocolConfigErrorInternalErrorInfo
+    from .rpc_protocol_config_error import RpcProtocolConfigErrorInternalError
+    from .rpc_protocol_config_error import RpcProtocolConfigError
+    from .json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error import JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyErrorResult
+    from .json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error import JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyErrorError
+    from .json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error import JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyError
+    from .global_contract_identifier import GlobalContractIdentifierHash
+    from .global_contract_identifier import GlobalContractIdentifierAccountId
+    from .global_contract_identifier import GlobalContractIdentifier
+    from .invalid_access_key_error import InvalidAccessKeyErrorAccessKeyNotFoundPayload
+    from .invalid_access_key_error import InvalidAccessKeyErrorAccessKeyNotFound
+    from .invalid_access_key_error import InvalidAccessKeyErrorReceiverMismatchPayload
+    from .invalid_access_key_error import InvalidAccessKeyErrorReceiverMismatch
+    from .invalid_access_key_error import InvalidAccessKeyErrorMethodNameMismatchPayload
+    from .invalid_access_key_error import InvalidAccessKeyErrorMethodNameMismatch
+    from .invalid_access_key_error import InvalidAccessKeyErrorRequiresFullAccess
+    from .invalid_access_key_error import InvalidAccessKeyErrorNotEnoughAllowancePayload
+    from .invalid_access_key_error import InvalidAccessKeyErrorNotEnoughAllowance
+    from .invalid_access_key_error import InvalidAccessKeyErrorDepositWithFunctionCall
+    from .invalid_access_key_error import InvalidAccessKeyErrorDelegateActionRequiresNonGasKey
+    from .invalid_access_key_error import InvalidAccessKeyErrorDelegateActionRequiresGasKey
+    from .invalid_access_key_error import InvalidAccessKeyError
+    from .json_rpc_request_for_experimental_maintenance_windows import JsonRpcRequestForExperimentalMaintenanceWindows
+    from .json_rpc_response_for_rpc_block_response_and_rpc_block_error import JsonRpcResponseForRpcBlockResponseAndRpcBlockErrorResult
+    from .json_rpc_response_for_rpc_block_response_and_rpc_block_error import JsonRpcResponseForRpcBlockResponseAndRpcBlockErrorError
+    from .json_rpc_response_for_rpc_block_response_and_rpc_block_error import JsonRpcResponseForRpcBlockResponseAndRpcBlockError
+    from .json_rpc_response_for_genesis_config_and_genesis_config_error import JsonRpcResponseForGenesisConfigAndGenesisConfigErrorResult
+    from .json_rpc_response_for_genesis_config_and_genesis_config_error import JsonRpcResponseForGenesisConfigAndGenesisConfigErrorError
+    from .json_rpc_response_for_genesis_config_and_genesis_config_error import JsonRpcResponseForGenesisConfigAndGenesisConfigError
+    from .rpc_network_info_request import RpcNetworkInfoRequest
+    from .error_wrapper_for_rpc_network_info_error import ErrorWrapperForRpcNetworkInfoErrorRequestValidationError
+    from .error_wrapper_for_rpc_network_info_error import ErrorWrapperForRpcNetworkInfoErrorHandlerError
+    from .error_wrapper_for_rpc_network_info_error import ErrorWrapperForRpcNetworkInfoErrorInternalError
+    from .error_wrapper_for_rpc_network_info_error import ErrorWrapperForRpcNetworkInfoError
+    from .error_wrapper_for_rpc_block_error import ErrorWrapperForRpcBlockErrorRequestValidationError
+    from .error_wrapper_for_rpc_block_error import ErrorWrapperForRpcBlockErrorHandlerError
+    from .error_wrapper_for_rpc_block_error import ErrorWrapperForRpcBlockErrorInternalError
+    from .error_wrapper_for_rpc_block_error import ErrorWrapperForRpcBlockError
+    from .rpc_view_code_request import RpcViewCodeRequestBlockId
+    from .rpc_view_code_request import RpcViewCodeRequestFinality
+    from .rpc_view_code_request import RpcViewCodeRequestSyncCheckpoint
+    from .rpc_view_code_request import RpcViewCodeRequest
+    from .witness_config_view import WitnessConfigView
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorDataUnavailableInfo
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorDataUnavailable
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorIncompleteDataInfo
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorIncompleteData
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorUnsupportedInfo
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorUnsupported
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorLimitExceeded
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorBusy
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorInternalErrorInfo
+    from .rpc_indexer_block_error import RpcIndexerBlockErrorInternalError
+    from .rpc_indexer_block_error import RpcIndexerBlockError
+    from .shard_chunk_endorsements_view import ShardChunkEndorsementsView
+    from .final_execution_outcome_with_receipt_view import FinalExecutionOutcomeWithReceiptView
+    from .state_init_view import StateInitViewDeterministicPayload
+    from .state_init_view import StateInitViewDeterministic
+    from .state_init_view import StateInitViewUniversal
+    from .state_init_view import StateInitView
+    from .bandwidth_request import BandwidthRequest
+    from .json_rpc_request_for_send_tx import JsonRpcRequestForSendTx
+    from .rpc_validators_ordered_request import RpcValidatorsOrderedRequest
+    from .external_call_chunk_limit import ExternalCallChunkLimitComputePayload
+    from .external_call_chunk_limit import ExternalCallChunkLimitCompute
+    from .external_call_chunk_limit import ExternalCallChunkLimitStorageProofPayload
+    from .external_call_chunk_limit import ExternalCallChunkLimitStorageProof
+    from .external_call_chunk_limit import ExternalCallChunkLimit
+    from .json_rpc_request_for_light_client_proof import JsonRpcRequestForLightClientProof
+    from .block_status_view import BlockStatusView
+    from .json_rpc_request_for_experimental_light_client_proof import JsonRpcRequestForExperimentalLightClientProof
+    from .light_client_block_lite_view import LightClientBlockLiteView
+    from .rpc_view_gas_key_response import RpcViewGasKeyResponse
+    from .rpc_light_client_execution_proof_response import RpcLightClientExecutionProofResponse
+    from .rpc_split_storage_info_error import RpcSplitStorageInfoErrorInternalErrorInfo
+    from .rpc_split_storage_info_error import RpcSplitStorageInfoErrorInternalError
+    from .rpc_split_storage_info_error import RpcSplitStorageInfoError
+    from .rpc_view_access_key_request import RpcViewAccessKeyRequestBlockId
+    from .rpc_view_access_key_request import RpcViewAccessKeyRequestFinality
+    from .rpc_view_access_key_request import RpcViewAccessKeyRequestSyncCheckpoint
+    from .rpc_view_access_key_request import RpcViewAccessKeyRequest
+    from .chunk_transaction_view import ChunkTransactionViewKind
+    from .chunk_transaction_view import ChunkTransactionViewKind1
+    from .chunk_transaction_view import ChunkTransactionView
+    from .transfer_action import TransferAction
+    from .mutable_config_value import MutableConfigValue
+    from .json_rpc_request_for_experimental_protocol_config import JsonRpcRequestForExperimentalProtocolConfig
+    from .rpc_light_client_block_proof_request import RpcLightClientBlockProofRequest
+    from .access_key_permission_view import AccessKeyPermissionViewFullAccess
+    from .access_key_permission_view import AccessKeyPermissionViewFunctionCallPayload
+    from .access_key_permission_view import AccessKeyPermissionViewFunctionCall
+    from .access_key_permission_view import AccessKeyPermissionViewGasKeyFunctionCallPayload
+    from .access_key_permission_view import AccessKeyPermissionViewGasKeyFunctionCall
+    from .access_key_permission_view import AccessKeyPermissionViewGasKeyFullAccessPayload
+    from .access_key_permission_view import AccessKeyPermissionViewGasKeyFullAccess
+    from .access_key_permission_view import AccessKeyPermissionView
+    from .rpc_light_client_block_proof_response import RpcLightClientBlockProofResponse
+    from .json_rpc_request_for_experimental_congestion_level import JsonRpcRequestForExperimentalCongestionLevel
+    from .rpc_light_client_execution_outcome_proof_request import RpcLightClientExecutionOutcomeProofRequestTransaction
+    from .rpc_light_client_execution_outcome_proof_request import RpcLightClientExecutionOutcomeProofRequestReceipt
+    from .rpc_light_client_execution_outcome_proof_request import RpcLightClientExecutionOutcomeProofRequest
+    from .execution_status_view import ExecutionStatusViewUnknown
+    from .execution_status_view import ExecutionStatusViewFailure
+    from .execution_status_view import ExecutionStatusViewSuccessValue
+    from .execution_status_view import ExecutionStatusViewSuccessReceiptId
+    from .execution_status_view import ExecutionStatusView
+    from .rpc_maintenance_windows_request import RpcMaintenanceWindowsRequest
+    from .json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error import JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoErrorResult
+    from .json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error import JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoErrorError
+    from .json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error import JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoError
+    from .rpc_validator_error import RpcValidatorErrorUnknownEpoch
+    from .rpc_validator_error import RpcValidatorErrorValidatorInfoUnavailable
+    from .rpc_validator_error import RpcValidatorErrorInternalErrorInfo
+    from .rpc_validator_error import RpcValidatorErrorInternalError
+    from .rpc_validator_error import RpcValidatorError
+    from .shard_id import ShardId
+    from .json_rpc_request_for_genesis_config import JsonRpcRequestForGenesisConfig
+    from .error_wrapper_for_rpc_receipt_error import ErrorWrapperForRpcReceiptErrorRequestValidationError
+    from .error_wrapper_for_rpc_receipt_error import ErrorWrapperForRpcReceiptErrorHandlerError
+    from .error_wrapper_for_rpc_receipt_error import ErrorWrapperForRpcReceiptErrorInternalError
+    from .error_wrapper_for_rpc_receipt_error import ErrorWrapperForRpcReceiptError
+    from .detailed_debug_status import DetailedDebugStatus
+    from .json_rpc_request_for_experimental_genesis_config import JsonRpcRequestForExperimentalGenesisConfig
+    from .json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error import JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListErrorResult
+    from .json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error import JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListErrorError
+    from .json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error import JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListError
+    from .timeout_error_cause import TimeoutErrorCauseCause
+    from .timeout_error_cause import TimeoutErrorCauseCauseStatus
+    from .timeout_error_cause import TimeoutErrorCauseCauseShardId
+    from .timeout_error_cause import TimeoutErrorCauseCauseDebugInfo
+    from .timeout_error_cause import TimeoutErrorCause
+    from .peer_info_view import PeerInfoView
+    from .signed_delegate_action import SignedDelegateAction
+    from .compilation_error import CompilationErrorCodeDoesNotExistPayload
+    from .compilation_error import CompilationErrorCodeDoesNotExist
+    from .compilation_error import CompilationErrorPrepareError
+    from .compilation_error import CompilationErrorWasmerCompileErrorPayload
+    from .compilation_error import CompilationErrorWasmerCompileError
+    from .compilation_error import CompilationError
+    from .json_rpc_request_for_next_light_client_block import JsonRpcRequestForNextLightClientBlock
+    from .deterministic_account_state_init_v1 import DeterministicAccountStateInitV1
+    from .gas_key import GasKey
+    from .slashed_validator import SlashedValidator
+    from .json_rpc_request_for_experimental_view_gas_key import JsonRpcRequestForExperimentalViewGasKey
+    from .chunk_hash import ChunkHash
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorUnknownReceiptInfo
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorUnknownReceipt
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorDepthExceededInfo
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorDepthExceeded
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorUnsupportedInfo
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorUnsupported
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorInternalErrorInfo
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorInternalError
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorOutcomesNotStored
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorWindowTooLargeInfo
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorWindowTooLarge
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorMalformedHintInfo
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorMalformedHint
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorBudgetExceededInfo
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxErrorBudgetExceeded
+    from .rpc_receipt_to_tx_error import RpcReceiptToTxError
+    from .global_contract_identifier_view import GlobalContractIdentifierViewHash
+    from .global_contract_identifier_view import GlobalContractIdentifierViewAccountId
+    from .global_contract_identifier_view import GlobalContractIdentifierView
+    from .block_header_view import BlockHeaderView
+    from .rpc_block_request import RpcBlockRequestBlockId
+    from .rpc_block_request import RpcBlockRequestFinality
+    from .rpc_block_request import RpcBlockRequestSyncCheckpoint
+    from .rpc_block_request import RpcBlockRequest
+    from .rpc_network_info_response import RpcNetworkInfoResponse
+    from .rpc_health_request import RpcHealthRequest
+    from .json_rpc_request_for_block import JsonRpcRequestForBlock
+    from .rpc_query_error import RpcQueryErrorNoSyncedBlocks
+    from .rpc_query_error import RpcQueryErrorUnavailableShardInfo
+    from .rpc_query_error import RpcQueryErrorUnavailableShard
+    from .rpc_query_error import RpcQueryErrorGarbageCollectedBlockInfo
+    from .rpc_query_error import RpcQueryErrorGarbageCollectedBlock
+    from .rpc_query_error import RpcQueryErrorUnknownBlockInfo
+    from .rpc_query_error import RpcQueryErrorUnknownBlock
+    from .rpc_query_error import RpcQueryErrorInvalidAccountInfo
+    from .rpc_query_error import RpcQueryErrorInvalidAccount
+    from .rpc_query_error import RpcQueryErrorUnknownAccountInfo
+    from .rpc_query_error import RpcQueryErrorUnknownAccount
+    from .rpc_query_error import RpcQueryErrorUninitializedAccountInfo
+    from .rpc_query_error import RpcQueryErrorUninitializedAccount
+    from .rpc_query_error import RpcQueryErrorInvalidStateInitInfo
+    from .rpc_query_error import RpcQueryErrorInvalidStateInit
+    from .rpc_query_error import RpcQueryErrorNoContractCodeInfo
+    from .rpc_query_error import RpcQueryErrorNoContractCode
+    from .rpc_query_error import RpcQueryErrorTooLargeContractStateInfo
+    from .rpc_query_error import RpcQueryErrorTooLargeContractState
+    from .rpc_query_error import RpcQueryErrorUnknownAccessKeyInfo
+    from .rpc_query_error import RpcQueryErrorUnknownAccessKey
+    from .rpc_query_error import RpcQueryErrorUnknownGasKeyInfo
+    from .rpc_query_error import RpcQueryErrorUnknownGasKey
+    from .rpc_query_error import RpcQueryErrorTooManyAccessKeysInfo
+    from .rpc_query_error import RpcQueryErrorTooManyAccessKeys
+    from .rpc_query_error import RpcQueryErrorContractExecutionErrorInfo
+    from .rpc_query_error import RpcQueryErrorContractExecutionError
+    from .rpc_query_error import RpcQueryErrorExternalCallRefusedInfo
+    from .rpc_query_error import RpcQueryErrorExternalCallRefused
+    from .rpc_query_error import RpcQueryErrorNoGlobalContractCodeInfo
+    from .rpc_query_error import RpcQueryErrorNoGlobalContractCode
+    from .rpc_query_error import RpcQueryErrorInternalErrorInfo
+    from .rpc_query_error import RpcQueryErrorInternalError
+    from .rpc_query_error import RpcQueryError
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAccountChangesByBlockId
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesByBlockId
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesByBlockId
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestContractCodeChangesByBlockId
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestDataChangesByBlockId
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAccountChangesByFinality
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesByFinality
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesByFinality
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestContractCodeChangesByFinality
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestDataChangesByFinality
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAccountChangesBySyncCheckpoint
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesBySyncCheckpoint
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesBySyncCheckpoint
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestContractCodeChangesBySyncCheckpoint
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequestDataChangesBySyncCheckpoint
+    from .rpc_state_changes_in_block_by_type_request import RpcStateChangesInBlockByTypeRequest
+    from .strict_model import StrictBaseModel
+    from .json_rpc_request_for_experimental_light_client_state_proof import JsonRpcRequestForExperimentalLightClientStateProof
+    from .rpc_indexer_block_request import RpcIndexerBlockRequest
+    from .epoch_sync_config import EpochSyncConfig
+    from .create_account_action import CreateAccountAction
+    from .tx_execution_error import TxExecutionErrorActionError
+    from .tx_execution_error import TxExecutionErrorInvalidTxError
+    from .tx_execution_error import TxExecutionError
+    from .authorization_context import AuthorizationContextExternalContractCall
+    from .authorization_context import AuthorizationContextAccessKey
+    from .authorization_context import AuthorizationContext
+    from .rpc_known_producer import RpcKnownProducer
+    from .json_rpc_response_for_rpc_query_response_and_rpc_query_error import JsonRpcResponseForRpcQueryResponseAndRpcQueryErrorResult
+    from .json_rpc_response_for_rpc_query_response_and_rpc_query_error import JsonRpcResponseForRpcQueryResponseAndRpcQueryErrorError
+    from .json_rpc_response_for_rpc_query_response_and_rpc_query_error import JsonRpcResponseForRpcQueryResponseAndRpcQueryError
+    from .function_args import FunctionArgs
+    from .validator_info import ValidatorInfo
+    from .json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesErrorResult
+    from .json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesErrorError
+    from .json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error import JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesError
+    from .rpc_call_function_request import RpcCallFunctionRequestBlockId
+    from .rpc_call_function_request import RpcCallFunctionRequestFinality
+    from .rpc_call_function_request import RpcCallFunctionRequestSyncCheckpoint
+    from .rpc_call_function_request import RpcCallFunctionRequest
+    from .json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error import JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkErrorResult
+    from .json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error import JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkErrorError
+    from .json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error import JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkError
+    from .json_rpc_request_for_broadcast_tx_async import JsonRpcRequestForBroadcastTxAsync
+    from .rpc_light_client_next_block_response import RpcLightClientNextBlockResponse
+    from .rpc_state_changes_in_block_request import RpcStateChangesInBlockRequestBlockId
+    from .rpc_state_changes_in_block_request import RpcStateChangesInBlockRequestFinality
+    from .rpc_state_changes_in_block_request import RpcStateChangesInBlockRequestSyncCheckpoint
+    from .rpc_state_changes_in_block_request import RpcStateChangesInBlockRequest
+    from .rpc_view_access_key_list_response import RpcViewAccessKeyListResponse
+    from .json_rpc_request_for_experimental_split_storage_info import JsonRpcRequestForExperimentalSplitStorageInfo
+    from .function_call_error import FunctionCallErrorWasmUnknownError
+    from .function_call_error import FunctionCallErrorCompilationError
+    from .function_call_error import FunctionCallErrorLinkErrorPayload
+    from .function_call_error import FunctionCallErrorLinkError
+    from .function_call_error import FunctionCallErrorMethodResolveError
+    from .function_call_error import FunctionCallErrorWasmTrap
+    from .function_call_error import FunctionCallErrorHostError
+    from .function_call_error import FunctionCallErrorExecutionError
+    from .function_call_error import FunctionCallError
+    from .json_rpc_request_for_block_effects import JsonRpcRequestForBlockEffects
+    from .tier1proxy_view import Tier1ProxyView
+    from .error_wrapper_for_rpc_chunk_error import ErrorWrapperForRpcChunkErrorRequestValidationError
+    from .error_wrapper_for_rpc_chunk_error import ErrorWrapperForRpcChunkErrorHandlerError
+    from .error_wrapper_for_rpc_chunk_error import ErrorWrapperForRpcChunkErrorInternalError
+    from .error_wrapper_for_rpc_chunk_error import ErrorWrapperForRpcChunkError
+    from .validator_stake_view_v2 import ValidatorStakeViewV2
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUnknownBlockInfo
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUnknownBlock
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorInvalidAccountInfo
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorInvalidAccount
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUnknownAccountInfo
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUnknownAccount
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUninitializedAccountInfo
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorUninitializedAccount
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorTooManyAccessKeysInfo
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorTooManyAccessKeys
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorInternalErrorInfo
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListErrorInternalError
+    from .rpc_view_access_key_list_error import RpcViewAccessKeyListError
+    from .chunk_distribution_uris import ChunkDistributionUris
+    from .runtime_config_view import RuntimeConfigView
+    from .json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofErrorResult
+    from .json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofErrorError
+    from .json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error import JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofError
+    from .rpc_peer_info import RpcPeerInfo
+    from .sync_checkpoint import SyncCheckpoint
+    from .rpc_light_client_chunk_execution_proof_response import RpcLightClientChunkExecutionProofResponse
+    from .range_of_uint64 import RangeOfUint64
+    from .json_rpc_request_for_gas_price import JsonRpcRequestForGasPrice
+    from .json_rpc_request_for_tx import JsonRpcRequestForTx
+    from .store_key import StoreKey
+    from .receipt_view import ReceiptView
+    from .json_rpc_request_for_experimental_view_gas_key_list import JsonRpcRequestForExperimentalViewGasKeyList
+    from .vmconfig_view import VMConfigView
+    from .protocol_version_check_config import ProtocolVersionCheckConfig
 
 __all__ = [
     'AccessKey',
@@ -2722,409 +2722,45 @@ __all__ = [
 ]
 
 _CLASS_TO_MODULE = {
-    'BlockStatusView': 'block_status_view',
-    'ErrorWrapperForRpcBlockErrorRequestValidationError': 'error_wrapper_for_rpc_block_error',
-    'ErrorWrapperForRpcBlockErrorHandlerError': 'error_wrapper_for_rpc_block_error',
-    'ErrorWrapperForRpcBlockErrorInternalError': 'error_wrapper_for_rpc_block_error',
-    'ErrorWrapperForRpcBlockError': 'error_wrapper_for_rpc_block_error',
-    'RpcClientConfigResponse': 'rpc_client_config_response',
-    'ExecutionStatusViewUnknown': 'execution_status_view',
-    'ExecutionStatusViewFailure': 'execution_status_view',
-    'ExecutionStatusViewSuccessValue': 'execution_status_view',
-    'ExecutionStatusViewSuccessReceiptId': 'execution_status_view',
-    'ExecutionStatusView': 'execution_status_view',
-    'BandwidthRequestBitmap': 'bandwidth_request_bitmap',
-    'JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsErrorResult': 'json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error',
-    'JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsErrorError': 'json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error',
-    'JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsError': 'json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error',
-    'AccessKeyPermissionFunctionCall': 'access_key_permission',
-    'AccessKeyPermissionFullAccess': 'access_key_permission',
-    'AccessKeyPermissionGasKeyFunctionCall': 'access_key_permission',
-    'AccessKeyPermissionGasKeyFullAccess': 'access_key_permission',
-    'AccessKeyPermission': 'access_key_permission',
-    'SpiceChunkId': 'spice_chunk_id',
-    'BlockReferenceBlockId': 'block_reference',
-    'BlockReferenceFinality': 'block_reference',
-    'BlockReferenceSyncCheckpoint': 'block_reference',
-    'BlockReference': 'block_reference',
-    'ShardLayoutV2': 'shard_layout_v2',
-    'DeployContractAction': 'deploy_contract_action',
-    'DelegateAction': 'delegate_action',
-    'JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigErrorResult': 'json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error',
-    'JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigErrorError': 'json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error',
-    'JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigError': 'json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error',
-    'CongestionControlConfigView': 'congestion_control_config_view',
-    'JsonRpcResponseForCryptoHashAndRpcTransactionErrorResult': 'json_rpc_response_for_crypto_hash_and_rpc_transaction_error',
-    'JsonRpcResponseForCryptoHashAndRpcTransactionErrorError': 'json_rpc_response_for_crypto_hash_and_rpc_transaction_error',
-    'JsonRpcResponseForCryptoHashAndRpcTransactionError': 'json_rpc_response_for_crypto_hash_and_rpc_transaction_error',
-    'JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkErrorResult': 'json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error',
-    'JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkErrorError': 'json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error',
-    'JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkError': 'json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error',
-    'TxExecutionErrorActionError': 'tx_execution_error',
-    'TxExecutionErrorInvalidTxError': 'tx_execution_error',
-    'TxExecutionError': 'tx_execution_error',
-    'DeployGlobalContractAction': 'deploy_global_contract_action',
-    'JsonRpcRequestForExperimentalProtocolConfig': 'json_rpc_request_for_experimental_protocol_config',
-    'IndexerTransactionWithOutcome': 'indexer_transaction_with_outcome',
-    'DeterministicAccountStateInitV1Option': 'deterministic_account_state_init',
-    'DeterministicAccountStateInit': 'deterministic_account_state_init',
-    'RpcBlockErrorUnknownBlock': 'rpc_block_error',
-    'RpcBlockErrorNotSyncedYet': 'rpc_block_error',
-    'RpcBlockErrorInternalErrorInfo': 'rpc_block_error',
-    'RpcBlockErrorInternalError': 'rpc_block_error',
-    'RpcBlockError': 'rpc_block_error',
-    'PublicKeyOrHandle': 'public_key_or_handle',
-    'Signature': 'signature',
-    'RpcViewGasKeyListErrorUnknownBlockInfo': 'rpc_view_gas_key_list_error',
-    'RpcViewGasKeyListErrorUnknownBlock': 'rpc_view_gas_key_list_error',
-    'RpcViewGasKeyListErrorInvalidAccountInfo': 'rpc_view_gas_key_list_error',
-    'RpcViewGasKeyListErrorInvalidAccount': 'rpc_view_gas_key_list_error',
-    'RpcViewGasKeyListErrorUnknownAccountInfo': 'rpc_view_gas_key_list_error',
-    'RpcViewGasKeyListErrorUnknownAccount': 'rpc_view_gas_key_list_error',
-    'RpcViewGasKeyListErrorInternalErrorInfo': 'rpc_view_gas_key_list_error',
-    'RpcViewGasKeyListErrorInternalError': 'rpc_view_gas_key_list_error',
-    'RpcViewGasKeyListError': 'rpc_view_gas_key_list_error',
-    'JsonRpcRequestForExperimentalCongestionLevel': 'json_rpc_request_for_experimental_congestion_level',
-    'ChunkDistributionNetworkConfig': 'chunk_distribution_network_config',
-    'ShardId': 'shard_id',
-    'RpcReceiptToTxRequest': 'rpc_receipt_to_tx_request',
-    'RpcStateChangesErrorUnknownBlock': 'rpc_state_changes_error',
-    'RpcStateChangesErrorNotSyncedYet': 'rpc_state_changes_error',
-    'RpcStateChangesErrorInternalErrorInfo': 'rpc_state_changes_error',
-    'RpcStateChangesErrorInternalError': 'rpc_state_changes_error',
-    'RpcStateChangesErrorShardNotAppliedInfo': 'rpc_state_changes_error',
-    'RpcStateChangesErrorShardNotApplied': 'rpc_state_changes_error',
-    'RpcStateChangesError': 'rpc_state_changes_error',
-    'JsonRpcRequestForExperimentalLightClientProof': 'json_rpc_request_for_experimental_light_client_proof',
-    'PublicKeyHandle': 'public_key_handle',
-    'AccessKeyList': 'access_key_list',
-    'FinalExecutionStatusNotStarted': 'final_execution_status',
-    'FinalExecutionStatusStarted': 'final_execution_status',
-    'FinalExecutionStatusFailure': 'final_execution_status',
-    'FinalExecutionStatusSuccessValue': 'final_execution_status',
-    'FinalExecutionStatus': 'final_execution_status',
-    'AccountId': 'account_id',
-    'BandwidthRequest': 'bandwidth_request',
-    'Tier1ProxyView': 'tier1proxy_view',
-    'JsonRpcResponseForNullableCryptoHashAndRpcTransactionErrorResult': 'json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error',
-    'JsonRpcResponseForNullableCryptoHashAndRpcTransactionErrorError': 'json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error',
-    'JsonRpcResponseForNullableCryptoHashAndRpcTransactionError': 'json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error',
-    'CloudArchivalWriterConfig': 'cloud_archival_writer_config',
-    'CryptoHash': 'crypto_hash',
-    'ExtCostsConfigView': 'ext_costs_config_view',
-    'GasKeyView': 'gas_key_view',
-    'RpcViewGasKeyListRequestBlockId': 'rpc_view_gas_key_list_request',
-    'RpcViewGasKeyListRequestFinality': 'rpc_view_gas_key_list_request',
-    'RpcViewGasKeyListRequestSyncCheckpoint': 'rpc_view_gas_key_list_request',
-    'RpcViewGasKeyListRequest': 'rpc_view_gas_key_list_request',
-    'ErrorWrapperForRpcViewGasKeyListErrorRequestValidationError': 'error_wrapper_for_rpc_view_gas_key_list_error',
-    'ErrorWrapperForRpcViewGasKeyListErrorHandlerError': 'error_wrapper_for_rpc_view_gas_key_list_error',
-    'ErrorWrapperForRpcViewGasKeyListErrorInternalError': 'error_wrapper_for_rpc_view_gas_key_list_error',
-    'ErrorWrapperForRpcViewGasKeyListError': 'error_wrapper_for_rpc_view_gas_key_list_error',
-    'ProtocolVersionCheckConfig': 'protocol_version_check_config',
-    'PublicKey': 'public_key',
-    'ErrorWrapperForRpcStatusErrorRequestValidationError': 'error_wrapper_for_rpc_status_error',
-    'ErrorWrapperForRpcStatusErrorHandlerError': 'error_wrapper_for_rpc_status_error',
-    'ErrorWrapperForRpcStatusErrorInternalError': 'error_wrapper_for_rpc_status_error',
-    'ErrorWrapperForRpcStatusError': 'error_wrapper_for_rpc_status_error',
-    'JsonRpcRequestForExperimentalViewAccessKey': 'json_rpc_request_for_experimental_view_access_key',
-    'RpcStatusRequest': 'rpc_status_request',
-    'MutableConfigValue': 'mutable_config_value',
-    'RpcViewAccessKeyResponse': 'rpc_view_access_key_response',
-    'StateInitViewDeterministicPayload': 'state_init_view',
-    'StateInitViewDeterministic': 'state_init_view',
-    'StateInitViewUniversal': 'state_init_view',
-    'StateInitView': 'state_init_view',
-    'RpcSplitStorageInfoResponse': 'rpc_split_storage_info_response',
-    'JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionErrorResult': 'json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error',
-    'JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionErrorError': 'json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error',
-    'JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionError': 'json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error',
-    'RpcProtocolConfigErrorUnknownBlock': 'rpc_protocol_config_error',
-    'RpcProtocolConfigErrorInternalErrorInfo': 'rpc_protocol_config_error',
-    'RpcProtocolConfigErrorInternalError': 'rpc_protocol_config_error',
-    'RpcProtocolConfigError': 'rpc_protocol_config_error',
-    'WithdrawFromGasKeyAction': 'withdraw_from_gas_key_action',
-    'JsonRpcRequestForGasPrice': 'json_rpc_request_for_gas_price',
-    'ExecutionOutcomeWithIdView': 'execution_outcome_with_id_view',
-    'JsonRpcRequestForBlockEffects': 'json_rpc_request_for_block_effects',
-    'JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error',
-    'CostGasUsed': 'cost_gas_used',
-    'ErrorWrapperForRpcSplitStorageInfoErrorRequestValidationError': 'error_wrapper_for_rpc_split_storage_info_error',
-    'ErrorWrapperForRpcSplitStorageInfoErrorHandlerError': 'error_wrapper_for_rpc_split_storage_info_error',
-    'ErrorWrapperForRpcSplitStorageInfoErrorInternalError': 'error_wrapper_for_rpc_split_storage_info_error',
-    'ErrorWrapperForRpcSplitStorageInfoError': 'error_wrapper_for_rpc_split_storage_info_error',
-    'RpcSendTransactionRequest': 'rpc_send_transaction_request',
-    'ChunkExecutionRootsV1Option': 'chunk_execution_roots',
-    'ChunkExecutionRoots': 'chunk_execution_roots',
-    'DeleteGasKeyAction': 'delete_gas_key_action',
-    'JsonRpcRequestForQuery': 'json_rpc_request_for_query',
-    'JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorErrorResult': 'json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error',
-    'JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorErrorError': 'json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error',
-    'JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorError': 'json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error',
-    'RpcViewAccessKeyErrorUnknownBlockInfo': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorUnknownBlock': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorInvalidAccountInfo': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorInvalidAccount': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorUnknownAccountInfo': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorUnknownAccount': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorUninitializedAccountInfo': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorUninitializedAccount': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorUnknownAccessKeyInfo': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorUnknownAccessKey': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorInternalErrorInfo': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyErrorInternalError': 'rpc_view_access_key_error',
-    'RpcViewAccessKeyError': 'rpc_view_access_key_error',
-    'IndexerChunkView': 'indexer_chunk_view',
-    'RpcLightClientNextBlockErrorInternalErrorInfo': 'rpc_light_client_next_block_error',
-    'RpcLightClientNextBlockErrorInternalError': 'rpc_light_client_next_block_error',
-    'RpcLightClientNextBlockErrorUnknownBlock': 'rpc_light_client_next_block_error',
-    'RpcLightClientNextBlockErrorEpochOutOfBoundsInfo': 'rpc_light_client_next_block_error',
-    'RpcLightClientNextBlockErrorEpochOutOfBounds': 'rpc_light_client_next_block_error',
-    'RpcLightClientNextBlockError': 'rpc_light_client_next_block_error',
-    'FunctionCallErrorWasmUnknownError': 'function_call_error',
-    'FunctionCallErrorCompilationError': 'function_call_error',
-    'FunctionCallErrorLinkErrorPayload': 'function_call_error',
-    'FunctionCallErrorLinkError': 'function_call_error',
-    'FunctionCallErrorMethodResolveError': 'function_call_error',
-    'FunctionCallErrorWasmTrap': 'function_call_error',
-    'FunctionCallErrorHostError': 'function_call_error',
-    'FunctionCallErrorExecutionError': 'function_call_error',
-    'FunctionCallError': 'function_call_error',
-    'RpcCongestionLevelResponse': 'rpc_congestion_level_response',
-    'JsonRpcRequestForNetworkInfo': 'json_rpc_request_for_network_info',
-    'RpcIndexerBlockResponse': 'rpc_indexer_block_response',
-    'GlobalContractIdentifierViewHash': 'global_contract_identifier_view',
-    'GlobalContractIdentifierViewAccountId': 'global_contract_identifier_view',
-    'GlobalContractIdentifierView': 'global_contract_identifier_view',
-    'RpcValidatorErrorUnknownEpoch': 'rpc_validator_error',
-    'RpcValidatorErrorValidatorInfoUnavailable': 'rpc_validator_error',
-    'RpcValidatorErrorInternalErrorInfo': 'rpc_validator_error',
-    'RpcValidatorErrorInternalError': 'rpc_validator_error',
-    'RpcValidatorError': 'rpc_validator_error',
-    'JsonRpcRequestForClientConfig': 'json_rpc_request_for_client_config',
-    'Version': 'version',
-    'EpochSyncConfig': 'epoch_sync_config',
-    'ErrorWrapperForRpcTransactionErrorRequestValidationError': 'error_wrapper_for_rpc_transaction_error',
-    'ErrorWrapperForRpcTransactionErrorHandlerError': 'error_wrapper_for_rpc_transaction_error',
-    'ErrorWrapperForRpcTransactionErrorInternalError': 'error_wrapper_for_rpc_transaction_error',
-    'ErrorWrapperForRpcTransactionError': 'error_wrapper_for_rpc_transaction_error',
-    'RpcGasPriceErrorInternalErrorInfo': 'rpc_gas_price_error',
-    'RpcGasPriceErrorInternalError': 'rpc_gas_price_error',
-    'RpcGasPriceErrorUnknownBlock': 'rpc_gas_price_error',
-    'RpcGasPriceError': 'rpc_gas_price_error',
-    'ShardLayoutV1': 'shard_layout_v1',
-    'ActionCreationConfigView': 'action_creation_config_view',
-    'RpcMaintenanceWindowsErrorInternalErrorInfo': 'rpc_maintenance_windows_error',
-    'RpcMaintenanceWindowsErrorInternalError': 'rpc_maintenance_windows_error',
-    'RpcMaintenanceWindowsError': 'rpc_maintenance_windows_error',
-    'ShardLayoutV0': 'shard_layout_v0',
-    'ErrorWrapperForRpcReceiptErrorRequestValidationError': 'error_wrapper_for_rpc_receipt_error',
-    'ErrorWrapperForRpcReceiptErrorHandlerError': 'error_wrapper_for_rpc_receipt_error',
-    'ErrorWrapperForRpcReceiptErrorInternalError': 'error_wrapper_for_rpc_receipt_error',
-    'ErrorWrapperForRpcReceiptError': 'error_wrapper_for_rpc_receipt_error',
-    'RpcGasPriceRequest': 'rpc_gas_price_request',
-    'ReceiptValidationErrorInvalidPredecessorIdPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidPredecessorId': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidReceiverIdPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidReceiverId': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidSignerIdPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidSignerId': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidDataReceiverIdPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidDataReceiverId': 'receipt_validation_error',
-    'ReceiptValidationErrorReturnedValueLengthExceededPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorReturnedValueLengthExceeded': 'receipt_validation_error',
-    'ReceiptValidationErrorNumberInputDataDependenciesExceededPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorNumberInputDataDependenciesExceeded': 'receipt_validation_error',
-    'ReceiptValidationErrorActionsValidation': 'receipt_validation_error',
-    'ReceiptValidationErrorReceiptSizeExceededPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorReceiptSizeExceeded': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidRefundToPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidRefundTo': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidPromiseYieldInputDataCountPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorInvalidPromiseYieldInputDataCount': 'receipt_validation_error',
-    'ReceiptValidationErrorDuplicateInputDataIdPayload': 'receipt_validation_error',
-    'ReceiptValidationErrorDuplicateInputDataId': 'receipt_validation_error',
-    'ReceiptValidationError': 'receipt_validation_error',
-    'JsonRpcResponseForGenesisConfigAndGenesisConfigErrorResult': 'json_rpc_response_for_genesis_config_and_genesis_config_error',
-    'JsonRpcResponseForGenesisConfigAndGenesisConfigErrorError': 'json_rpc_response_for_genesis_config_and_genesis_config_error',
-    'JsonRpcResponseForGenesisConfigAndGenesisConfigError': 'json_rpc_response_for_genesis_config_and_genesis_config_error',
-    'RpcValidatorsOrderedRequest': 'rpc_validators_ordered_request',
-    'AccountState': 'account_state',
-    'JsonRpcResponseForRpcQueryResponseAndRpcQueryErrorResult': 'json_rpc_response_for_rpc_query_response_and_rpc_query_error',
-    'JsonRpcResponseForRpcQueryResponseAndRpcQueryErrorError': 'json_rpc_response_for_rpc_query_response_and_rpc_query_error',
-    'JsonRpcResponseForRpcQueryResponseAndRpcQueryError': 'json_rpc_response_for_rpc_query_response_and_rpc_query_error',
-    'StateChangeKindViewAccountTouched': 'state_change_kind_view',
-    'StateChangeKindViewAccessKeyTouched': 'state_change_kind_view',
-    'StateChangeKindViewDataTouched': 'state_change_kind_view',
-    'StateChangeKindViewContractCodeTouched': 'state_change_kind_view',
-    'StateChangeKindView': 'state_change_kind_view',
-    'ErrorWrapperForRpcStateChangesErrorRequestValidationError': 'error_wrapper_for_rpc_state_changes_error',
-    'ErrorWrapperForRpcStateChangesErrorHandlerError': 'error_wrapper_for_rpc_state_changes_error',
-    'ErrorWrapperForRpcStateChangesErrorInternalError': 'error_wrapper_for_rpc_state_changes_error',
-    'ErrorWrapperForRpcStateChangesError': 'error_wrapper_for_rpc_state_changes_error',
-    'RpcStateChangesInBlockRequestBlockId': 'rpc_state_changes_in_block_request',
-    'RpcStateChangesInBlockRequestFinality': 'rpc_state_changes_in_block_request',
-    'RpcStateChangesInBlockRequestSyncCheckpoint': 'rpc_state_changes_in_block_request',
-    'RpcStateChangesInBlockRequest': 'rpc_state_changes_in_block_request',
-    'JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListErrorResult': 'json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error',
-    'JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListErrorError': 'json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error',
-    'JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListError': 'json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error',
-    'AccessKey': 'access_key',
-    'JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceErrorResult': 'json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error',
-    'JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceErrorError': 'json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error',
-    'JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceError': 'json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error',
-    'VMConfigView': 'vmconfig_view',
-    'RpcViewGasKeyListResponse': 'rpc_view_gas_key_list_response',
-    'JsonRpcRequestForExperimentalReceipt': 'json_rpc_request_for_experimental_receipt',
-    'JsonRpcRequestForExperimentalViewAccount': 'json_rpc_request_for_experimental_view_account',
-    'DelegateActionV2': 'delegate_action_v2',
-    'FunctionCallAction': 'function_call_action',
+    'StorageErrorStorageInternalError': 'storage_error',
+    'StorageErrorMissingTrieValue': 'storage_error',
+    'StorageErrorUnexpectedTrieValue': 'storage_error',
+    'StorageErrorStorageInconsistentState': 'storage_error',
+    'StorageErrorFlatStorageBlockNotSupported': 'storage_error',
+    'StorageErrorMemTrieLoadingError': 'storage_error',
+    'StorageErrorRecordingBudgetExceededPayload': 'storage_error',
+    'StorageErrorRecordingBudgetExceeded': 'storage_error',
+    'StorageError': 'storage_error',
+    'FinalExecutionOutcomeView': 'final_execution_outcome_view',
     'JsonRpcResponseForRpcChunkResponseAndRpcChunkErrorResult': 'json_rpc_response_for_rpc_chunk_response_and_rpc_chunk_error',
     'JsonRpcResponseForRpcChunkResponseAndRpcChunkErrorError': 'json_rpc_response_for_rpc_chunk_response_and_rpc_chunk_error',
     'JsonRpcResponseForRpcChunkResponseAndRpcChunkError': 'json_rpc_response_for_rpc_chunk_response_and_rpc_chunk_error',
-    'StateChangeCauseViewNotWritableToDisk': 'state_change_cause_view',
-    'StateChangeCauseViewInitialState': 'state_change_cause_view',
-    'StateChangeCauseViewTransactionProcessing': 'state_change_cause_view',
-    'StateChangeCauseViewActionReceiptProcessingStarted': 'state_change_cause_view',
-    'StateChangeCauseViewActionReceiptGasReward': 'state_change_cause_view',
-    'StateChangeCauseViewReceiptProcessing': 'state_change_cause_view',
-    'StateChangeCauseViewPostponedReceipt': 'state_change_cause_view',
-    'StateChangeCauseViewUpdatedDelayedReceipts': 'state_change_cause_view',
-    'StateChangeCauseViewValidatorAccountsUpdate': 'state_change_cause_view',
-    'StateChangeCauseViewMigration': 'state_change_cause_view',
-    'StateChangeCauseViewBandwidthSchedulerStateUpdate': 'state_change_cause_view',
-    'StateChangeCauseViewContractCompilationStatusUpdate': 'state_change_cause_view',
-    'StateChangeCauseViewExternalCallProcessing': 'state_change_cause_view',
-    'StateChangeCauseView': 'state_change_cause_view',
-    'GlobalContractDeployMode': 'global_contract_deploy_mode',
-    'ExternalStorageLocationS3Payload': 'external_storage_location',
-    'ExternalStorageLocationS3': 'external_storage_location',
-    'ExternalStorageLocationFilesystemPayload': 'external_storage_location',
-    'ExternalStorageLocationFilesystem': 'external_storage_location',
-    'ExternalStorageLocationGcsPayload': 'external_storage_location',
-    'ExternalStorageLocationGcs': 'external_storage_location',
-    'ExternalStorageLocation': 'external_storage_location',
-    'PeerId': 'peer_id',
-    'JsonRpcRequestForLightClientProof': 'json_rpc_request_for_light_client_proof',
-    'JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error',
-    'RpcViewAccountResponse': 'rpc_view_account_response',
-    'RpcLightClientChunkExecutionProofResponse': 'rpc_light_client_chunk_execution_proof_response',
-    'RpcQueryResponseAccountView': 'rpc_query_response',
-    'RpcQueryResponseContractCodeView': 'rpc_query_response',
-    'RpcQueryResponseViewStateResult': 'rpc_query_response',
-    'RpcQueryResponseCallResult': 'rpc_query_response',
-    'RpcQueryResponseAccessKeyView': 'rpc_query_response',
-    'RpcQueryResponseAccessKeyList': 'rpc_query_response',
-    'RpcQueryResponseGasKeyNoncesView': 'rpc_query_response',
-    'RpcQueryResponse': 'rpc_query_response',
-    'JsonRpcRequestForExperimentalLightClientStateProof': 'json_rpc_request_for_experimental_light_client_state_proof',
-    'StoreValue': 'store_value',
-    'SignedDelegateAction': 'signed_delegate_action',
-    'JsonRpcRequestForExperimentalViewGasKey': 'json_rpc_request_for_experimental_view_gas_key',
-    'VersionedSignedDelegateAction': 'versioned_signed_delegate_action',
-    'RpcLightClientExecutionOutcomeProofResponse': 'rpc_light_client_execution_outcome_proof_response',
-    'TransferAction': 'transfer_action',
-    'ActionsValidationErrorDeleteActionMustBeFinal': 'actions_validation_error',
-    'ActionsValidationErrorTotalPrepaidGasExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorTotalPrepaidGasExceeded': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfActionsExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfActionsExceeded': 'actions_validation_error',
-    'ActionsValidationErrorAddKeyMethodNamesNumberOfBytesExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorAddKeyMethodNamesNumberOfBytesExceeded': 'actions_validation_error',
-    'ActionsValidationErrorAddKeyMethodNameLengthExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorAddKeyMethodNameLengthExceeded': 'actions_validation_error',
-    'ActionsValidationErrorIntegerOverflow': 'actions_validation_error',
-    'ActionsValidationErrorInvalidAccountIdPayload': 'actions_validation_error',
-    'ActionsValidationErrorInvalidAccountId': 'actions_validation_error',
-    'ActionsValidationErrorContractSizeExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorContractSizeExceeded': 'actions_validation_error',
-    'ActionsValidationErrorFunctionCallMethodNameLengthExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorFunctionCallMethodNameLengthExceeded': 'actions_validation_error',
-    'ActionsValidationErrorFunctionCallArgumentsLengthExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorFunctionCallArgumentsLengthExceeded': 'actions_validation_error',
-    'ActionsValidationErrorUnsuitableStakingKeyPayload': 'actions_validation_error',
-    'ActionsValidationErrorUnsuitableStakingKey': 'actions_validation_error',
-    'ActionsValidationErrorFunctionCallZeroAttachedGas': 'actions_validation_error',
-    'ActionsValidationErrorDelegateActionMustBeOnlyOne': 'actions_validation_error',
-    'ActionsValidationErrorUnsupportedProtocolFeaturePayload': 'actions_validation_error',
-    'ActionsValidationErrorUnsupportedProtocolFeature': 'actions_validation_error',
-    'ActionsValidationErrorInvalidDeterministicStateInitReceiverPayload': 'actions_validation_error',
-    'ActionsValidationErrorInvalidDeterministicStateInitReceiver': 'actions_validation_error',
-    'ActionsValidationErrorDeterministicStateInitKeyLengthExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorDeterministicStateInitKeyLengthExceeded': 'actions_validation_error',
-    'ActionsValidationErrorDeterministicStateInitValueLengthExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorDeterministicStateInitValueLengthExceeded': 'actions_validation_error',
-    'ActionsValidationErrorGasKeyInvalidNumNoncesPayload': 'actions_validation_error',
-    'ActionsValidationErrorGasKeyInvalidNumNonces': 'actions_validation_error',
-    'ActionsValidationErrorAddGasKeyWithNonZeroBalancePayload': 'actions_validation_error',
-    'ActionsValidationErrorAddGasKeyWithNonZeroBalance': 'actions_validation_error',
-    'ActionsValidationErrorGasKeyFunctionCallAllowanceNotAllowed': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfDeployActionsExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfDeployActionsExceeded': 'actions_validation_error',
-    'ActionsValidationErrorFunctionCallEmptyMethodName': 'actions_validation_error',
-    'ActionsValidationErrorInvalidUniversalStateInitReceiverPayload': 'actions_validation_error',
-    'ActionsValidationErrorInvalidUniversalStateInitReceiver': 'actions_validation_error',
-    'ActionsValidationErrorUniversalStateInitKeyLengthExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorUniversalStateInitKeyLengthExceeded': 'actions_validation_error',
-    'ActionsValidationErrorUniversalStateInitValueLengthExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorUniversalStateInitValueLengthExceeded': 'actions_validation_error',
-    'ActionsValidationErrorMalformedUniversalStateInit': 'actions_validation_error',
-    'ActionsValidationErrorRemovedProtocolFeaturePayload': 'actions_validation_error',
-    'ActionsValidationErrorRemovedProtocolFeature': 'actions_validation_error',
-    'ActionsValidationErrorWithdrawFromGasKeyNotAllowedInDelegate': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfStateInitKeysExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfStateInitKeysExceeded': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfStateInitEntriesExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfStateInitEntriesExceeded': 'actions_validation_error',
-    'ActionsValidationErrorTransferToUniversalAccountNotAllowedPayload': 'actions_validation_error',
-    'ActionsValidationErrorTransferToUniversalAccountNotAllowed': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfGasKeyNoncesAddedExceededPayload': 'actions_validation_error',
-    'ActionsValidationErrorTotalNumberOfGasKeyNoncesAddedExceeded': 'actions_validation_error',
-    'ActionsValidationError': 'actions_validation_error',
-    'RpcViewAccountRequestBlockId': 'rpc_view_account_request',
-    'RpcViewAccountRequestFinality': 'rpc_view_account_request',
-    'RpcViewAccountRequestSyncCheckpoint': 'rpc_view_account_request',
-    'RpcViewAccountRequest': 'rpc_view_account_request',
-    'RpcLightClientNextBlockRequest': 'rpc_light_client_next_block_request',
-    'ShardUId': 'shard_uid',
-    'RpcBlockResponse': 'rpc_block_response',
-    'ShardChunkEndorsementsView': 'shard_chunk_endorsements_view',
-    'RpcQueryRequestViewAccountByBlockId': 'rpc_query_request',
-    'RpcQueryRequestViewCodeByBlockId': 'rpc_query_request',
-    'RpcQueryRequestViewStateByBlockId': 'rpc_query_request',
-    'RpcQueryRequestViewAccessKeyByBlockId': 'rpc_query_request',
-    'RpcQueryRequestViewAccessKeyListByBlockId': 'rpc_query_request',
-    'RpcQueryRequestViewGasKeyNoncesByBlockId': 'rpc_query_request',
-    'RpcQueryRequestCallFunctionByBlockId': 'rpc_query_request',
-    'RpcQueryRequestViewGlobalContractCodeByBlockId': 'rpc_query_request',
-    'RpcQueryRequestViewGlobalContractCodeByAccountIdByBlockId': 'rpc_query_request',
-    'RpcQueryRequestViewAccountByFinality': 'rpc_query_request',
-    'RpcQueryRequestViewCodeByFinality': 'rpc_query_request',
-    'RpcQueryRequestViewStateByFinality': 'rpc_query_request',
-    'RpcQueryRequestViewAccessKeyByFinality': 'rpc_query_request',
-    'RpcQueryRequestViewAccessKeyListByFinality': 'rpc_query_request',
-    'RpcQueryRequestViewGasKeyNoncesByFinality': 'rpc_query_request',
-    'RpcQueryRequestCallFunctionByFinality': 'rpc_query_request',
-    'RpcQueryRequestViewGlobalContractCodeByFinality': 'rpc_query_request',
-    'RpcQueryRequestViewGlobalContractCodeByAccountIdByFinality': 'rpc_query_request',
-    'RpcQueryRequestViewAccountBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequestViewCodeBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequestViewStateBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequestViewAccessKeyBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequestViewAccessKeyListBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequestViewGasKeyNoncesBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequestCallFunctionBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequestViewGlobalContractCodeBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequestViewGlobalContractCodeByAccountIdBySyncCheckpoint': 'rpc_query_request',
-    'RpcQueryRequest': 'rpc_query_request',
-    'JsonRpcRequestForExperimentalValidatorsOrdered': 'json_rpc_request_for_experimental_validators_ordered',
-    'GasKeyInfo': 'gas_key_info',
-    'RpcLightClientChunkExecutionProofRequest': 'rpc_light_client_chunk_execution_proof_request',
-    'IndexerExecutionOutcomeWithOptionalReceipt': 'indexer_execution_outcome_with_optional_receipt',
+    'ErrorWrapperForRpcIndexerBlockErrorRequestValidationError': 'error_wrapper_for_rpc_indexer_block_error',
+    'ErrorWrapperForRpcIndexerBlockErrorHandlerError': 'error_wrapper_for_rpc_indexer_block_error',
+    'ErrorWrapperForRpcIndexerBlockErrorInternalError': 'error_wrapper_for_rpc_indexer_block_error',
+    'ErrorWrapperForRpcIndexerBlockError': 'error_wrapper_for_rpc_indexer_block_error',
+    'RpcSplitStorageInfoResponse': 'rpc_split_storage_info_response',
+    'DeployGlobalContractAction': 'deploy_global_contract_action',
+    'JsonRpcResponseForNullableCryptoHashAndRpcTransactionErrorResult': 'json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error',
+    'JsonRpcResponseForNullableCryptoHashAndRpcTransactionErrorError': 'json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error',
+    'JsonRpcResponseForNullableCryptoHashAndRpcTransactionError': 'json_rpc_response_for_nullable_crypto_hash_and_rpc_transaction_error',
+    'BlockView': 'block_view',
+    'JsonRpcRequestForExperimentalLightClientChunkExecutionProof': 'json_rpc_request_for_experimental_light_client_chunk_execution_proof',
+    'StateProofView': 'state_proof_view',
+    'ValidatorKickoutReasonUnusedSlashed': 'validator_kickout_reason',
+    'ValidatorKickoutReasonNotEnoughBlocksPayload': 'validator_kickout_reason',
+    'ValidatorKickoutReasonNotEnoughBlocks': 'validator_kickout_reason',
+    'ValidatorKickoutReasonNotEnoughChunksPayload': 'validator_kickout_reason',
+    'ValidatorKickoutReasonNotEnoughChunks': 'validator_kickout_reason',
+    'ValidatorKickoutReasonUnstaked': 'validator_kickout_reason',
+    'ValidatorKickoutReasonNotEnoughStakePayload': 'validator_kickout_reason',
+    'ValidatorKickoutReasonNotEnoughStake': 'validator_kickout_reason',
+    'ValidatorKickoutReasonDidNotGetASeat': 'validator_kickout_reason',
+    'ValidatorKickoutReasonNotEnoughChunkEndorsementsPayload': 'validator_kickout_reason',
+    'ValidatorKickoutReasonNotEnoughChunkEndorsements': 'validator_kickout_reason',
+    'ValidatorKickoutReasonProtocolVersionTooOldPayload': 'validator_kickout_reason',
+    'ValidatorKickoutReasonProtocolVersionTooOld': 'validator_kickout_reason',
+    'ValidatorKickoutReason': 'validator_kickout_reason',
     'RpcTransactionErrorInvalidTransaction': 'rpc_transaction_error',
     'RpcTransactionErrorDoesNotTrackShard': 'rpc_transaction_error',
     'RpcTransactionErrorRequestRoutedInfo': 'rpc_transaction_error',
@@ -3135,6 +2771,103 @@ _CLASS_TO_MODULE = {
     'RpcTransactionErrorInternalError': 'rpc_transaction_error',
     'RpcTransactionErrorTimeoutError': 'rpc_transaction_error',
     'RpcTransactionError': 'rpc_transaction_error',
+    'VMKind': 'vmkind',
+    'RpcStatusResponse': 'rpc_status_response',
+    'CurrentEpochValidatorInfo': 'current_epoch_validator_info',
+    'PublicKeyOrHandle': 'public_key_or_handle',
+    'RpcViewAccountErrorUnknownBlockInfo': 'rpc_view_account_error',
+    'RpcViewAccountErrorUnknownBlock': 'rpc_view_account_error',
+    'RpcViewAccountErrorInvalidAccountInfo': 'rpc_view_account_error',
+    'RpcViewAccountErrorInvalidAccount': 'rpc_view_account_error',
+    'RpcViewAccountErrorUnknownAccountInfo': 'rpc_view_account_error',
+    'RpcViewAccountErrorUnknownAccount': 'rpc_view_account_error',
+    'RpcViewAccountErrorInternalErrorInfo': 'rpc_view_account_error',
+    'RpcViewAccountErrorInternalError': 'rpc_view_account_error',
+    'RpcViewAccountError': 'rpc_view_account_error',
+    'JsonRpcRequestForHealth': 'json_rpc_request_for_health',
+    'RpcViewAccessKeyResponse': 'rpc_view_access_key_response',
+    'ShardLayoutV3': 'shard_layout_v3',
+    'RpcClientConfigErrorInternalErrorInfo': 'rpc_client_config_error',
+    'RpcClientConfigErrorInternalError': 'rpc_client_config_error',
+    'RpcClientConfigError': 'rpc_client_config_error',
+    'JsonRpcRequestForExperimentalReceipt': 'json_rpc_request_for_experimental_receipt',
+    'RpcViewStateResponse': 'rpc_view_state_response',
+    'TxExecutionStatus': 'tx_execution_status',
+    'GenesisConfigRequest': 'genesis_config_request',
+    'DeleteAccountAction': 'delete_account_action',
+    'TrieSplit': 'trie_split',
+    'GasKeyView': 'gas_key_view',
+    'RawStateInit': 'raw_state_init',
+    'JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountErrorResult': 'json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error',
+    'JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountErrorError': 'json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error',
+    'JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountError': 'json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error',
+    'VersionedSignedDelegateAction': 'versioned_signed_delegate_action',
+    'NearGas': 'near_gas',
+    'NetworkInfoView': 'network_info_view',
+    'JsonRpcRequestForChunk': 'json_rpc_request_for_chunk',
+    'BlockHeaderInnerLiteView': 'block_header_inner_lite_view',
+    'JsonRpcRequestForExperimentalViewState': 'json_rpc_request_for_experimental_view_state',
+    'AccountCreationConfigView': 'account_creation_config_view',
+    'IndexerShard': 'indexer_shard',
+    'WithdrawFromGasKeyAction': 'withdraw_from_gas_key_action',
+    'AccountDataView': 'account_data_view',
+    'StoreValue': 'store_value',
+    'ShardLayoutV0Option': 'shard_layout',
+    'ShardLayoutV1Option': 'shard_layout',
+    'ShardLayoutV2Option': 'shard_layout',
+    'ShardLayoutV3Option': 'shard_layout',
+    'ShardLayout': 'shard_layout',
+    'ErrorWrapperForRpcLightClientNextBlockErrorRequestValidationError': 'error_wrapper_for_rpc_light_client_next_block_error',
+    'ErrorWrapperForRpcLightClientNextBlockErrorHandlerError': 'error_wrapper_for_rpc_light_client_next_block_error',
+    'ErrorWrapperForRpcLightClientNextBlockErrorInternalError': 'error_wrapper_for_rpc_light_client_next_block_error',
+    'ErrorWrapperForRpcLightClientNextBlockError': 'error_wrapper_for_rpc_light_client_next_block_error',
+    'Signature': 'signature',
+    'ErrorWrapperForRpcLightClientProofErrorRequestValidationError': 'error_wrapper_for_rpc_light_client_proof_error',
+    'ErrorWrapperForRpcLightClientProofErrorHandlerError': 'error_wrapper_for_rpc_light_client_proof_error',
+    'ErrorWrapperForRpcLightClientProofErrorInternalError': 'error_wrapper_for_rpc_light_client_proof_error',
+    'ErrorWrapperForRpcLightClientProofError': 'error_wrapper_for_rpc_light_client_proof_error',
+    'ErrorWrapperForRpcTransactionErrorRequestValidationError': 'error_wrapper_for_rpc_transaction_error',
+    'ErrorWrapperForRpcTransactionErrorHandlerError': 'error_wrapper_for_rpc_transaction_error',
+    'ErrorWrapperForRpcTransactionErrorInternalError': 'error_wrapper_for_rpc_transaction_error',
+    'ErrorWrapperForRpcTransactionError': 'error_wrapper_for_rpc_transaction_error',
+    'JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockErrorResult': 'json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error',
+    'JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockErrorError': 'json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error',
+    'JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockError': 'json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error',
+    'NonDelegateActionCreateAccount': 'non_delegate_action',
+    'NonDelegateActionDeployContract': 'non_delegate_action',
+    'NonDelegateActionFunctionCall': 'non_delegate_action',
+    'NonDelegateActionTransfer': 'non_delegate_action',
+    'NonDelegateActionStake': 'non_delegate_action',
+    'NonDelegateActionAddKey': 'non_delegate_action',
+    'NonDelegateActionDeleteKey': 'non_delegate_action',
+    'NonDelegateActionDeleteAccount': 'non_delegate_action',
+    'NonDelegateActionDeployGlobalContract': 'non_delegate_action',
+    'NonDelegateActionUseGlobalContract': 'non_delegate_action',
+    'NonDelegateActionDeterministicStateInit': 'non_delegate_action',
+    'NonDelegateActionTransferToGasKey': 'non_delegate_action',
+    'NonDelegateActionWithdrawFromGasKey': 'non_delegate_action',
+    'NonDelegateActionUniversalStateInit': 'non_delegate_action',
+    'NonDelegateAction': 'non_delegate_action',
+    'RpcLightClientExecutionOutcomeProofResponse': 'rpc_light_client_execution_outcome_proof_response',
+    'JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientBlockProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_block_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcRequestForExperimentalViewCode': 'json_rpc_request_for_experimental_view_code',
+    'AccountIdValidityRulesVersion': 'account_id_validity_rules_version',
+    'RpcViewAccessKeyListRequestBlockId': 'rpc_view_access_key_list_request',
+    'RpcViewAccessKeyListRequestFinality': 'rpc_view_access_key_list_request',
+    'RpcViewAccessKeyListRequestSyncCheckpoint': 'rpc_view_access_key_list_request',
+    'RpcViewAccessKeyListRequest': 'rpc_view_access_key_list_request',
+    'RpcStatusRequest': 'rpc_status_request',
+    'ChunkEccTransactionView': 'chunk_ecc_transaction_view',
+    'StateSyncConfig': 'state_sync_config',
+    'ChunkExecutionRootsV1': 'chunk_execution_roots_v1',
+    'RpcProtocolConfigResponse': 'rpc_protocol_config_response',
+    's': 'rpc_protocol_config_response',
+    'ErrorWrapperForRpcViewGasKeyListErrorRequestValidationError': 'error_wrapper_for_rpc_view_gas_key_list_error',
+    'ErrorWrapperForRpcViewGasKeyListErrorHandlerError': 'error_wrapper_for_rpc_view_gas_key_list_error',
+    'ErrorWrapperForRpcViewGasKeyListErrorInternalError': 'error_wrapper_for_rpc_view_gas_key_list_error',
+    'ErrorWrapperForRpcViewGasKeyListError': 'error_wrapper_for_rpc_view_gas_key_list_error',
     'ActionViewCreateAccount': 'action_view',
     'ActionViewDeployContractPayload': 'action_view',
     'ActionViewDeployContract': 'action_view',
@@ -3171,21 +2904,22 @@ _CLASS_TO_MODULE = {
     'ActionViewUniversalStateInitPayload': 'action_view',
     'ActionViewUniversalStateInit': 'action_view',
     'ActionView': 'action_view',
-    'ErrorWrapperForRpcReceiptToTxErrorRequestValidationError': 'error_wrapper_for_rpc_receipt_to_tx_error',
-    'ErrorWrapperForRpcReceiptToTxErrorHandlerError': 'error_wrapper_for_rpc_receipt_to_tx_error',
-    'ErrorWrapperForRpcReceiptToTxErrorInternalError': 'error_wrapper_for_rpc_receipt_to_tx_error',
-    'ErrorWrapperForRpcReceiptToTxError': 'error_wrapper_for_rpc_receipt_to_tx_error',
-    'JsonRpcRequestForBroadcastTxCommit': 'json_rpc_request_for_broadcast_tx_commit',
-    'ShardLayoutV3': 'shard_layout_v3',
+    'ErrorWrapperForRpcQueryErrorRequestValidationError': 'error_wrapper_for_rpc_query_error',
+    'ErrorWrapperForRpcQueryErrorHandlerError': 'error_wrapper_for_rpc_query_error',
+    'ErrorWrapperForRpcQueryErrorInternalError': 'error_wrapper_for_rpc_query_error',
+    'ErrorWrapperForRpcQueryError': 'error_wrapper_for_rpc_query_error',
+    'DelegateActionV2': 'delegate_action_v2',
+    'ChunkExecutionProofView': 'chunk_execution_proof_view',
+    'RpcReceiptResponse': 'rpc_receipt_response',
     'JsonRpcRequestForStatus': 'json_rpc_request_for_status',
-    'ErrorWrapperForRpcLightClientNextBlockErrorRequestValidationError': 'error_wrapper_for_rpc_light_client_next_block_error',
-    'ErrorWrapperForRpcLightClientNextBlockErrorHandlerError': 'error_wrapper_for_rpc_light_client_next_block_error',
-    'ErrorWrapperForRpcLightClientNextBlockErrorInternalError': 'error_wrapper_for_rpc_light_client_next_block_error',
-    'ErrorWrapperForRpcLightClientNextBlockError': 'error_wrapper_for_rpc_light_client_next_block_error',
-    'ChunkDistributionUris': 'chunk_distribution_uris',
-    'ValidatorStakeViewValidatorStakeStructVersion': 'validator_stake_view',
-    'ValidatorStakeViewValidatorStakeStructVersion1': 'validator_stake_view',
-    'ValidatorStakeView': 'validator_stake_view',
+    'CryptoHash': 'crypto_hash',
+    'JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorErrorResult': 'json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error',
+    'JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorErrorError': 'json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error',
+    'JsonRpcResponseForArrayOfValidatorStakeViewAndRpcValidatorError': 'json_rpc_response_for_array_of_validator_stake_view_and_rpc_validator_error',
+    'ErrorWrapperForRpcValidatorErrorRequestValidationError': 'error_wrapper_for_rpc_validator_error',
+    'ErrorWrapperForRpcValidatorErrorHandlerError': 'error_wrapper_for_rpc_validator_error',
+    'ErrorWrapperForRpcValidatorErrorInternalError': 'error_wrapper_for_rpc_validator_error',
+    'ErrorWrapperForRpcValidatorError': 'error_wrapper_for_rpc_validator_error',
     'ReceiptEnumViewActionPayload': 'receipt_enum_view',
     'ReceiptEnumViewAction': 'receipt_enum_view',
     'ReceiptEnumViewDataPayload': 'receipt_enum_view',
@@ -3193,93 +2927,156 @@ _CLASS_TO_MODULE = {
     'ReceiptEnumViewGlobalContractDistributionPayload': 'receipt_enum_view',
     'ReceiptEnumViewGlobalContractDistribution': 'receipt_enum_view',
     'ReceiptEnumView': 'receipt_enum_view',
-    'JsonRpcResponseForRpcReceiptResponseAndRpcReceiptErrorResult': 'json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error',
-    'JsonRpcResponseForRpcReceiptResponseAndRpcReceiptErrorError': 'json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error',
-    'JsonRpcResponseForRpcReceiptResponseAndRpcReceiptError': 'json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error',
-    'RpcLightClientBlockProofRequest': 'rpc_light_client_block_proof_request',
-    'ErrorWrapperForRpcChunkErrorRequestValidationError': 'error_wrapper_for_rpc_chunk_error',
-    'ErrorWrapperForRpcChunkErrorHandlerError': 'error_wrapper_for_rpc_chunk_error',
-    'ErrorWrapperForRpcChunkErrorInternalError': 'error_wrapper_for_rpc_chunk_error',
-    'ErrorWrapperForRpcChunkError': 'error_wrapper_for_rpc_chunk_error',
-    'RpcMaintenanceWindowsRequest': 'rpc_maintenance_windows_request',
-    'RpcViewStateResponse': 'rpc_view_state_response',
+    'ShardLayoutV0': 'shard_layout_v0',
+    'RpcSplitStorageInfoRequest': 'rpc_split_storage_info_request',
+    'GasKeyNoncesView': 'gas_key_nonces_view',
+    'Version': 'version',
+    'ValidatorStakeViewValidatorStakeStructVersion': 'validator_stake_view',
+    'ValidatorStakeViewValidatorStakeStructVersion1': 'validator_stake_view',
+    'ValidatorStakeView': 'validator_stake_view',
+    'JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error',
+    'DurationAsStdSchemaProvider': 'duration_as_std_schema_provider',
+    'JsonRpcRequestForExperimentalIndexerBlock': 'json_rpc_request_for_experimental_indexer_block',
+    'BlockIdBlockHeight': 'block_id',
+    'BlockIdCryptoHash': 'block_id',
+    'BlockId': 'block_id',
+    'PublicKeyHandle': 'public_key_handle',
+    'RpcBlockErrorUnknownBlock': 'rpc_block_error',
+    'RpcBlockErrorNotSyncedYet': 'rpc_block_error',
+    'RpcBlockErrorInternalErrorInfo': 'rpc_block_error',
+    'RpcBlockErrorInternalError': 'rpc_block_error',
+    'RpcBlockError': 'rpc_block_error',
+    'GenesisConfig': 'genesis_config',
+    's': 'genesis_config',
+    'DynamicReshardingConfigView': 'dynamic_resharding_config_view',
     'Finality': 'finality',
-    'FunctionArgs': 'function_args',
-    'StateItem': 'state_item',
-    'RpcLightClientExecutionProofRequestTransaction': 'rpc_light_client_execution_proof_request',
-    'RpcLightClientExecutionProofRequestReceipt': 'rpc_light_client_execution_proof_request',
-    'RpcLightClientExecutionProofRequest': 'rpc_light_client_execution_proof_request',
-    'RpcHealthRequest': 'rpc_health_request',
-    'NextEpochValidatorInfo': 'next_epoch_validator_info',
-    'GasKey': 'gas_key',
-    'RpcProtocolConfigRequestBlockId': 'rpc_protocol_config_request',
-    'RpcProtocolConfigRequestFinality': 'rpc_protocol_config_request',
-    'RpcProtocolConfigRequestSyncCheckpoint': 'rpc_protocol_config_request',
-    'RpcProtocolConfigRequest': 'rpc_protocol_config_request',
-    'SpiceChunkEndorsementStats': 'spice_chunk_endorsement_stats',
-    'StateProofView': 'state_proof_view',
-    'EpochId': 'epoch_id',
-    'FunctionCallPermission': 'function_call_permission',
-    'JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountErrorResult': 'json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error',
-    'JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountErrorError': 'json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error',
-    'JsonRpcResponseForRpcViewAccountResponseAndRpcViewAccountError': 'json_rpc_response_for_rpc_view_account_response_and_rpc_view_account_error',
-    'ErrorWrapperForRpcNetworkInfoErrorRequestValidationError': 'error_wrapper_for_rpc_network_info_error',
-    'ErrorWrapperForRpcNetworkInfoErrorHandlerError': 'error_wrapper_for_rpc_network_info_error',
-    'ErrorWrapperForRpcNetworkInfoErrorInternalError': 'error_wrapper_for_rpc_network_info_error',
-    'ErrorWrapperForRpcNetworkInfoError': 'error_wrapper_for_rpc_network_info_error',
-    'RpcReceiptToTxErrorUnknownReceiptInfo': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorUnknownReceipt': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorDepthExceededInfo': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorDepthExceeded': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorUnsupportedInfo': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorUnsupported': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorInternalErrorInfo': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorInternalError': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorOutcomesNotStored': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorWindowTooLargeInfo': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorWindowTooLarge': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorMalformedHintInfo': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorMalformedHint': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorBudgetExceededInfo': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxErrorBudgetExceeded': 'rpc_receipt_to_tx_error',
-    'RpcReceiptToTxError': 'rpc_receipt_to_tx_error',
-    'JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxErrorResult': 'json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error',
-    'JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxErrorError': 'json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error',
-    'JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxError': 'json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error',
-    'ErrorWrapperForRpcCallFunctionErrorRequestValidationError': 'error_wrapper_for_rpc_call_function_error',
-    'ErrorWrapperForRpcCallFunctionErrorHandlerError': 'error_wrapper_for_rpc_call_function_error',
-    'ErrorWrapperForRpcCallFunctionErrorInternalError': 'error_wrapper_for_rpc_call_function_error',
-    'ErrorWrapperForRpcCallFunctionError': 'error_wrapper_for_rpc_call_function_error',
-    'RpcCongestionLevelRequestBlockShardId': 'rpc_congestion_level_request',
-    'RpcCongestionLevelRequestChunkHash': 'rpc_congestion_level_request',
-    'RpcCongestionLevelRequest': 'rpc_congestion_level_request',
+    'ErrorWrapperForRpcViewAccessKeyErrorRequestValidationError': 'error_wrapper_for_rpc_view_access_key_error',
+    'ErrorWrapperForRpcViewAccessKeyErrorHandlerError': 'error_wrapper_for_rpc_view_access_key_error',
+    'ErrorWrapperForRpcViewAccessKeyErrorInternalError': 'error_wrapper_for_rpc_view_access_key_error',
+    'ErrorWrapperForRpcViewAccessKeyError': 'error_wrapper_for_rpc_view_access_key_error',
+    'RpcViewGasKeyRequestBlockId': 'rpc_view_gas_key_request',
+    'RpcViewGasKeyRequestFinality': 'rpc_view_gas_key_request',
+    'RpcViewGasKeyRequestSyncCheckpoint': 'rpc_view_gas_key_request',
+    'RpcViewGasKeyRequest': 'rpc_view_gas_key_request',
+    'RpcViewAccessKeyErrorUnknownBlockInfo': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorUnknownBlock': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorInvalidAccountInfo': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorInvalidAccount': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorUnknownAccountInfo': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorUnknownAccount': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorUninitializedAccountInfo': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorUninitializedAccount': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorUnknownAccessKeyInfo': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorUnknownAccessKey': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorInternalErrorInfo': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyErrorInternalError': 'rpc_view_access_key_error',
+    'RpcViewAccessKeyError': 'rpc_view_access_key_error',
+    'ChunkDistributionNetworkConfig': 'chunk_distribution_network_config',
+    'AccessKeyCreationConfigView': 'access_key_creation_config_view',
+    'RpcStateChangesErrorUnknownBlock': 'rpc_state_changes_error',
+    'RpcStateChangesErrorNotSyncedYet': 'rpc_state_changes_error',
+    'RpcStateChangesErrorInternalErrorInfo': 'rpc_state_changes_error',
+    'RpcStateChangesErrorInternalError': 'rpc_state_changes_error',
+    'RpcStateChangesErrorShardNotAppliedInfo': 'rpc_state_changes_error',
+    'RpcStateChangesErrorShardNotApplied': 'rpc_state_changes_error',
+    'RpcStateChangesError': 'rpc_state_changes_error',
+    'JsonRpcResponseForRpcViewStateResponseAndRpcViewStateErrorResult': 'json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error',
+    'JsonRpcResponseForRpcViewStateResponseAndRpcViewStateErrorError': 'json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error',
+    'JsonRpcResponseForRpcViewStateResponseAndRpcViewStateError': 'json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error',
     'ErrorWrapperForRpcViewAccountErrorRequestValidationError': 'error_wrapper_for_rpc_view_account_error',
     'ErrorWrapperForRpcViewAccountErrorHandlerError': 'error_wrapper_for_rpc_view_account_error',
     'ErrorWrapperForRpcViewAccountErrorInternalError': 'error_wrapper_for_rpc_view_account_error',
     'ErrorWrapperForRpcViewAccountError': 'error_wrapper_for_rpc_view_account_error',
-    'RpcClientConfigErrorInternalErrorInfo': 'rpc_client_config_error',
-    'RpcClientConfigErrorInternalError': 'rpc_client_config_error',
-    'RpcClientConfigError': 'rpc_client_config_error',
-    'ErrorWrapperForRpcValidatorErrorRequestValidationError': 'error_wrapper_for_rpc_validator_error',
-    'ErrorWrapperForRpcValidatorErrorHandlerError': 'error_wrapper_for_rpc_validator_error',
-    'ErrorWrapperForRpcValidatorErrorInternalError': 'error_wrapper_for_rpc_validator_error',
-    'ErrorWrapperForRpcValidatorError': 'error_wrapper_for_rpc_validator_error',
-    'RpcStateChangesInBlockResponse': 'rpc_state_changes_in_block_response',
+    'PeerId': 'peer_id',
+    'AddGasKeyAction': 'add_gas_key_action',
+    'GCConfig': 'gcconfig',
+    'DelegateAction': 'delegate_action',
+    'EpochId': 'epoch_id',
+    'RpcChunkRequestBlockShardId': 'rpc_chunk_request',
+    'RpcChunkRequestChunkHash': 'rpc_chunk_request',
+    'RpcChunkRequest': 'rpc_chunk_request',
     'GasKeyList': 'gas_key_list',
-    'RpcValidatorResponse': 'rpc_validator_response',
-    'LogSummaryStyle': 'log_summary_style',
-    'JsonRpcRequestForExperimentalChangesInBlock': 'json_rpc_request_for_experimental_changes_in_block',
-    'DetailedDebugStatus': 'detailed_debug_status',
-    'RpcKnownProducer': 'rpc_known_producer',
-    'ChunkExecutionRootsV1': 'chunk_execution_roots_v1',
-    'JsonRpcRequestForNextLightClientBlock': 'json_rpc_request_for_next_light_client_block',
-    'ExternalStorageConfig': 'external_storage_config',
-    'JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorResult': 'json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error',
-    'JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorError': 'json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error',
-    'JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeError': 'json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error',
-    'RawStateInit': 'raw_state_init',
-    'MlDsa65PublicKeyHandle': 'ml_dsa65public_key_handle',
-    'ValidatorStakeViewV1': 'validator_stake_view_v1',
+    'ExtCostsConfigView': 'ext_costs_config_view',
+    'CostGasUsed': 'cost_gas_used',
+    'WasmTrap': 'wasm_trap',
+    'RpcStateChangesInBlockResponse': 'rpc_state_changes_in_block_response',
+    'CloudArchivalWriterConfig': 'cloud_archival_writer_config',
+    'RpcGasPriceErrorInternalErrorInfo': 'rpc_gas_price_error',
+    'RpcGasPriceErrorInternalError': 'rpc_gas_price_error',
+    'RpcGasPriceErrorUnknownBlock': 'rpc_gas_price_error',
+    'RpcGasPriceError': 'rpc_gas_price_error',
+    'RpcGasPriceResponse': 'rpc_gas_price_response',
+    'RpcStateChangesInBlockByTypeResponse': 'rpc_state_changes_in_block_by_type_response',
+    'RpcLightClientExecutionProofRequestTransaction': 'rpc_light_client_execution_proof_request',
+    'RpcLightClientExecutionProofRequestReceipt': 'rpc_light_client_execution_proof_request',
+    'RpcLightClientExecutionProofRequest': 'rpc_light_client_execution_proof_request',
+    'BandwidthRequestBitmap': 'bandwidth_request_bitmap',
+    'JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientExecutionOutcomeProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_execution_outcome_proof_response_and_rpc_light_client_proof_error',
+    'ErrorWrapperForRpcClientConfigErrorRequestValidationError': 'error_wrapper_for_rpc_client_config_error',
+    'ErrorWrapperForRpcClientConfigErrorHandlerError': 'error_wrapper_for_rpc_client_config_error',
+    'ErrorWrapperForRpcClientConfigErrorInternalError': 'error_wrapper_for_rpc_client_config_error',
+    'ErrorWrapperForRpcClientConfigError': 'error_wrapper_for_rpc_client_config_error',
+    'JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockErrorResult': 'json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error',
+    'JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockErrorError': 'json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error',
+    'JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockError': 'json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error',
+    'AccountView': 'account_view',
+    'JsonRpcResponseForRpcTransactionResponseAndRpcTransactionErrorResult': 'json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error',
+    'JsonRpcResponseForRpcTransactionResponseAndRpcTransactionErrorError': 'json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error',
+    'JsonRpcResponseForRpcTransactionResponseAndRpcTransactionError': 'json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error',
+    'RpcSendTransactionRequest': 'rpc_send_transaction_request',
+    'ExecutionOutcomeView': 'execution_outcome_view',
+    'RpcReceiptRequest': 'rpc_receipt_request',
+    'SpiceChunkId': 'spice_chunk_id',
+    'MethodResolveError': 'method_resolve_error',
+    'ErrorWrapperForRpcStatusErrorRequestValidationError': 'error_wrapper_for_rpc_status_error',
+    'ErrorWrapperForRpcStatusErrorHandlerError': 'error_wrapper_for_rpc_status_error',
+    'ErrorWrapperForRpcStatusErrorInternalError': 'error_wrapper_for_rpc_status_error',
+    'ErrorWrapperForRpcStatusError': 'error_wrapper_for_rpc_status_error',
+    'ExternalCallsConfigView': 'external_calls_config_view',
+    'ShardUId': 'shard_uid',
+    'RpcLightClientNextBlockRequest': 'rpc_light_client_next_block_request',
+    'ErrorWrapperForRpcViewAccessKeyListErrorRequestValidationError': 'error_wrapper_for_rpc_view_access_key_list_error',
+    'ErrorWrapperForRpcViewAccessKeyListErrorHandlerError': 'error_wrapper_for_rpc_view_access_key_list_error',
+    'ErrorWrapperForRpcViewAccessKeyListErrorInternalError': 'error_wrapper_for_rpc_view_access_key_list_error',
+    'ErrorWrapperForRpcViewAccessKeyListError': 'error_wrapper_for_rpc_view_access_key_list_error',
+    'ViewStateResult': 'view_state_result',
+    'RpcChunkResponse': 'rpc_chunk_response',
+    'ErrorWrapperForRpcViewCodeErrorRequestValidationError': 'error_wrapper_for_rpc_view_code_error',
+    'ErrorWrapperForRpcViewCodeErrorHandlerError': 'error_wrapper_for_rpc_view_code_error',
+    'ErrorWrapperForRpcViewCodeErrorInternalError': 'error_wrapper_for_rpc_view_code_error',
+    'ErrorWrapperForRpcViewCodeError': 'error_wrapper_for_rpc_view_code_error',
+    'JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesErrorResult': 'json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error',
+    'JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesErrorError': 'json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error',
+    'JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesError': 'json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error',
+    'ErrorWrapperForRpcCallFunctionErrorRequestValidationError': 'error_wrapper_for_rpc_call_function_error',
+    'ErrorWrapperForRpcCallFunctionErrorHandlerError': 'error_wrapper_for_rpc_call_function_error',
+    'ErrorWrapperForRpcCallFunctionErrorInternalError': 'error_wrapper_for_rpc_call_function_error',
+    'ErrorWrapperForRpcCallFunctionError': 'error_wrapper_for_rpc_call_function_error',
+    'JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceErrorResult': 'json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error',
+    'JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceErrorError': 'json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error',
+    'JsonRpcResponseForRpcGasPriceResponseAndRpcGasPriceError': 'json_rpc_response_for_rpc_gas_price_response_and_rpc_gas_price_error',
+    'RpcQueryResponseAccountView': 'rpc_query_response',
+    'RpcQueryResponseContractCodeView': 'rpc_query_response',
+    'RpcQueryResponseViewStateResult': 'rpc_query_response',
+    'RpcQueryResponseCallResult': 'rpc_query_response',
+    'RpcQueryResponseAccessKeyView': 'rpc_query_response',
+    'RpcQueryResponseAccessKeyList': 'rpc_query_response',
+    'RpcQueryResponseGasKeyNoncesView': 'rpc_query_response',
+    'RpcQueryResponse': 'rpc_query_response',
+    'RpcTransactionResponseFinalExecutionOutcomeWithReceiptView': 'rpc_transaction_response',
+    'RpcTransactionResponseFinalExecutionOutcomeView': 'rpc_transaction_response',
+    'RpcTransactionResponse': 'rpc_transaction_response',
+    'RpcReceiptToTxRequest': 'rpc_receipt_to_tx_request',
+    'Fee': 'fee',
+    'JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxErrorResult': 'json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error',
+    'JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxErrorError': 'json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error',
+    'JsonRpcResponseForRpcReceiptToTxResponseAndRpcReceiptToTxError': 'json_rpc_response_for_rpc_receipt_to_tx_response_and_rpc_receipt_to_tx_error',
+    'IndexerChunkView': 'indexer_chunk_view',
+    'ContractCodeView': 'contract_code_view',
     'RpcChunkErrorInternalErrorInfo': 'rpc_chunk_error',
     'RpcChunkErrorInternalError': 'rpc_chunk_error',
     'RpcChunkErrorUnknownBlock': 'rpc_chunk_error',
@@ -3289,669 +3086,35 @@ _CLASS_TO_MODULE = {
     'RpcChunkErrorUnknownChunk': 'rpc_chunk_error',
     'RpcChunkError': 'rpc_chunk_error',
     'JsonRpcRequestForExperimentalLightClientBlockProof': 'json_rpc_request_for_experimental_light_client_block_proof',
-    'InvalidTxErrorInvalidAccessKeyError': 'invalid_tx_error',
-    'InvalidTxErrorInvalidSignerIdPayload': 'invalid_tx_error',
-    'InvalidTxErrorInvalidSignerId': 'invalid_tx_error',
-    'InvalidTxErrorSignerDoesNotExistPayload': 'invalid_tx_error',
-    'InvalidTxErrorSignerDoesNotExist': 'invalid_tx_error',
-    'InvalidTxErrorInvalidNoncePayload': 'invalid_tx_error',
-    'InvalidTxErrorInvalidNonce': 'invalid_tx_error',
-    'InvalidTxErrorNonceTooLargePayload': 'invalid_tx_error',
-    'InvalidTxErrorNonceTooLarge': 'invalid_tx_error',
-    'InvalidTxErrorInvalidReceiverIdPayload': 'invalid_tx_error',
-    'InvalidTxErrorInvalidReceiverId': 'invalid_tx_error',
-    'InvalidTxErrorInvalidSignature': 'invalid_tx_error',
-    'InvalidTxErrorNotEnoughBalancePayload': 'invalid_tx_error',
-    'InvalidTxErrorNotEnoughBalance': 'invalid_tx_error',
-    'InvalidTxErrorLackBalanceForStatePayload': 'invalid_tx_error',
-    'InvalidTxErrorLackBalanceForState': 'invalid_tx_error',
-    'InvalidTxErrorCostOverflow': 'invalid_tx_error',
-    'InvalidTxErrorInvalidChain': 'invalid_tx_error',
-    'InvalidTxErrorExpired': 'invalid_tx_error',
-    'InvalidTxErrorActionsValidation': 'invalid_tx_error',
-    'InvalidTxErrorTransactionSizeExceededPayload': 'invalid_tx_error',
-    'InvalidTxErrorTransactionSizeExceeded': 'invalid_tx_error',
-    'InvalidTxErrorInvalidTransactionVersion': 'invalid_tx_error',
-    'InvalidTxErrorStorageError': 'invalid_tx_error',
-    'InvalidTxErrorShardCongestedPayload': 'invalid_tx_error',
-    'InvalidTxErrorShardCongested': 'invalid_tx_error',
-    'InvalidTxErrorShardStuckPayload': 'invalid_tx_error',
-    'InvalidTxErrorShardStuck': 'invalid_tx_error',
-    'InvalidTxErrorInvalidNonceIndexPayload': 'invalid_tx_error',
-    'InvalidTxErrorInvalidNonceIndex': 'invalid_tx_error',
-    'InvalidTxErrorNotEnoughGasKeyBalancePayload': 'invalid_tx_error',
-    'InvalidTxErrorNotEnoughGasKeyBalance': 'invalid_tx_error',
-    'InvalidTxErrorNotEnoughBalanceForDepositPayload': 'invalid_tx_error',
-    'InvalidTxErrorNotEnoughBalanceForDeposit': 'invalid_tx_error',
-    'InvalidTxErrorContractNotFoundPayload': 'invalid_tx_error',
-    'InvalidTxErrorContractNotFound': 'invalid_tx_error',
-    'InvalidTxErrorExternalCallChunkShareReachedPayload': 'invalid_tx_error',
-    'InvalidTxErrorExternalCallChunkShareReached': 'invalid_tx_error',
-    'InvalidTxError': 'invalid_tx_error',
-    'JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesErrorResult': 'json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error',
-    'JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesErrorError': 'json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error',
-    'JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesError': 'json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error',
-    'RpcTransactionResponseFinalExecutionOutcomeWithReceiptView': 'rpc_transaction_response',
-    'RpcTransactionResponseFinalExecutionOutcomeView': 'rpc_transaction_response',
-    'RpcTransactionResponse': 'rpc_transaction_response',
-    'RpcLightClientExecutionProofResponse': 'rpc_light_client_execution_proof_response',
+    'ErrorWrapperForRpcStateChangesErrorRequestValidationError': 'error_wrapper_for_rpc_state_changes_error',
+    'ErrorWrapperForRpcStateChangesErrorHandlerError': 'error_wrapper_for_rpc_state_changes_error',
+    'ErrorWrapperForRpcStateChangesErrorInternalError': 'error_wrapper_for_rpc_state_changes_error',
+    'ErrorWrapperForRpcStateChangesError': 'error_wrapper_for_rpc_state_changes_error',
+    'UseGlobalContractAction': 'use_global_contract_action',
+    'GenesisConfigError': 'genesis_config_error',
+    'RpcBlockResponse': 'rpc_block_response',
+    'RpcViewStateRequestBlockId': 'rpc_view_state_request',
+    'RpcViewStateRequestFinality': 'rpc_view_state_request',
+    'RpcViewStateRequestSyncCheckpoint': 'rpc_view_state_request',
+    'RpcViewStateRequest': 'rpc_view_state_request',
+    'JsonRpcRequestForExperimentalReceiptToTx': 'json_rpc_request_for_experimental_receipt_to_tx',
+    'NextEpochValidatorInfo': 'next_epoch_validator_info',
+    'DeterministicStateInitAction': 'deterministic_state_init_action',
+    'RpcMaintenanceWindowsErrorInternalErrorInfo': 'rpc_maintenance_windows_error',
+    'RpcMaintenanceWindowsErrorInternalError': 'rpc_maintenance_windows_error',
+    'RpcMaintenanceWindowsError': 'rpc_maintenance_windows_error',
     'RpcReceiptErrorInternalErrorInfo': 'rpc_receipt_error',
     'RpcReceiptErrorInternalError': 'rpc_receipt_error',
     'RpcReceiptErrorUnknownReceiptInfo': 'rpc_receipt_error',
     'RpcReceiptErrorUnknownReceipt': 'rpc_receipt_error',
     'RpcReceiptError': 'rpc_receipt_error',
-    'JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockErrorResult': 'json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error',
-    'JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockErrorError': 'json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error',
-    'JsonRpcResponseForRpcLightClientNextBlockResponseAndRpcLightClientNextBlockError': 'json_rpc_response_for_rpc_light_client_next_block_response_and_rpc_light_client_next_block_error',
-    'DurationAsStdSchemaProvider': 'duration_as_std_schema_provider',
-    'AccountIdValidityRulesVersion': 'account_id_validity_rules_version',
-    'RpcChunkRequestBlockShardId': 'rpc_chunk_request',
-    'RpcChunkRequestChunkHash': 'rpc_chunk_request',
-    'RpcChunkRequest': 'rpc_chunk_request',
-    'TimeoutErrorCauseCause': 'timeout_error_cause',
-    'TimeoutErrorCauseCauseStatus': 'timeout_error_cause',
-    'TimeoutErrorCauseCauseShardId': 'timeout_error_cause',
-    'TimeoutErrorCauseCauseDebugInfo': 'timeout_error_cause',
-    'TimeoutErrorCause': 'timeout_error_cause',
-    'ErrorWrapperForRpcIndexerBlockErrorRequestValidationError': 'error_wrapper_for_rpc_indexer_block_error',
-    'ErrorWrapperForRpcIndexerBlockErrorHandlerError': 'error_wrapper_for_rpc_indexer_block_error',
-    'ErrorWrapperForRpcIndexerBlockErrorInternalError': 'error_wrapper_for_rpc_indexer_block_error',
-    'ErrorWrapperForRpcIndexerBlockError': 'error_wrapper_for_rpc_indexer_block_error',
-    'SyncConcurrency': 'sync_concurrency',
-    'DeterministicStateInitAction': 'deterministic_state_init_action',
-    'JsonRpcResponseForRpcBlockResponseAndRpcBlockErrorResult': 'json_rpc_response_for_rpc_block_response_and_rpc_block_error',
-    'JsonRpcResponseForRpcBlockResponseAndRpcBlockErrorError': 'json_rpc_response_for_rpc_block_response_and_rpc_block_error',
-    'JsonRpcResponseForRpcBlockResponseAndRpcBlockError': 'json_rpc_response_for_rpc_block_response_and_rpc_block_error',
-    'JsonRpcRequestForMaintenanceWindows': 'json_rpc_request_for_maintenance_windows',
-    'JsonRpcRequestForTxStatus': 'json_rpc_request_for_tx_status',
-    'JsonRpcResponseForRpcValidatorResponseAndRpcValidatorErrorResult': 'json_rpc_response_for_rpc_validator_response_and_rpc_validator_error',
-    'JsonRpcResponseForRpcValidatorResponseAndRpcValidatorErrorError': 'json_rpc_response_for_rpc_validator_response_and_rpc_validator_error',
-    'JsonRpcResponseForRpcValidatorResponseAndRpcValidatorError': 'json_rpc_response_for_rpc_validator_response_and_rpc_validator_error',
-    'RpcCallFunctionResponse': 'rpc_call_function_response',
-    'UseGlobalContractAction': 'use_global_contract_action',
-    'AccountInfo': 'account_info',
-    'JsonRpcRequestForHealth': 'json_rpc_request_for_health',
-    'JsonRpcRequestForBlock': 'json_rpc_request_for_block',
-    'ErrorWrapperForGenesisConfigErrorRequestValidationError': 'error_wrapper_for_genesis_config_error',
-    'ErrorWrapperForGenesisConfigErrorHandlerError': 'error_wrapper_for_genesis_config_error',
-    'ErrorWrapperForGenesisConfigErrorInternalError': 'error_wrapper_for_genesis_config_error',
-    'ErrorWrapperForGenesisConfigError': 'error_wrapper_for_genesis_config_error',
-    'SyncConfig': 'sync_config',
-    'DeleteKeyAction': 'delete_key_action',
-    'ErrorWrapperForRpcViewCodeErrorRequestValidationError': 'error_wrapper_for_rpc_view_code_error',
-    'ErrorWrapperForRpcViewCodeErrorHandlerError': 'error_wrapper_for_rpc_view_code_error',
-    'ErrorWrapperForRpcViewCodeErrorInternalError': 'error_wrapper_for_rpc_view_code_error',
-    'ErrorWrapperForRpcViewCodeError': 'error_wrapper_for_rpc_view_code_error',
-    'JsonRpcRequestForExperimentalLightClientChunkExecutionProof': 'json_rpc_request_for_experimental_light_client_chunk_execution_proof',
-    'WasmTrap': 'wasm_trap',
-    'JsonRpcRequestForExperimentalReceiptToTx': 'json_rpc_request_for_experimental_receipt_to_tx',
-    'ErrorWrapperForRpcClientConfigErrorRequestValidationError': 'error_wrapper_for_rpc_client_config_error',
-    'ErrorWrapperForRpcClientConfigErrorHandlerError': 'error_wrapper_for_rpc_client_config_error',
-    'ErrorWrapperForRpcClientConfigErrorInternalError': 'error_wrapper_for_rpc_client_config_error',
-    'ErrorWrapperForRpcClientConfigError': 'error_wrapper_for_rpc_client_config_error',
-    'ValidatorKickoutView': 'validator_kickout_view',
-    'CurrentEpochValidatorInfo': 'current_epoch_validator_info',
-    'JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockErrorResult': 'json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error',
-    'JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockErrorError': 'json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error',
-    'JsonRpcResponseForRpcIndexerBlockResponseAndRpcIndexerBlockError': 'json_rpc_response_for_rpc_indexer_block_response_and_rpc_indexer_block_error',
-    'JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoErrorResult': 'json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error',
-    'JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoErrorError': 'json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error',
-    'JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoError': 'json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error',
-    'NearGas': 'near_gas',
-    'StrictBaseModel': 'strict_model',
-    'RpcStateChangesInBlockByTypeResponse': 'rpc_state_changes_in_block_by_type_response',
-    'RpcNetworkInfoRequest': 'rpc_network_info_request',
-    'ErrorWrapperForRpcProtocolConfigErrorRequestValidationError': 'error_wrapper_for_rpc_protocol_config_error',
-    'ErrorWrapperForRpcProtocolConfigErrorHandlerError': 'error_wrapper_for_rpc_protocol_config_error',
-    'ErrorWrapperForRpcProtocolConfigErrorInternalError': 'error_wrapper_for_rpc_protocol_config_error',
-    'ErrorWrapperForRpcProtocolConfigError': 'error_wrapper_for_rpc_protocol_config_error',
-    'JsonRpcRequestForExperimentalViewAccessKeyList': 'json_rpc_request_for_experimental_view_access_key_list',
-    'NonceMode': 'nonce_mode',
-    'RpcViewCodeErrorUnknownBlockInfo': 'rpc_view_code_error',
-    'RpcViewCodeErrorUnknownBlock': 'rpc_view_code_error',
-    'RpcViewCodeErrorInvalidAccountInfo': 'rpc_view_code_error',
-    'RpcViewCodeErrorInvalidAccount': 'rpc_view_code_error',
-    'RpcViewCodeErrorUnknownAccountInfo': 'rpc_view_code_error',
-    'RpcViewCodeErrorUnknownAccount': 'rpc_view_code_error',
-    'RpcViewCodeErrorUninitializedAccountInfo': 'rpc_view_code_error',
-    'RpcViewCodeErrorUninitializedAccount': 'rpc_view_code_error',
-    'RpcViewCodeErrorNoContractCodeInfo': 'rpc_view_code_error',
-    'RpcViewCodeErrorNoContractCode': 'rpc_view_code_error',
-    'RpcViewCodeErrorInternalErrorInfo': 'rpc_view_code_error',
-    'RpcViewCodeErrorInternalError': 'rpc_view_code_error',
-    'RpcViewCodeError': 'rpc_view_code_error',
-    'RpcLightClientStateProofRequest': 'rpc_light_client_state_proof_request',
-    'WitnessConfigView': 'witness_config_view',
-    'FinalExecutionOutcomeView': 'final_execution_outcome_view',
-    'SyncCheckpoint': 'sync_checkpoint',
-    'RpcIndexerBlockRequest': 'rpc_indexer_block_request',
-    'CallResult': 'call_result',
-    'RpcNetworkInfoResponse': 'rpc_network_info_response',
-    'AccountCreationConfigView': 'account_creation_config_view',
-    'RpcReceiptToTxResponse': 'rpc_receipt_to_tx_response',
-    'StatusSyncInfo': 'status_sync_info',
-    'RpcViewAccessKeyListResponse': 'rpc_view_access_key_list_response',
-    'RpcReceiptResponse': 'rpc_receipt_response',
-    'JsonRpcRequestForExperimentalGenesisConfig': 'json_rpc_request_for_experimental_genesis_config',
-    'JsonRpcRequestForExperimentalSplitStorageInfo': 'json_rpc_request_for_experimental_split_storage_info',
-    'RpcViewAccessKeyListErrorUnknownBlockInfo': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorUnknownBlock': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorInvalidAccountInfo': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorInvalidAccount': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorUnknownAccountInfo': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorUnknownAccount': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorUninitializedAccountInfo': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorUninitializedAccount': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorTooManyAccessKeysInfo': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorTooManyAccessKeys': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorInternalErrorInfo': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListErrorInternalError': 'rpc_view_access_key_list_error',
-    'RpcViewAccessKeyListError': 'rpc_view_access_key_list_error',
-    'IndexerShard': 'indexer_shard',
-    'GasKeyNoncesView': 'gas_key_nonces_view',
-    'DeterministicAccountStateInitV1': 'deterministic_account_state_init_v1',
-    'Fee': 'fee',
-    'RpcViewAccessKeyListRequestBlockId': 'rpc_view_access_key_list_request',
-    'RpcViewAccessKeyListRequestFinality': 'rpc_view_access_key_list_request',
-    'RpcViewAccessKeyListRequestSyncCheckpoint': 'rpc_view_access_key_list_request',
-    'RpcViewAccessKeyListRequest': 'rpc_view_access_key_list_request',
-    'TransferToGasKeyAction': 'transfer_to_gas_key_action',
-    'JsonRpcRequestForBroadcastTxAsync': 'json_rpc_request_for_broadcast_tx_async',
-    'RpcViewGasKeyErrorUnknownBlockInfo': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorUnknownBlock': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorInvalidAccountInfo': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorInvalidAccount': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorUnknownAccountInfo': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorUnknownAccount': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorUnknownGasKeyInfo': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorUnknownGasKey': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorInternalErrorInfo': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyErrorInternalError': 'rpc_view_gas_key_error',
-    'RpcViewGasKeyError': 'rpc_view_gas_key_error',
-    'MissingTrieValue': 'missing_trie_value',
-    'AuthorizationContextExternalContractCall': 'authorization_context',
-    'AuthorizationContextAccessKey': 'authorization_context',
-    'AuthorizationContext': 'authorization_context',
-    'TrieSplit': 'trie_split',
-    'ErrorWrapperForRpcViewStateErrorRequestValidationError': 'error_wrapper_for_rpc_view_state_error',
-    'ErrorWrapperForRpcViewStateErrorHandlerError': 'error_wrapper_for_rpc_view_state_error',
-    'ErrorWrapperForRpcViewStateErrorInternalError': 'error_wrapper_for_rpc_view_state_error',
-    'ErrorWrapperForRpcViewStateError': 'error_wrapper_for_rpc_view_state_error',
-    'RpcIndexerBlockErrorDataUnavailableInfo': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorDataUnavailable': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorIncompleteDataInfo': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorIncompleteData': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorUnsupportedInfo': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorUnsupported': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorLimitExceeded': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorBusy': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorInternalErrorInfo': 'rpc_indexer_block_error',
-    'RpcIndexerBlockErrorInternalError': 'rpc_indexer_block_error',
-    'RpcIndexerBlockError': 'rpc_indexer_block_error',
-    'InvalidAccessKeyErrorAccessKeyNotFoundPayload': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorAccessKeyNotFound': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorReceiverMismatchPayload': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorReceiverMismatch': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorMethodNameMismatchPayload': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorMethodNameMismatch': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorRequiresFullAccess': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorNotEnoughAllowancePayload': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorNotEnoughAllowance': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorDepositWithFunctionCall': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorDelegateActionRequiresNonGasKey': 'invalid_access_key_error',
-    'InvalidAccessKeyErrorDelegateActionRequiresGasKey': 'invalid_access_key_error',
-    'InvalidAccessKeyError': 'invalid_access_key_error',
-    'JsonRpcResponseForRpcStatusResponseAndRpcStatusErrorResult': 'json_rpc_response_for_rpc_status_response_and_rpc_status_error',
-    'JsonRpcResponseForRpcStatusResponseAndRpcStatusErrorError': 'json_rpc_response_for_rpc_status_response_and_rpc_status_error',
-    'JsonRpcResponseForRpcStatusResponseAndRpcStatusError': 'json_rpc_response_for_rpc_status_response_and_rpc_status_error',
-    'JsonRpcRequestForTx': 'json_rpc_request_for_tx',
-    'AccountWithPublicKey': 'account_with_public_key',
-    'JsonRpcResponseForRpcViewStateResponseAndRpcViewStateErrorResult': 'json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error',
-    'JsonRpcResponseForRpcViewStateResponseAndRpcViewStateErrorError': 'json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error',
-    'JsonRpcResponseForRpcViewStateResponseAndRpcViewStateError': 'json_rpc_response_for_rpc_view_state_response_and_rpc_view_state_error',
-    'RpcLightClientBlockProofResponse': 'rpc_light_client_block_proof_response',
-    'EccTransaction': 'ecc_transaction',
-    'JsonRpcRequestForChunk': 'json_rpc_request_for_chunk',
-    'JsonRpcRequestForExperimentalViewCode': 'json_rpc_request_for_experimental_view_code',
-    'PrepareError': 'prepare_error',
-    'RpcHealthResponse': 'rpc_health_response',
-    'ChunkExecutionProofView': 'chunk_execution_proof_view',
-    'JsonRpcRequestForValidators': 'json_rpc_request_for_validators',
-    'JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyErrorResult': 'json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error',
-    'JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyErrorError': 'json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error',
-    'JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyError': 'json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error',
-    'JsonRpcResponseForRpcTransactionResponseAndRpcTransactionErrorResult': 'json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error',
-    'JsonRpcResponseForRpcTransactionResponseAndRpcTransactionErrorError': 'json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error',
-    'JsonRpcResponseForRpcTransactionResponseAndRpcTransactionError': 'json_rpc_response_for_rpc_transaction_response_and_rpc_transaction_error',
-    'GasKeyInfoView': 'gas_key_info_view',
-    'RpcSplitStorageInfoRequest': 'rpc_split_storage_info_request',
-    'RpcQueryErrorNoSyncedBlocks': 'rpc_query_error',
-    'RpcQueryErrorUnavailableShardInfo': 'rpc_query_error',
-    'RpcQueryErrorUnavailableShard': 'rpc_query_error',
-    'RpcQueryErrorGarbageCollectedBlockInfo': 'rpc_query_error',
-    'RpcQueryErrorGarbageCollectedBlock': 'rpc_query_error',
-    'RpcQueryErrorUnknownBlockInfo': 'rpc_query_error',
-    'RpcQueryErrorUnknownBlock': 'rpc_query_error',
-    'RpcQueryErrorInvalidAccountInfo': 'rpc_query_error',
-    'RpcQueryErrorInvalidAccount': 'rpc_query_error',
-    'RpcQueryErrorUnknownAccountInfo': 'rpc_query_error',
-    'RpcQueryErrorUnknownAccount': 'rpc_query_error',
-    'RpcQueryErrorUninitializedAccountInfo': 'rpc_query_error',
-    'RpcQueryErrorUninitializedAccount': 'rpc_query_error',
-    'RpcQueryErrorInvalidStateInitInfo': 'rpc_query_error',
-    'RpcQueryErrorInvalidStateInit': 'rpc_query_error',
-    'RpcQueryErrorNoContractCodeInfo': 'rpc_query_error',
-    'RpcQueryErrorNoContractCode': 'rpc_query_error',
-    'RpcQueryErrorTooLargeContractStateInfo': 'rpc_query_error',
-    'RpcQueryErrorTooLargeContractState': 'rpc_query_error',
-    'RpcQueryErrorUnknownAccessKeyInfo': 'rpc_query_error',
-    'RpcQueryErrorUnknownAccessKey': 'rpc_query_error',
-    'RpcQueryErrorUnknownGasKeyInfo': 'rpc_query_error',
-    'RpcQueryErrorUnknownGasKey': 'rpc_query_error',
-    'RpcQueryErrorTooManyAccessKeysInfo': 'rpc_query_error',
-    'RpcQueryErrorTooManyAccessKeys': 'rpc_query_error',
-    'RpcQueryErrorContractExecutionErrorInfo': 'rpc_query_error',
-    'RpcQueryErrorContractExecutionError': 'rpc_query_error',
-    'RpcQueryErrorExternalCallRefusedInfo': 'rpc_query_error',
-    'RpcQueryErrorExternalCallRefused': 'rpc_query_error',
-    'RpcQueryErrorNoGlobalContractCodeInfo': 'rpc_query_error',
-    'RpcQueryErrorNoGlobalContractCode': 'rpc_query_error',
-    'RpcQueryErrorInternalErrorInfo': 'rpc_query_error',
-    'RpcQueryErrorInternalError': 'rpc_query_error',
-    'RpcQueryError': 'rpc_query_error',
-    'DataReceiptCreationConfigView': 'data_receipt_creation_config_view',
-    'JsonRpcRequestForExperimentalMaintenanceWindows': 'json_rpc_request_for_experimental_maintenance_windows',
-    'PeerInfoView': 'peer_info_view',
-    'RpcCallFunctionErrorUnknownBlockInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorUnknownBlock': 'rpc_call_function_error',
-    'RpcCallFunctionErrorInvalidAccountInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorInvalidAccount': 'rpc_call_function_error',
-    'RpcCallFunctionErrorUnknownAccountInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorUnknownAccount': 'rpc_call_function_error',
-    'RpcCallFunctionErrorUninitializedAccountInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorUninitializedAccount': 'rpc_call_function_error',
-    'RpcCallFunctionErrorInvalidStateInitInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorInvalidStateInit': 'rpc_call_function_error',
-    'RpcCallFunctionErrorNoContractCodeInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorNoContractCode': 'rpc_call_function_error',
-    'RpcCallFunctionErrorNoGlobalContractCodeInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorNoGlobalContractCode': 'rpc_call_function_error',
-    'RpcCallFunctionErrorContractExecutionErrorInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorContractExecutionError': 'rpc_call_function_error',
-    'RpcCallFunctionErrorExternalCallRefusedInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorExternalCallRefused': 'rpc_call_function_error',
-    'RpcCallFunctionErrorInternalErrorInfo': 'rpc_call_function_error',
-    'RpcCallFunctionErrorInternalError': 'rpc_call_function_error',
-    'RpcCallFunctionError': 'rpc_call_function_error',
-    'CongestionInfoView': 'congestion_info_view',
-    'ErrorWrapperForRpcGasPriceErrorRequestValidationError': 'error_wrapper_for_rpc_gas_price_error',
-    'ErrorWrapperForRpcGasPriceErrorHandlerError': 'error_wrapper_for_rpc_gas_price_error',
-    'ErrorWrapperForRpcGasPriceErrorInternalError': 'error_wrapper_for_rpc_gas_price_error',
-    'ErrorWrapperForRpcGasPriceError': 'error_wrapper_for_rpc_gas_price_error',
-    'DynamicReshardingConfigView': 'dynamic_resharding_config_view',
-    'AccountDataView': 'account_data_view',
-    'AddKeyAction': 'add_key_action',
-    'ErrorWrapperForRpcQueryErrorRequestValidationError': 'error_wrapper_for_rpc_query_error',
-    'ErrorWrapperForRpcQueryErrorHandlerError': 'error_wrapper_for_rpc_query_error',
-    'ErrorWrapperForRpcQueryErrorInternalError': 'error_wrapper_for_rpc_query_error',
-    'ErrorWrapperForRpcQueryError': 'error_wrapper_for_rpc_query_error',
-    'JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyErrorResult': 'json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error',
-    'JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyErrorError': 'json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error',
-    'JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyError': 'json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error',
-    'SignedTransactionView': 'signed_transaction_view',
-    'TrackedShardsConfigNoShards': 'tracked_shards_config',
-    'TrackedShardsConfigShards': 'tracked_shards_config',
-    'TrackedShardsConfigAllShards': 'tracked_shards_config',
-    'TrackedShardsConfigShadowValidator': 'tracked_shards_config',
-    'TrackedShardsConfigSchedule': 'tracked_shards_config',
-    'TrackedShardsConfigAccounts': 'tracked_shards_config',
-    'TrackedShardsConfig': 'tracked_shards_config',
-    'ExecutionOutcomeView': 'execution_outcome_view',
-    'RuntimeFeesConfigView': 'runtime_fees_config_view',
-    'StateSyncConfig': 'state_sync_config',
-    'RpcLightClientStateProofResponse': 'rpc_light_client_state_proof_response',
-    'JsonRpcRequestForExperimentalIndexerBlock': 'json_rpc_request_for_experimental_indexer_block',
-    'RpcGasPriceResponse': 'rpc_gas_price_response',
-    'RpcViewCodeResponse': 'rpc_view_code_response',
-    'JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListErrorResult': 'json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error',
-    'JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListErrorError': 'json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error',
-    'JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListError': 'json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error',
-    'DeleteAccountAction': 'delete_account_action',
-    'ChunkHeaderView': 'chunk_header_view',
-    'RangeOfUint64': 'range_of_uint64',
-    'AccessKeyView': 'access_key_view',
-    'RpcReceiptRequest': 'rpc_receipt_request',
-    'RuntimeConfigView': 'runtime_config_view',
-    'StorageGetMode': 'storage_get_mode',
-    'ChunkTransactionViewKind': 'chunk_transaction_view',
-    'ChunkTransactionViewKind1': 'chunk_transaction_view',
-    'ChunkTransactionView': 'chunk_transaction_view',
-    'JsonRpcRequestForChanges': 'json_rpc_request_for_changes',
-    'RpcTransactionStatusRequestSignedTxBase64': 'rpc_transaction_status_request',
-    'RpcTransactionStatusRequestSenderAccountIdTxHash': 'rpc_transaction_status_request',
-    'RpcTransactionStatusRequest': 'rpc_transaction_status_request',
-    'AccessKeyPermissionViewFullAccess': 'access_key_permission_view',
-    'AccessKeyPermissionViewFunctionCallPayload': 'access_key_permission_view',
-    'AccessKeyPermissionViewFunctionCall': 'access_key_permission_view',
-    'AccessKeyPermissionViewGasKeyFunctionCallPayload': 'access_key_permission_view',
-    'AccessKeyPermissionViewGasKeyFunctionCall': 'access_key_permission_view',
-    'AccessKeyPermissionViewGasKeyFullAccessPayload': 'access_key_permission_view',
-    'AccessKeyPermissionViewGasKeyFullAccess': 'access_key_permission_view',
-    'AccessKeyPermissionView': 'access_key_permission_view',
-    'ErrorWrapperForRpcViewGasKeyErrorRequestValidationError': 'error_wrapper_for_rpc_view_gas_key_error',
-    'ErrorWrapperForRpcViewGasKeyErrorHandlerError': 'error_wrapper_for_rpc_view_gas_key_error',
-    'ErrorWrapperForRpcViewGasKeyErrorInternalError': 'error_wrapper_for_rpc_view_gas_key_error',
-    'ErrorWrapperForRpcViewGasKeyError': 'error_wrapper_for_rpc_view_gas_key_error',
-    'RpcStatusErrorNodeIsSyncing': 'rpc_status_error',
-    'RpcStatusErrorNoNewBlocksInfo': 'rpc_status_error',
-    'RpcStatusErrorNoNewBlocks': 'rpc_status_error',
-    'RpcStatusErrorEpochOutOfBoundsInfo': 'rpc_status_error',
-    'RpcStatusErrorEpochOutOfBounds': 'rpc_status_error',
-    'RpcStatusErrorInternalErrorInfo': 'rpc_status_error',
-    'RpcStatusErrorInternalError': 'rpc_status_error',
-    'RpcStatusError': 'rpc_status_error',
-    'RpcCallFunctionRequestBlockId': 'rpc_call_function_request',
-    'RpcCallFunctionRequestFinality': 'rpc_call_function_request',
-    'RpcCallFunctionRequestSyncCheckpoint': 'rpc_call_function_request',
-    'RpcCallFunctionRequest': 'rpc_call_function_request',
-    'JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoErrorResult': 'json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error',
-    'JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoErrorError': 'json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error',
-    'JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoError': 'json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error',
-    'ErrorWrapperForRpcLightClientProofErrorRequestValidationError': 'error_wrapper_for_rpc_light_client_proof_error',
-    'ErrorWrapperForRpcLightClientProofErrorHandlerError': 'error_wrapper_for_rpc_light_client_proof_error',
-    'ErrorWrapperForRpcLightClientProofErrorInternalError': 'error_wrapper_for_rpc_light_client_proof_error',
-    'ErrorWrapperForRpcLightClientProofError': 'error_wrapper_for_rpc_light_client_proof_error',
-    'AccountView': 'account_view',
-    'RpcViewStateErrorUnknownBlockInfo': 'rpc_view_state_error',
-    'RpcViewStateErrorUnknownBlock': 'rpc_view_state_error',
-    'RpcViewStateErrorInvalidAccountInfo': 'rpc_view_state_error',
-    'RpcViewStateErrorInvalidAccount': 'rpc_view_state_error',
-    'RpcViewStateErrorUnknownAccountInfo': 'rpc_view_state_error',
-    'RpcViewStateErrorUnknownAccount': 'rpc_view_state_error',
-    'RpcViewStateErrorUninitializedAccountInfo': 'rpc_view_state_error',
-    'RpcViewStateErrorUninitializedAccount': 'rpc_view_state_error',
-    'RpcViewStateErrorTooLargeContractStateInfo': 'rpc_view_state_error',
-    'RpcViewStateErrorTooLargeContractState': 'rpc_view_state_error',
-    'RpcViewStateErrorInternalErrorInfo': 'rpc_view_state_error',
-    'RpcViewStateErrorInternalError': 'rpc_view_state_error',
-    'RpcViewStateError': 'rpc_view_state_error',
-    'TransactionNonceNoncePayload': 'transaction_nonce',
-    'TransactionNonceNonce': 'transaction_nonce',
-    'TransactionNonceGasKeyNoncePayload': 'transaction_nonce',
-    'TransactionNonceGasKeyNonce': 'transaction_nonce',
-    'TransactionNonce': 'transaction_nonce',
-    'RpcLightClientProofErrorUnknownBlock': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorInconsistentStateInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorInconsistentState': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorNotConfirmedInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorNotConfirmed': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorUnknownTransactionOrReceiptInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorUnknownTransactionOrReceipt': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorUnavailableShardInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorUnavailableShard': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorShardNotTrackedInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorShardNotTracked': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorTargetShardMismatchInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorTargetShardMismatch': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorStateNotAvailableInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorStateNotAvailable': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorChunkNotCertifiedInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorChunkNotCertified': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorLightClientHeadTooOldInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorLightClientHeadTooOld': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorInternalErrorInfo': 'rpc_light_client_proof_error',
-    'RpcLightClientProofErrorInternalError': 'rpc_light_client_proof_error',
-    'RpcLightClientProofError': 'rpc_light_client_proof_error',
-    'KnownProducerView': 'known_producer_view',
-    'SignedTransaction': 'signed_transaction',
-    'RpcValidatorRequestEpochId': 'rpc_validator_request',
-    'RpcValidatorRequestBlockId': 'rpc_validator_request',
-    'RpcValidatorRequestLatest': 'rpc_validator_request',
-    'RpcValidatorRequest': 'rpc_validator_request',
-    'BlockIdBlockHeight': 'block_id',
-    'BlockIdCryptoHash': 'block_id',
-    'BlockId': 'block_id',
-    'GenesisConfigRequest': 'genesis_config_request',
-    'JsonRpcRequestForExperimentalTxStatus': 'json_rpc_request_for_experimental_tx_status',
-    'MerklePathItem': 'merkle_path_item',
-    'CreateAccountAction': 'create_account_action',
-    'RpcViewStateRequestBlockId': 'rpc_view_state_request',
-    'RpcViewStateRequestFinality': 'rpc_view_state_request',
-    'RpcViewStateRequestSyncCheckpoint': 'rpc_view_state_request',
-    'RpcViewStateRequest': 'rpc_view_state_request',
-    'JsonRpcRequestForExperimentalLightClientExecutionOutcomeProof': 'json_rpc_request_for_experimental_light_client_execution_outcome_proof',
-    'AccessKeyInfoView': 'access_key_info_view',
-    'FinalExecutionOutcomeWithReceiptView': 'final_execution_outcome_with_receipt_view',
-    'RpcViewAccessKeyRequestBlockId': 'rpc_view_access_key_request',
-    'RpcViewAccessKeyRequestFinality': 'rpc_view_access_key_request',
-    'RpcViewAccessKeyRequestSyncCheckpoint': 'rpc_view_access_key_request',
-    'RpcViewAccessKeyRequest': 'rpc_view_access_key_request',
-    'RpcViewAccountErrorUnknownBlockInfo': 'rpc_view_account_error',
-    'RpcViewAccountErrorUnknownBlock': 'rpc_view_account_error',
-    'RpcViewAccountErrorInvalidAccountInfo': 'rpc_view_account_error',
-    'RpcViewAccountErrorInvalidAccount': 'rpc_view_account_error',
-    'RpcViewAccountErrorUnknownAccountInfo': 'rpc_view_account_error',
-    'RpcViewAccountErrorUnknownAccount': 'rpc_view_account_error',
-    'RpcViewAccountErrorInternalErrorInfo': 'rpc_view_account_error',
-    'RpcViewAccountErrorInternalError': 'rpc_view_account_error',
-    'RpcViewAccountError': 'rpc_view_account_error',
+    'StateChangeKindViewAccountTouched': 'state_change_kind_view',
+    'StateChangeKindViewAccessKeyTouched': 'state_change_kind_view',
+    'StateChangeKindViewDataTouched': 'state_change_kind_view',
+    'StateChangeKindViewContractCodeTouched': 'state_change_kind_view',
+    'StateChangeKindView': 'state_change_kind_view',
+    'CongestionControlConfigView': 'congestion_control_config_view',
     'ExecutionMetadataView': 'execution_metadata_view',
-    'BlockHeaderInnerLiteView': 'block_header_inner_lite_view',
-    'JsonRpcRequestForExperimentalViewState': 'json_rpc_request_for_experimental_view_state',
-    'RpcClientConfigRequest': 'rpc_client_config_request',
-    'MissingTrieValueContext': 'missing_trie_value_context',
-    'RpcNetworkInfoErrorInternalErrorInfo': 'rpc_network_info_error',
-    'RpcNetworkInfoErrorInternalError': 'rpc_network_info_error',
-    'RpcNetworkInfoError': 'rpc_network_info_error',
-    'DataReceiverView': 'data_receiver_view',
-    'LimitConfig': 'limit_config',
-    'Direction': 'direction',
-    'TxExecutionStatus': 'tx_execution_status',
-    'KeyHandle': 'key_handle',
-    'ValidatorStakeViewV2': 'validator_stake_view_v2',
-    'JsonRpcRequestForExperimentalChanges': 'json_rpc_request_for_experimental_changes',
-    'JsonRpcRequestForGenesisConfig': 'json_rpc_request_for_genesis_config',
-    'NetworkInfoView': 'network_info_view',
-    'ValidatorInfo': 'validator_info',
-    'ExternalCallsConfigView': 'external_calls_config_view',
-    'RpcLightClientExecutionOutcomeProofRequestTransaction': 'rpc_light_client_execution_outcome_proof_request',
-    'RpcLightClientExecutionOutcomeProofRequestReceipt': 'rpc_light_client_execution_outcome_proof_request',
-    'RpcLightClientExecutionOutcomeProofRequest': 'rpc_light_client_execution_outcome_proof_request',
-    'GenesisConfig': 'genesis_config',
-    's': 'genesis_config',
-    'VersionedDelegateActionPayloadV2': 'versioned_delegate_action_payload',
-    'VersionedDelegateActionPayload': 'versioned_delegate_action_payload',
-    'JsonRpcRequestForSendTx': 'json_rpc_request_for_send_tx',
-    'JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigErrorResult': 'json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error',
-    'JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigErrorError': 'json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error',
-    'JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigError': 'json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error',
-    'ExternalCallChunkLimitComputePayload': 'external_call_chunk_limit',
-    'ExternalCallChunkLimitCompute': 'external_call_chunk_limit',
-    'ExternalCallChunkLimitStorageProofPayload': 'external_call_chunk_limit',
-    'ExternalCallChunkLimitStorageProof': 'external_call_chunk_limit',
-    'ExternalCallChunkLimit': 'external_call_chunk_limit',
-    'RpcProtocolConfigResponse': 'rpc_protocol_config_response',
-    's': 'rpc_protocol_config_response',
-    'RpcChunkResponse': 'rpc_chunk_response',
-    'TransactionEnvelopeViewKind': 'transaction_envelope_view',
-    'TransactionEnvelopeViewKind1': 'transaction_envelope_view',
-    'TransactionEnvelopeView': 'transaction_envelope_view',
-    'GenesisConfigError': 'genesis_config_error',
-    'BlockHeaderView': 'block_header_view',
-    'JsonRpcRequestForExperimentalCallFunction': 'json_rpc_request_for_experimental_call_function',
-    'RpcLightClientNextBlockResponse': 'rpc_light_client_next_block_response',
-    'ErrorWrapperForRpcMaintenanceWindowsErrorRequestValidationError': 'error_wrapper_for_rpc_maintenance_windows_error',
-    'ErrorWrapperForRpcMaintenanceWindowsErrorHandlerError': 'error_wrapper_for_rpc_maintenance_windows_error',
-    'ErrorWrapperForRpcMaintenanceWindowsErrorInternalError': 'error_wrapper_for_rpc_maintenance_windows_error',
-    'ErrorWrapperForRpcMaintenanceWindowsError': 'error_wrapper_for_rpc_maintenance_windows_error',
-    'RpcViewGasKeyResponse': 'rpc_view_gas_key_response',
-    'JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesErrorResult': 'json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error',
-    'JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesErrorError': 'json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error',
-    'JsonRpcResponseForRpcStateChangesInBlockResponseAndRpcStateChangesError': 'json_rpc_response_for_rpc_state_changes_in_block_response_and_rpc_state_changes_error',
-    'GCConfig': 'gcconfig',
-    'InternalErrorInternalErrorInfo': 'internal_error',
-    'InternalErrorInternalError': 'internal_error',
-    'InternalError': 'internal_error',
-    'ShardLayoutV0Option': 'shard_layout',
-    'ShardLayoutV1Option': 'shard_layout',
-    'ShardLayoutV2Option': 'shard_layout',
-    'ShardLayoutV3Option': 'shard_layout',
-    'ShardLayout': 'shard_layout',
-    'BandwidthRequestsV1': 'bandwidth_requests_v1',
-    'AccessKeyCreationConfigView': 'access_key_creation_config_view',
-    'IndexerExecutionOutcomeWithReceipt': 'indexer_execution_outcome_with_receipt',
-    'ErrorWrapperForRpcViewAccessKeyListErrorRequestValidationError': 'error_wrapper_for_rpc_view_access_key_list_error',
-    'ErrorWrapperForRpcViewAccessKeyListErrorHandlerError': 'error_wrapper_for_rpc_view_access_key_list_error',
-    'ErrorWrapperForRpcViewAccessKeyListErrorInternalError': 'error_wrapper_for_rpc_view_access_key_list_error',
-    'ErrorWrapperForRpcViewAccessKeyListError': 'error_wrapper_for_rpc_view_access_key_list_error',
-    'GlobalContractIdentifierHash': 'global_contract_identifier',
-    'GlobalContractIdentifierAccountId': 'global_contract_identifier',
-    'GlobalContractIdentifier': 'global_contract_identifier',
-    'CompilationErrorCodeDoesNotExistPayload': 'compilation_error',
-    'CompilationErrorCodeDoesNotExist': 'compilation_error',
-    'CompilationErrorPrepareError': 'compilation_error',
-    'CompilationErrorWasmerCompileErrorPayload': 'compilation_error',
-    'CompilationErrorWasmerCompileError': 'compilation_error',
-    'CompilationError': 'compilation_error',
-    'StorageErrorStorageInternalError': 'storage_error',
-    'StorageErrorMissingTrieValue': 'storage_error',
-    'StorageErrorUnexpectedTrieValue': 'storage_error',
-    'StorageErrorStorageInconsistentState': 'storage_error',
-    'StorageErrorFlatStorageBlockNotSupported': 'storage_error',
-    'StorageErrorMemTrieLoadingError': 'storage_error',
-    'StorageErrorRecordingBudgetExceededPayload': 'storage_error',
-    'StorageErrorRecordingBudgetExceeded': 'storage_error',
-    'StorageError': 'storage_error',
-    'NonDelegateActionCreateAccount': 'non_delegate_action',
-    'NonDelegateActionDeployContract': 'non_delegate_action',
-    'NonDelegateActionFunctionCall': 'non_delegate_action',
-    'NonDelegateActionTransfer': 'non_delegate_action',
-    'NonDelegateActionStake': 'non_delegate_action',
-    'NonDelegateActionAddKey': 'non_delegate_action',
-    'NonDelegateActionDeleteKey': 'non_delegate_action',
-    'NonDelegateActionDeleteAccount': 'non_delegate_action',
-    'NonDelegateActionDeployGlobalContract': 'non_delegate_action',
-    'NonDelegateActionUseGlobalContract': 'non_delegate_action',
-    'NonDelegateActionDeterministicStateInit': 'non_delegate_action',
-    'NonDelegateActionTransferToGasKey': 'non_delegate_action',
-    'NonDelegateActionWithdrawFromGasKey': 'non_delegate_action',
-    'NonDelegateActionUniversalStateInit': 'non_delegate_action',
-    'NonDelegateAction': 'non_delegate_action',
-    'ReceiptView': 'receipt_view',
-    'EccTransactionView': 'ecc_transaction_view',
-    'NearToken': 'near_token',
-    'JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientChunkExecutionProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_chunk_execution_proof_response_and_rpc_light_client_proof_error',
-    'RpcRequestValidationErrorKindMethodNotFoundInfo': 'rpc_request_validation_error_kind',
-    'RpcRequestValidationErrorKindMethodNotFound': 'rpc_request_validation_error_kind',
-    'RpcRequestValidationErrorKindParseErrorInfo': 'rpc_request_validation_error_kind',
-    'RpcRequestValidationErrorKindParseError': 'rpc_request_validation_error_kind',
-    'RpcRequestValidationErrorKind': 'rpc_request_validation_error_kind',
-    'JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error',
-    'StateProofTargetAccountIdTargetType': 'state_proof_target',
-    'StateProofTargetAccountIdTargetType1': 'state_proof_target',
-    'StateProofTargetAccountIdKeyTargetType': 'state_proof_target',
-    'StateProofTargetAccountIdPublicKeyTargetType': 'state_proof_target',
-    'StateProofTarget': 'state_proof_target',
-    'LightClientBlockLiteView': 'light_client_block_lite_view',
-    'StakeAction': 'stake_action',
-    'SlashedValidator': 'slashed_validator',
-    'ViewStateResult': 'view_state_result',
-    'CatchupStatusView': 'catchup_status_view',
-    'RpcPeerInfo': 'rpc_peer_info',
-    'ChunkEccTransactionView': 'chunk_ecc_transaction_view',
-    'MethodResolveError': 'method_resolve_error',
-    'RpcBlockRequestBlockId': 'rpc_block_request',
-    'RpcBlockRequestFinality': 'rpc_block_request',
-    'RpcBlockRequestSyncCheckpoint': 'rpc_block_request',
-    'RpcBlockRequest': 'rpc_block_request',
-    'RpcViewCodeRequestBlockId': 'rpc_view_code_request',
-    'RpcViewCodeRequestFinality': 'rpc_view_code_request',
-    'RpcViewCodeRequestSyncCheckpoint': 'rpc_view_code_request',
-    'RpcViewCodeRequest': 'rpc_view_code_request',
-    'RpcSplitStorageInfoErrorInternalErrorInfo': 'rpc_split_storage_info_error',
-    'RpcSplitStorageInfoErrorInternalError': 'rpc_split_storage_info_error',
-    'RpcSplitStorageInfoError': 'rpc_split_storage_info_error',
-    'JsonRpcRequestForExperimentalViewGasKeyList': 'json_rpc_request_for_experimental_view_gas_key_list',
-    'ErrorWrapperForRpcViewAccessKeyErrorRequestValidationError': 'error_wrapper_for_rpc_view_access_key_error',
-    'ErrorWrapperForRpcViewAccessKeyErrorHandlerError': 'error_wrapper_for_rpc_view_access_key_error',
-    'ErrorWrapperForRpcViewAccessKeyErrorInternalError': 'error_wrapper_for_rpc_view_access_key_error',
-    'ErrorWrapperForRpcViewAccessKeyError': 'error_wrapper_for_rpc_view_access_key_error',
-    'ActionError': 'action_error',
-    'DepositCostFailureReason': 'deposit_cost_failure_reason',
-    'RpcViewGasKeyRequestBlockId': 'rpc_view_gas_key_request',
-    'RpcViewGasKeyRequestFinality': 'rpc_view_gas_key_request',
-    'RpcViewGasKeyRequestSyncCheckpoint': 'rpc_view_gas_key_request',
-    'RpcViewGasKeyRequest': 'rpc_view_gas_key_request',
-    'ValidatorKickoutReasonUnusedSlashed': 'validator_kickout_reason',
-    'ValidatorKickoutReasonNotEnoughBlocksPayload': 'validator_kickout_reason',
-    'ValidatorKickoutReasonNotEnoughBlocks': 'validator_kickout_reason',
-    'ValidatorKickoutReasonNotEnoughChunksPayload': 'validator_kickout_reason',
-    'ValidatorKickoutReasonNotEnoughChunks': 'validator_kickout_reason',
-    'ValidatorKickoutReasonUnstaked': 'validator_kickout_reason',
-    'ValidatorKickoutReasonNotEnoughStakePayload': 'validator_kickout_reason',
-    'ValidatorKickoutReasonNotEnoughStake': 'validator_kickout_reason',
-    'ValidatorKickoutReasonDidNotGetASeat': 'validator_kickout_reason',
-    'ValidatorKickoutReasonNotEnoughChunkEndorsementsPayload': 'validator_kickout_reason',
-    'ValidatorKickoutReasonNotEnoughChunkEndorsements': 'validator_kickout_reason',
-    'ValidatorKickoutReasonProtocolVersionTooOldPayload': 'validator_kickout_reason',
-    'ValidatorKickoutReasonProtocolVersionTooOld': 'validator_kickout_reason',
-    'ValidatorKickoutReason': 'validator_kickout_reason',
-    'JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error',
-    'JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error',
-    'DumpConfig': 'dump_config',
-    'ChunkHash': 'chunk_hash',
-    'StoreKey': 'store_key',
-    'RpcStateChangesInBlockByTypeRequestAccountChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestContractCodeChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestDataChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestAccountChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestContractCodeChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestDataChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestAccountChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestContractCodeChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequestDataChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
-    'RpcStateChangesInBlockByTypeRequest': 'rpc_state_changes_in_block_by_type_request',
-    'StateChangeWithCauseViewAccountUpdateChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewAccountUpdate': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewAccountDeletionChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewAccountDeletion': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewAccessKeyUpdateChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewAccessKeyUpdate': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewAccessKeyDeletionChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewAccessKeyDeletion': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewGasKeyNonceUpdateChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewGasKeyNonceUpdate': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewDataUpdateChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewDataUpdate': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewDataDeletionChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewDataDeletion': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewContractCodeUpdateChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewContractCodeUpdate': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewContractCodeDeletionChange': 'state_change_with_cause_view',
-    'StateChangeWithCauseViewContractCodeDeletion': 'state_change_with_cause_view',
-    'StateChangeWithCauseView': 'state_change_with_cause_view',
-    'AccountContractViewLocal': 'account_contract_view',
-    'AccountContractViewGlobalHash': 'account_contract_view',
-    'AccountContractViewGlobalAccountId': 'account_contract_view',
-    'AccountContractView': 'account_contract_view',
-    'BlockView': 'block_view',
-    'ContractCodeView': 'contract_code_view',
-    'RpcStatusResponse': 'rpc_status_response',
-    'UniversalStateInitAction': 'universal_state_init_action',
-    'JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusErrorResult': 'json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error',
-    'JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusErrorError': 'json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error',
-    'JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusError': 'json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error',
     'HostErrorBadUTF16': 'host_error',
     'HostErrorBadUTF8': 'host_error',
     'HostErrorGasExceeded': 'host_error',
@@ -4013,9 +3176,258 @@ _CLASS_TO_MODULE = {
     'HostErrorProhibitedInExternalCall': 'host_error',
     'HostErrorDepositInExternalCall': 'host_error',
     'HostError': 'host_error',
+    'FinalExecutionStatusNotStarted': 'final_execution_status',
+    'FinalExecutionStatusStarted': 'final_execution_status',
+    'FinalExecutionStatusFailure': 'final_execution_status',
+    'FinalExecutionStatusSuccessValue': 'final_execution_status',
+    'FinalExecutionStatus': 'final_execution_status',
+    'SpiceChunkEndorsementStats': 'spice_chunk_endorsement_stats',
+    'DataReceiverView': 'data_receiver_view',
+    'JsonRpcRequestForChanges': 'json_rpc_request_for_changes',
+    'IndexerTransactionWithOutcome': 'indexer_transaction_with_outcome',
+    'AccessKeyPermissionFunctionCall': 'access_key_permission',
+    'AccessKeyPermissionFullAccess': 'access_key_permission',
+    'AccessKeyPermissionGasKeyFunctionCall': 'access_key_permission',
+    'AccessKeyPermissionGasKeyFullAccess': 'access_key_permission',
+    'AccessKeyPermission': 'access_key_permission',
+    'JsonRpcRequestForQuery': 'json_rpc_request_for_query',
+    'DepositCostFailureReason': 'deposit_cost_failure_reason',
+    'JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigErrorResult': 'json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error',
+    'JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigErrorError': 'json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error',
+    'JsonRpcResponseForRpcClientConfigResponseAndRpcClientConfigError': 'json_rpc_response_for_rpc_client_config_response_and_rpc_client_config_error',
+    'CallResult': 'call_result',
+    'SignedTransactionView': 'signed_transaction_view',
+    'RpcLightClientChunkExecutionProofRequest': 'rpc_light_client_chunk_execution_proof_request',
+    'KnownProducerView': 'known_producer_view',
+    'StateChangeWithCauseViewAccountUpdateChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewAccountUpdate': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewAccountDeletionChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewAccountDeletion': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewAccessKeyUpdateChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewAccessKeyUpdate': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewAccessKeyDeletionChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewAccessKeyDeletion': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewGasKeyNonceUpdateChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewGasKeyNonceUpdate': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewDataUpdateChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewDataUpdate': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewDataDeletionChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewDataDeletion': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewContractCodeUpdateChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewContractCodeUpdate': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewContractCodeDeletionChange': 'state_change_with_cause_view',
+    'StateChangeWithCauseViewContractCodeDeletion': 'state_change_with_cause_view',
+    'StateChangeWithCauseView': 'state_change_with_cause_view',
+    'ActionsValidationErrorDeleteActionMustBeFinal': 'actions_validation_error',
+    'ActionsValidationErrorTotalPrepaidGasExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorTotalPrepaidGasExceeded': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfActionsExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfActionsExceeded': 'actions_validation_error',
+    'ActionsValidationErrorAddKeyMethodNamesNumberOfBytesExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorAddKeyMethodNamesNumberOfBytesExceeded': 'actions_validation_error',
+    'ActionsValidationErrorAddKeyMethodNameLengthExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorAddKeyMethodNameLengthExceeded': 'actions_validation_error',
+    'ActionsValidationErrorIntegerOverflow': 'actions_validation_error',
+    'ActionsValidationErrorInvalidAccountIdPayload': 'actions_validation_error',
+    'ActionsValidationErrorInvalidAccountId': 'actions_validation_error',
+    'ActionsValidationErrorContractSizeExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorContractSizeExceeded': 'actions_validation_error',
+    'ActionsValidationErrorFunctionCallMethodNameLengthExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorFunctionCallMethodNameLengthExceeded': 'actions_validation_error',
+    'ActionsValidationErrorFunctionCallArgumentsLengthExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorFunctionCallArgumentsLengthExceeded': 'actions_validation_error',
+    'ActionsValidationErrorUnsuitableStakingKeyPayload': 'actions_validation_error',
+    'ActionsValidationErrorUnsuitableStakingKey': 'actions_validation_error',
+    'ActionsValidationErrorFunctionCallZeroAttachedGas': 'actions_validation_error',
+    'ActionsValidationErrorDelegateActionMustBeOnlyOne': 'actions_validation_error',
+    'ActionsValidationErrorUnsupportedProtocolFeaturePayload': 'actions_validation_error',
+    'ActionsValidationErrorUnsupportedProtocolFeature': 'actions_validation_error',
+    'ActionsValidationErrorInvalidDeterministicStateInitReceiverPayload': 'actions_validation_error',
+    'ActionsValidationErrorInvalidDeterministicStateInitReceiver': 'actions_validation_error',
+    'ActionsValidationErrorDeterministicStateInitKeyLengthExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorDeterministicStateInitKeyLengthExceeded': 'actions_validation_error',
+    'ActionsValidationErrorDeterministicStateInitValueLengthExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorDeterministicStateInitValueLengthExceeded': 'actions_validation_error',
+    'ActionsValidationErrorGasKeyInvalidNumNoncesPayload': 'actions_validation_error',
+    'ActionsValidationErrorGasKeyInvalidNumNonces': 'actions_validation_error',
+    'ActionsValidationErrorAddGasKeyWithNonZeroBalancePayload': 'actions_validation_error',
+    'ActionsValidationErrorAddGasKeyWithNonZeroBalance': 'actions_validation_error',
+    'ActionsValidationErrorGasKeyFunctionCallAllowanceNotAllowed': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfDeployActionsExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfDeployActionsExceeded': 'actions_validation_error',
+    'ActionsValidationErrorFunctionCallEmptyMethodName': 'actions_validation_error',
+    'ActionsValidationErrorInvalidUniversalStateInitReceiverPayload': 'actions_validation_error',
+    'ActionsValidationErrorInvalidUniversalStateInitReceiver': 'actions_validation_error',
+    'ActionsValidationErrorUniversalStateInitKeyLengthExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorUniversalStateInitKeyLengthExceeded': 'actions_validation_error',
+    'ActionsValidationErrorUniversalStateInitValueLengthExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorUniversalStateInitValueLengthExceeded': 'actions_validation_error',
+    'ActionsValidationErrorMalformedUniversalStateInit': 'actions_validation_error',
+    'ActionsValidationErrorRemovedProtocolFeaturePayload': 'actions_validation_error',
+    'ActionsValidationErrorRemovedProtocolFeature': 'actions_validation_error',
+    'ActionsValidationErrorWithdrawFromGasKeyNotAllowedInDelegate': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfStateInitKeysExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfStateInitKeysExceeded': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfStateInitEntriesExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfStateInitEntriesExceeded': 'actions_validation_error',
+    'ActionsValidationErrorTransferToUniversalAccountNotAllowedPayload': 'actions_validation_error',
+    'ActionsValidationErrorTransferToUniversalAccountNotAllowed': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfGasKeyNoncesAddedExceededPayload': 'actions_validation_error',
+    'ActionsValidationErrorTotalNumberOfGasKeyNoncesAddedExceeded': 'actions_validation_error',
+    'ActionsValidationError': 'actions_validation_error',
+    'RpcProtocolConfigRequestBlockId': 'rpc_protocol_config_request',
+    'RpcProtocolConfigRequestFinality': 'rpc_protocol_config_request',
+    'RpcProtocolConfigRequestSyncCheckpoint': 'rpc_protocol_config_request',
+    'RpcProtocolConfigRequest': 'rpc_protocol_config_request',
+    'JsonRpcRequestForTxStatus': 'json_rpc_request_for_tx_status',
+    'AccessKeyInfoView': 'access_key_info_view',
+    'RpcLightClientStateProofResponse': 'rpc_light_client_state_proof_response',
+    'StateChangeCauseViewNotWritableToDisk': 'state_change_cause_view',
+    'StateChangeCauseViewInitialState': 'state_change_cause_view',
+    'StateChangeCauseViewTransactionProcessing': 'state_change_cause_view',
+    'StateChangeCauseViewActionReceiptProcessingStarted': 'state_change_cause_view',
+    'StateChangeCauseViewActionReceiptGasReward': 'state_change_cause_view',
+    'StateChangeCauseViewReceiptProcessing': 'state_change_cause_view',
+    'StateChangeCauseViewPostponedReceipt': 'state_change_cause_view',
+    'StateChangeCauseViewUpdatedDelayedReceipts': 'state_change_cause_view',
+    'StateChangeCauseViewValidatorAccountsUpdate': 'state_change_cause_view',
+    'StateChangeCauseViewMigration': 'state_change_cause_view',
+    'StateChangeCauseViewBandwidthSchedulerStateUpdate': 'state_change_cause_view',
+    'StateChangeCauseViewContractCompilationStatusUpdate': 'state_change_cause_view',
+    'StateChangeCauseViewExternalCallProcessing': 'state_change_cause_view',
+    'StateChangeCauseView': 'state_change_cause_view',
+    'RpcLightClientNextBlockErrorInternalErrorInfo': 'rpc_light_client_next_block_error',
+    'RpcLightClientNextBlockErrorInternalError': 'rpc_light_client_next_block_error',
+    'RpcLightClientNextBlockErrorUnknownBlock': 'rpc_light_client_next_block_error',
+    'RpcLightClientNextBlockErrorEpochOutOfBoundsInfo': 'rpc_light_client_next_block_error',
+    'RpcLightClientNextBlockErrorEpochOutOfBounds': 'rpc_light_client_next_block_error',
+    'RpcLightClientNextBlockError': 'rpc_light_client_next_block_error',
+    'AccessKeyList': 'access_key_list',
+    'ErrorWrapperForRpcProtocolConfigErrorRequestValidationError': 'error_wrapper_for_rpc_protocol_config_error',
+    'ErrorWrapperForRpcProtocolConfigErrorHandlerError': 'error_wrapper_for_rpc_protocol_config_error',
+    'ErrorWrapperForRpcProtocolConfigErrorInternalError': 'error_wrapper_for_rpc_protocol_config_error',
+    'ErrorWrapperForRpcProtocolConfigError': 'error_wrapper_for_rpc_protocol_config_error',
+    'RpcHealthResponse': 'rpc_health_response',
+    'IndexerExecutionOutcomeWithOptionalReceipt': 'indexer_execution_outcome_with_optional_receipt',
+    'InternalErrorInternalErrorInfo': 'internal_error',
+    'InternalErrorInternalError': 'internal_error',
+    'InternalError': 'internal_error',
+    'JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorResult': 'json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error',
+    'JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeErrorError': 'json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error',
+    'JsonRpcResponseForRpcViewCodeResponseAndRpcViewCodeError': 'json_rpc_response_for_rpc_view_code_response_and_rpc_view_code_error',
+    'RpcViewGasKeyErrorUnknownBlockInfo': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorUnknownBlock': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorInvalidAccountInfo': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorInvalidAccount': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorUnknownAccountInfo': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorUnknownAccount': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorUnknownGasKeyInfo': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorUnknownGasKey': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorInternalErrorInfo': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyErrorInternalError': 'rpc_view_gas_key_error',
+    'RpcViewGasKeyError': 'rpc_view_gas_key_error',
     'BandwidthRequestsV1Option': 'bandwidth_requests',
     'BandwidthRequests': 'bandwidth_requests',
-    'VMKind': 'vmkind',
+    'ExternalStorageLocationS3Payload': 'external_storage_location',
+    'ExternalStorageLocationS3': 'external_storage_location',
+    'ExternalStorageLocationFilesystemPayload': 'external_storage_location',
+    'ExternalStorageLocationFilesystem': 'external_storage_location',
+    'ExternalStorageLocationGcsPayload': 'external_storage_location',
+    'ExternalStorageLocationGcs': 'external_storage_location',
+    'ExternalStorageLocation': 'external_storage_location',
+    'RpcClientConfigResponse': 'rpc_client_config_response',
+    'StateItem': 'state_item',
+    'StateProofTargetAccountIdTargetType': 'state_proof_target',
+    'StateProofTargetAccountIdTargetType1': 'state_proof_target',
+    'StateProofTargetAccountIdKeyTargetType': 'state_proof_target',
+    'StateProofTargetAccountIdPublicKeyTargetType': 'state_proof_target',
+    'StateProofTarget': 'state_proof_target',
+    'AccessKeyView': 'access_key_view',
+    'ErrorWrapperForRpcGasPriceErrorRequestValidationError': 'error_wrapper_for_rpc_gas_price_error',
+    'ErrorWrapperForRpcGasPriceErrorHandlerError': 'error_wrapper_for_rpc_gas_price_error',
+    'ErrorWrapperForRpcGasPriceErrorInternalError': 'error_wrapper_for_rpc_gas_price_error',
+    'ErrorWrapperForRpcGasPriceError': 'error_wrapper_for_rpc_gas_price_error',
+    'GlobalContractDeployMode': 'global_contract_deploy_mode',
+    'JsonRpcRequestForExperimentalCallFunction': 'json_rpc_request_for_experimental_call_function',
+    'Direction': 'direction',
+    'ErrorWrapperForRpcViewStateErrorRequestValidationError': 'error_wrapper_for_rpc_view_state_error',
+    'ErrorWrapperForRpcViewStateErrorHandlerError': 'error_wrapper_for_rpc_view_state_error',
+    'ErrorWrapperForRpcViewStateErrorInternalError': 'error_wrapper_for_rpc_view_state_error',
+    'ErrorWrapperForRpcViewStateError': 'error_wrapper_for_rpc_view_state_error',
+    'RpcTransactionStatusRequestSignedTxBase64': 'rpc_transaction_status_request',
+    'RpcTransactionStatusRequestSenderAccountIdTxHash': 'rpc_transaction_status_request',
+    'RpcTransactionStatusRequest': 'rpc_transaction_status_request',
+    'RpcLightClientProofErrorUnknownBlock': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorInconsistentStateInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorInconsistentState': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorNotConfirmedInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorNotConfirmed': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorUnknownTransactionOrReceiptInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorUnknownTransactionOrReceipt': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorUnavailableShardInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorUnavailableShard': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorShardNotTrackedInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorShardNotTracked': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorTargetShardMismatchInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorTargetShardMismatch': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorStateNotAvailableInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorStateNotAvailable': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorChunkNotCertifiedInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorChunkNotCertified': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorLightClientHeadTooOldInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorLightClientHeadTooOld': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorInternalErrorInfo': 'rpc_light_client_proof_error',
+    'RpcLightClientProofErrorInternalError': 'rpc_light_client_proof_error',
+    'RpcLightClientProofError': 'rpc_light_client_proof_error',
+    'FunctionCallPermission': 'function_call_permission',
+    'RpcClientConfigRequest': 'rpc_client_config_request',
+    'RpcQueryRequestViewAccountByBlockId': 'rpc_query_request',
+    'RpcQueryRequestViewCodeByBlockId': 'rpc_query_request',
+    'RpcQueryRequestViewStateByBlockId': 'rpc_query_request',
+    'RpcQueryRequestViewAccessKeyByBlockId': 'rpc_query_request',
+    'RpcQueryRequestViewAccessKeyListByBlockId': 'rpc_query_request',
+    'RpcQueryRequestViewGasKeyNoncesByBlockId': 'rpc_query_request',
+    'RpcQueryRequestCallFunctionByBlockId': 'rpc_query_request',
+    'RpcQueryRequestViewGlobalContractCodeByBlockId': 'rpc_query_request',
+    'RpcQueryRequestViewGlobalContractCodeByAccountIdByBlockId': 'rpc_query_request',
+    'RpcQueryRequestViewAccountByFinality': 'rpc_query_request',
+    'RpcQueryRequestViewCodeByFinality': 'rpc_query_request',
+    'RpcQueryRequestViewStateByFinality': 'rpc_query_request',
+    'RpcQueryRequestViewAccessKeyByFinality': 'rpc_query_request',
+    'RpcQueryRequestViewAccessKeyListByFinality': 'rpc_query_request',
+    'RpcQueryRequestViewGasKeyNoncesByFinality': 'rpc_query_request',
+    'RpcQueryRequestCallFunctionByFinality': 'rpc_query_request',
+    'RpcQueryRequestViewGlobalContractCodeByFinality': 'rpc_query_request',
+    'RpcQueryRequestViewGlobalContractCodeByAccountIdByFinality': 'rpc_query_request',
+    'RpcQueryRequestViewAccountBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequestViewCodeBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequestViewStateBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequestViewAccessKeyBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequestViewAccessKeyListBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequestViewGasKeyNoncesBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequestCallFunctionBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequestViewGlobalContractCodeBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequestViewGlobalContractCodeByAccountIdBySyncCheckpoint': 'rpc_query_request',
+    'RpcQueryRequest': 'rpc_query_request',
+    'AccountContractViewLocal': 'account_contract_view',
+    'AccountContractViewGlobalHash': 'account_contract_view',
+    'AccountContractViewGlobalAccountId': 'account_contract_view',
+    'AccountContractView': 'account_contract_view',
+    'RpcViewCodeErrorUnknownBlockInfo': 'rpc_view_code_error',
+    'RpcViewCodeErrorUnknownBlock': 'rpc_view_code_error',
+    'RpcViewCodeErrorInvalidAccountInfo': 'rpc_view_code_error',
+    'RpcViewCodeErrorInvalidAccount': 'rpc_view_code_error',
+    'RpcViewCodeErrorUnknownAccountInfo': 'rpc_view_code_error',
+    'RpcViewCodeErrorUnknownAccount': 'rpc_view_code_error',
+    'RpcViewCodeErrorUninitializedAccountInfo': 'rpc_view_code_error',
+    'RpcViewCodeErrorUninitializedAccount': 'rpc_view_code_error',
+    'RpcViewCodeErrorNoContractCodeInfo': 'rpc_view_code_error',
+    'RpcViewCodeErrorNoContractCode': 'rpc_view_code_error',
+    'RpcViewCodeErrorInternalErrorInfo': 'rpc_view_code_error',
+    'RpcViewCodeErrorInternalError': 'rpc_view_code_error',
+    'RpcViewCodeError': 'rpc_view_code_error',
+    'FunctionCallAction': 'function_call_action',
+    'MissingTrieValueContext': 'missing_trie_value_context',
     'ActionErrorKindAccountAlreadyExistsPayload': 'action_error_kind',
     'ActionErrorKindAccountAlreadyExists': 'action_error_kind',
     'ActionErrorKindAccountDoesNotExistPayload': 'action_error_kind',
@@ -4077,8 +3489,596 @@ _CLASS_TO_MODULE = {
     'ActionErrorKindTotalNumberOfGasKeyNoncesRemovedExceededPayload': 'action_error_kind',
     'ActionErrorKindTotalNumberOfGasKeyNoncesRemovedExceeded': 'action_error_kind',
     'ActionErrorKind': 'action_error_kind',
+    'ActionCreationConfigView': 'action_creation_config_view',
+    'AccessKey': 'access_key',
+    'JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionErrorResult': 'json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error',
+    'JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionErrorError': 'json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error',
+    'JsonRpcResponseForRpcCallFunctionResponseAndRpcCallFunctionError': 'json_rpc_response_for_rpc_call_function_response_and_rpc_call_function_error',
+    'RpcViewGasKeyListErrorUnknownBlockInfo': 'rpc_view_gas_key_list_error',
+    'RpcViewGasKeyListErrorUnknownBlock': 'rpc_view_gas_key_list_error',
+    'RpcViewGasKeyListErrorInvalidAccountInfo': 'rpc_view_gas_key_list_error',
+    'RpcViewGasKeyListErrorInvalidAccount': 'rpc_view_gas_key_list_error',
+    'RpcViewGasKeyListErrorUnknownAccountInfo': 'rpc_view_gas_key_list_error',
+    'RpcViewGasKeyListErrorUnknownAccount': 'rpc_view_gas_key_list_error',
+    'RpcViewGasKeyListErrorInternalErrorInfo': 'rpc_view_gas_key_list_error',
+    'RpcViewGasKeyListErrorInternalError': 'rpc_view_gas_key_list_error',
+    'RpcViewGasKeyListError': 'rpc_view_gas_key_list_error',
+    'JsonRpcRequestForExperimentalTxStatus': 'json_rpc_request_for_experimental_tx_status',
+    'AccountState': 'account_state',
+    'RpcValidatorResponse': 'rpc_validator_response',
+    'RpcViewGasKeyListResponse': 'rpc_view_gas_key_list_response',
+    'DataReceiptCreationConfigView': 'data_receipt_creation_config_view',
+    'BandwidthRequestsV1': 'bandwidth_requests_v1',
+    'AccountInfo': 'account_info',
+    'CongestionInfoView': 'congestion_info_view',
+    'DeployContractAction': 'deploy_contract_action',
+    'DeterministicAccountStateInitV1Option': 'deterministic_account_state_init',
+    'DeterministicAccountStateInit': 'deterministic_account_state_init',
+    'JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsErrorResult': 'json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error',
+    'JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsErrorError': 'json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error',
+    'JsonRpcResponseForArrayOfRangeOfUint64AndRpcMaintenanceWindowsError': 'json_rpc_response_for_array_of_range_of_uint64_and_rpc_maintenance_windows_error',
+    'DeleteKeyAction': 'delete_key_action',
+    'ErrorWrapperForRpcMaintenanceWindowsErrorRequestValidationError': 'error_wrapper_for_rpc_maintenance_windows_error',
+    'ErrorWrapperForRpcMaintenanceWindowsErrorHandlerError': 'error_wrapper_for_rpc_maintenance_windows_error',
+    'ErrorWrapperForRpcMaintenanceWindowsErrorInternalError': 'error_wrapper_for_rpc_maintenance_windows_error',
+    'ErrorWrapperForRpcMaintenanceWindowsError': 'error_wrapper_for_rpc_maintenance_windows_error',
+    'StatusSyncInfo': 'status_sync_info',
+    'JsonRpcRequestForValidators': 'json_rpc_request_for_validators',
+    'ExecutionOutcomeWithIdView': 'execution_outcome_with_id_view',
+    'AccountId': 'account_id',
+    'RpcNetworkInfoErrorInternalErrorInfo': 'rpc_network_info_error',
+    'RpcNetworkInfoErrorInternalError': 'rpc_network_info_error',
+    'RpcNetworkInfoError': 'rpc_network_info_error',
+    'GasKeyInfoView': 'gas_key_info_view',
+    'RpcCongestionLevelRequestBlockShardId': 'rpc_congestion_level_request',
+    'RpcCongestionLevelRequestChunkHash': 'rpc_congestion_level_request',
+    'RpcCongestionLevelRequest': 'rpc_congestion_level_request',
+    'RpcViewAccountRequestBlockId': 'rpc_view_account_request',
+    'RpcViewAccountRequestFinality': 'rpc_view_account_request',
+    'RpcViewAccountRequestSyncCheckpoint': 'rpc_view_account_request',
+    'RpcViewAccountRequest': 'rpc_view_account_request',
+    'JsonRpcRequestForBroadcastTxCommit': 'json_rpc_request_for_broadcast_tx_commit',
+    'AccountWithPublicKey': 'account_with_public_key',
+    'SyncConcurrency': 'sync_concurrency',
+    'ChunkExecutionRootsV1Option': 'chunk_execution_roots',
+    'ChunkExecutionRoots': 'chunk_execution_roots',
+    'JsonRpcRequestForExperimentalViewAccessKeyList': 'json_rpc_request_for_experimental_view_access_key_list',
+    'RpcStatusErrorNodeIsSyncing': 'rpc_status_error',
+    'RpcStatusErrorNoNewBlocksInfo': 'rpc_status_error',
+    'RpcStatusErrorNoNewBlocks': 'rpc_status_error',
+    'RpcStatusErrorEpochOutOfBoundsInfo': 'rpc_status_error',
+    'RpcStatusErrorEpochOutOfBounds': 'rpc_status_error',
+    'RpcStatusErrorInternalErrorInfo': 'rpc_status_error',
+    'RpcStatusErrorInternalError': 'rpc_status_error',
+    'RpcStatusError': 'rpc_status_error',
+    'JsonRpcRequestForExperimentalViewAccount': 'json_rpc_request_for_experimental_view_account',
+    'RpcViewCodeResponse': 'rpc_view_code_response',
+    'ShardLayoutV1': 'shard_layout_v1',
+    'TrackedShardsConfigNoShards': 'tracked_shards_config',
+    'TrackedShardsConfigShards': 'tracked_shards_config',
+    'TrackedShardsConfigAllShards': 'tracked_shards_config',
+    'TrackedShardsConfigShadowValidator': 'tracked_shards_config',
+    'TrackedShardsConfigSchedule': 'tracked_shards_config',
+    'TrackedShardsConfigAccounts': 'tracked_shards_config',
+    'TrackedShardsConfig': 'tracked_shards_config',
+    'ReceiptValidationErrorInvalidPredecessorIdPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidPredecessorId': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidReceiverIdPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidReceiverId': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidSignerIdPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidSignerId': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidDataReceiverIdPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidDataReceiverId': 'receipt_validation_error',
+    'ReceiptValidationErrorReturnedValueLengthExceededPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorReturnedValueLengthExceeded': 'receipt_validation_error',
+    'ReceiptValidationErrorNumberInputDataDependenciesExceededPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorNumberInputDataDependenciesExceeded': 'receipt_validation_error',
+    'ReceiptValidationErrorActionsValidation': 'receipt_validation_error',
+    'ReceiptValidationErrorReceiptSizeExceededPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorReceiptSizeExceeded': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidRefundToPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidRefundTo': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidPromiseYieldInputDataCountPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorInvalidPromiseYieldInputDataCount': 'receipt_validation_error',
+    'ReceiptValidationErrorDuplicateInputDataIdPayload': 'receipt_validation_error',
+    'ReceiptValidationErrorDuplicateInputDataId': 'receipt_validation_error',
+    'ReceiptValidationError': 'receipt_validation_error',
+    'JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusErrorResult': 'json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error',
+    'JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusErrorError': 'json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error',
+    'JsonRpcResponseForNullableRpcHealthResponseAndRpcStatusError': 'json_rpc_response_for_nullable_rpc_health_response_and_rpc_status_error',
+    'VersionedDelegateActionPayloadV2': 'versioned_delegate_action_payload',
+    'VersionedDelegateActionPayload': 'versioned_delegate_action_payload',
+    'PublicKey': 'public_key',
+    'IndexerExecutionOutcomeWithReceipt': 'indexer_execution_outcome_with_receipt',
+    'TransactionNonceNoncePayload': 'transaction_nonce',
+    'TransactionNonceNonce': 'transaction_nonce',
+    'TransactionNonceGasKeyNoncePayload': 'transaction_nonce',
+    'TransactionNonceGasKeyNonce': 'transaction_nonce',
+    'TransactionNonce': 'transaction_nonce',
+    'TransferToGasKeyAction': 'transfer_to_gas_key_action',
+    'RpcCallFunctionErrorUnknownBlockInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorUnknownBlock': 'rpc_call_function_error',
+    'RpcCallFunctionErrorInvalidAccountInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorInvalidAccount': 'rpc_call_function_error',
+    'RpcCallFunctionErrorUnknownAccountInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorUnknownAccount': 'rpc_call_function_error',
+    'RpcCallFunctionErrorUninitializedAccountInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorUninitializedAccount': 'rpc_call_function_error',
+    'RpcCallFunctionErrorInvalidStateInitInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorInvalidStateInit': 'rpc_call_function_error',
+    'RpcCallFunctionErrorNoContractCodeInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorNoContractCode': 'rpc_call_function_error',
+    'RpcCallFunctionErrorNoGlobalContractCodeInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorNoGlobalContractCode': 'rpc_call_function_error',
+    'RpcCallFunctionErrorContractExecutionErrorInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorContractExecutionError': 'rpc_call_function_error',
+    'RpcCallFunctionErrorExternalCallRefusedInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorExternalCallRefused': 'rpc_call_function_error',
+    'RpcCallFunctionErrorInternalErrorInfo': 'rpc_call_function_error',
+    'RpcCallFunctionErrorInternalError': 'rpc_call_function_error',
+    'RpcCallFunctionError': 'rpc_call_function_error',
+    'JsonRpcResponseForCryptoHashAndRpcTransactionErrorResult': 'json_rpc_response_for_crypto_hash_and_rpc_transaction_error',
+    'JsonRpcResponseForCryptoHashAndRpcTransactionErrorError': 'json_rpc_response_for_crypto_hash_and_rpc_transaction_error',
+    'JsonRpcResponseForCryptoHashAndRpcTransactionError': 'json_rpc_response_for_crypto_hash_and_rpc_transaction_error',
+    'SyncConfig': 'sync_config',
+    'JsonRpcRequestForMaintenanceWindows': 'json_rpc_request_for_maintenance_windows',
+    'RpcReceiptToTxResponse': 'rpc_receipt_to_tx_response',
+    'NonceMode': 'nonce_mode',
+    'RpcCallFunctionResponse': 'rpc_call_function_response',
+    'LogSummaryStyle': 'log_summary_style',
+    'RpcValidatorRequestEpochId': 'rpc_validator_request',
+    'RpcValidatorRequestBlockId': 'rpc_validator_request',
+    'RpcValidatorRequestLatest': 'rpc_validator_request',
+    'RpcValidatorRequest': 'rpc_validator_request',
     'StorageUsageConfigView': 'storage_usage_config_view',
-    'AddGasKeyAction': 'add_gas_key_action',
+    'JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoErrorResult': 'json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error',
+    'JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoErrorError': 'json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error',
+    'JsonRpcResponseForRpcNetworkInfoResponseAndRpcNetworkInfoError': 'json_rpc_response_for_rpc_network_info_response_and_rpc_network_info_error',
+    'JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientExecutionProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_execution_proof_response_and_rpc_light_client_proof_error',
+    'UniversalStateInitAction': 'universal_state_init_action',
+    'ShardLayoutV2': 'shard_layout_v2',
+    'RpcCongestionLevelResponse': 'rpc_congestion_level_response',
+    'TransactionEnvelopeViewKind': 'transaction_envelope_view',
+    'TransactionEnvelopeViewKind1': 'transaction_envelope_view',
+    'TransactionEnvelopeView': 'transaction_envelope_view',
+    'RpcViewStateErrorUnknownBlockInfo': 'rpc_view_state_error',
+    'RpcViewStateErrorUnknownBlock': 'rpc_view_state_error',
+    'RpcViewStateErrorInvalidAccountInfo': 'rpc_view_state_error',
+    'RpcViewStateErrorInvalidAccount': 'rpc_view_state_error',
+    'RpcViewStateErrorUnknownAccountInfo': 'rpc_view_state_error',
+    'RpcViewStateErrorUnknownAccount': 'rpc_view_state_error',
+    'RpcViewStateErrorUninitializedAccountInfo': 'rpc_view_state_error',
+    'RpcViewStateErrorUninitializedAccount': 'rpc_view_state_error',
+    'RpcViewStateErrorTooLargeContractStateInfo': 'rpc_view_state_error',
+    'RpcViewStateErrorTooLargeContractState': 'rpc_view_state_error',
+    'RpcViewStateErrorInternalErrorInfo': 'rpc_view_state_error',
+    'RpcViewStateErrorInternalError': 'rpc_view_state_error',
+    'RpcViewStateError': 'rpc_view_state_error',
+    'JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyErrorResult': 'json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error',
+    'JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyErrorError': 'json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error',
+    'JsonRpcResponseForRpcViewGasKeyResponseAndRpcViewGasKeyError': 'json_rpc_response_for_rpc_view_gas_key_response_and_rpc_view_gas_key_error',
+    'MlDsa65PublicKeyHandle': 'ml_dsa65public_key_handle',
+    'RuntimeFeesConfigView': 'runtime_fees_config_view',
+    'ValidatorKickoutView': 'validator_kickout_view',
+    'SignedTransaction': 'signed_transaction',
+    'JsonRpcRequestForClientConfig': 'json_rpc_request_for_client_config',
+    'ErrorWrapperForRpcViewGasKeyErrorRequestValidationError': 'error_wrapper_for_rpc_view_gas_key_error',
+    'ErrorWrapperForRpcViewGasKeyErrorHandlerError': 'error_wrapper_for_rpc_view_gas_key_error',
+    'ErrorWrapperForRpcViewGasKeyErrorInternalError': 'error_wrapper_for_rpc_view_gas_key_error',
+    'ErrorWrapperForRpcViewGasKeyError': 'error_wrapper_for_rpc_view_gas_key_error',
+    'StakeAction': 'stake_action',
+    'JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigErrorResult': 'json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error',
+    'JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigErrorError': 'json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error',
+    'JsonRpcResponseForRpcProtocolConfigResponseAndRpcProtocolConfigError': 'json_rpc_response_for_rpc_protocol_config_response_and_rpc_protocol_config_error',
+    'JsonRpcRequestForExperimentalViewAccessKey': 'json_rpc_request_for_experimental_view_access_key',
+    'JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListErrorResult': 'json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error',
+    'JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListErrorError': 'json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error',
+    'JsonRpcResponseForRpcViewAccessKeyListResponseAndRpcViewAccessKeyListError': 'json_rpc_response_for_rpc_view_access_key_list_response_and_rpc_view_access_key_list_error',
+    'AddKeyAction': 'add_key_action',
+    'LimitConfig': 'limit_config',
+    'MissingTrieValue': 'missing_trie_value',
+    'ActionError': 'action_error',
+    'ChunkHeaderView': 'chunk_header_view',
+    'JsonRpcRequestForExperimentalChangesInBlock': 'json_rpc_request_for_experimental_changes_in_block',
+    'MerklePathItem': 'merkle_path_item',
+    'RpcGasPriceRequest': 'rpc_gas_price_request',
+    'ErrorWrapperForRpcSplitStorageInfoErrorRequestValidationError': 'error_wrapper_for_rpc_split_storage_info_error',
+    'ErrorWrapperForRpcSplitStorageInfoErrorHandlerError': 'error_wrapper_for_rpc_split_storage_info_error',
+    'ErrorWrapperForRpcSplitStorageInfoErrorInternalError': 'error_wrapper_for_rpc_split_storage_info_error',
+    'ErrorWrapperForRpcSplitStorageInfoError': 'error_wrapper_for_rpc_split_storage_info_error',
+    'KeyHandle': 'key_handle',
+    'JsonRpcResponseForRpcReceiptResponseAndRpcReceiptErrorResult': 'json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error',
+    'JsonRpcResponseForRpcReceiptResponseAndRpcReceiptErrorError': 'json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error',
+    'JsonRpcResponseForRpcReceiptResponseAndRpcReceiptError': 'json_rpc_response_for_rpc_receipt_response_and_rpc_receipt_error',
+    'EccTransactionView': 'ecc_transaction_view',
+    'DumpConfig': 'dump_config',
+    'ErrorWrapperForRpcReceiptToTxErrorRequestValidationError': 'error_wrapper_for_rpc_receipt_to_tx_error',
+    'ErrorWrapperForRpcReceiptToTxErrorHandlerError': 'error_wrapper_for_rpc_receipt_to_tx_error',
+    'ErrorWrapperForRpcReceiptToTxErrorInternalError': 'error_wrapper_for_rpc_receipt_to_tx_error',
+    'ErrorWrapperForRpcReceiptToTxError': 'error_wrapper_for_rpc_receipt_to_tx_error',
+    'StorageGetMode': 'storage_get_mode',
+    'InvalidTxErrorInvalidAccessKeyError': 'invalid_tx_error',
+    'InvalidTxErrorInvalidSignerIdPayload': 'invalid_tx_error',
+    'InvalidTxErrorInvalidSignerId': 'invalid_tx_error',
+    'InvalidTxErrorSignerDoesNotExistPayload': 'invalid_tx_error',
+    'InvalidTxErrorSignerDoesNotExist': 'invalid_tx_error',
+    'InvalidTxErrorInvalidNoncePayload': 'invalid_tx_error',
+    'InvalidTxErrorInvalidNonce': 'invalid_tx_error',
+    'InvalidTxErrorNonceTooLargePayload': 'invalid_tx_error',
+    'InvalidTxErrorNonceTooLarge': 'invalid_tx_error',
+    'InvalidTxErrorInvalidReceiverIdPayload': 'invalid_tx_error',
+    'InvalidTxErrorInvalidReceiverId': 'invalid_tx_error',
+    'InvalidTxErrorInvalidSignature': 'invalid_tx_error',
+    'InvalidTxErrorNotEnoughBalancePayload': 'invalid_tx_error',
+    'InvalidTxErrorNotEnoughBalance': 'invalid_tx_error',
+    'InvalidTxErrorLackBalanceForStatePayload': 'invalid_tx_error',
+    'InvalidTxErrorLackBalanceForState': 'invalid_tx_error',
+    'InvalidTxErrorCostOverflow': 'invalid_tx_error',
+    'InvalidTxErrorInvalidChain': 'invalid_tx_error',
+    'InvalidTxErrorExpired': 'invalid_tx_error',
+    'InvalidTxErrorActionsValidation': 'invalid_tx_error',
+    'InvalidTxErrorTransactionSizeExceededPayload': 'invalid_tx_error',
+    'InvalidTxErrorTransactionSizeExceeded': 'invalid_tx_error',
+    'InvalidTxErrorInvalidTransactionVersion': 'invalid_tx_error',
+    'InvalidTxErrorStorageError': 'invalid_tx_error',
+    'InvalidTxErrorShardCongestedPayload': 'invalid_tx_error',
+    'InvalidTxErrorShardCongested': 'invalid_tx_error',
+    'InvalidTxErrorShardStuckPayload': 'invalid_tx_error',
+    'InvalidTxErrorShardStuck': 'invalid_tx_error',
+    'InvalidTxErrorInvalidNonceIndexPayload': 'invalid_tx_error',
+    'InvalidTxErrorInvalidNonceIndex': 'invalid_tx_error',
+    'InvalidTxErrorNotEnoughGasKeyBalancePayload': 'invalid_tx_error',
+    'InvalidTxErrorNotEnoughGasKeyBalance': 'invalid_tx_error',
+    'InvalidTxErrorNotEnoughBalanceForDepositPayload': 'invalid_tx_error',
+    'InvalidTxErrorNotEnoughBalanceForDeposit': 'invalid_tx_error',
+    'InvalidTxErrorContractNotFoundPayload': 'invalid_tx_error',
+    'InvalidTxErrorContractNotFound': 'invalid_tx_error',
+    'InvalidTxErrorExternalCallChunkShareReachedPayload': 'invalid_tx_error',
+    'InvalidTxErrorExternalCallChunkShareReached': 'invalid_tx_error',
+    'InvalidTxError': 'invalid_tx_error',
+    'RpcViewGasKeyListRequestBlockId': 'rpc_view_gas_key_list_request',
+    'RpcViewGasKeyListRequestFinality': 'rpc_view_gas_key_list_request',
+    'RpcViewGasKeyListRequestSyncCheckpoint': 'rpc_view_gas_key_list_request',
+    'RpcViewGasKeyListRequest': 'rpc_view_gas_key_list_request',
+    'RpcLightClientStateProofRequest': 'rpc_light_client_state_proof_request',
+    'NearToken': 'near_token',
+    'RpcViewAccountResponse': 'rpc_view_account_response',
+    'EccTransaction': 'ecc_transaction',
+    'JsonRpcRequestForExperimentalChanges': 'json_rpc_request_for_experimental_changes',
+    'RpcIndexerBlockResponse': 'rpc_indexer_block_response',
+    'BlockReferenceBlockId': 'block_reference',
+    'BlockReferenceFinality': 'block_reference',
+    'BlockReferenceSyncCheckpoint': 'block_reference',
+    'BlockReference': 'block_reference',
+    'JsonRpcRequestForExperimentalLightClientExecutionOutcomeProof': 'json_rpc_request_for_experimental_light_client_execution_outcome_proof',
+    'ValidatorStakeViewV1': 'validator_stake_view_v1',
+    'JsonRpcRequestForNetworkInfo': 'json_rpc_request_for_network_info',
+    'JsonRpcResponseForRpcStatusResponseAndRpcStatusErrorResult': 'json_rpc_response_for_rpc_status_response_and_rpc_status_error',
+    'JsonRpcResponseForRpcStatusResponseAndRpcStatusErrorError': 'json_rpc_response_for_rpc_status_response_and_rpc_status_error',
+    'JsonRpcResponseForRpcStatusResponseAndRpcStatusError': 'json_rpc_response_for_rpc_status_response_and_rpc_status_error',
+    'ExternalStorageConfig': 'external_storage_config',
+    'CatchupStatusView': 'catchup_status_view',
+    'GasKeyInfo': 'gas_key_info',
+    'RpcRequestValidationErrorKindMethodNotFoundInfo': 'rpc_request_validation_error_kind',
+    'RpcRequestValidationErrorKindMethodNotFound': 'rpc_request_validation_error_kind',
+    'RpcRequestValidationErrorKindParseErrorInfo': 'rpc_request_validation_error_kind',
+    'RpcRequestValidationErrorKindParseError': 'rpc_request_validation_error_kind',
+    'RpcRequestValidationErrorKind': 'rpc_request_validation_error_kind',
+    'JsonRpcRequestForExperimentalValidatorsOrdered': 'json_rpc_request_for_experimental_validators_ordered',
+    'DeleteGasKeyAction': 'delete_gas_key_action',
+    'JsonRpcResponseForRpcValidatorResponseAndRpcValidatorErrorResult': 'json_rpc_response_for_rpc_validator_response_and_rpc_validator_error',
+    'JsonRpcResponseForRpcValidatorResponseAndRpcValidatorErrorError': 'json_rpc_response_for_rpc_validator_response_and_rpc_validator_error',
+    'JsonRpcResponseForRpcValidatorResponseAndRpcValidatorError': 'json_rpc_response_for_rpc_validator_response_and_rpc_validator_error',
+    'PrepareError': 'prepare_error',
+    'ErrorWrapperForGenesisConfigErrorRequestValidationError': 'error_wrapper_for_genesis_config_error',
+    'ErrorWrapperForGenesisConfigErrorHandlerError': 'error_wrapper_for_genesis_config_error',
+    'ErrorWrapperForGenesisConfigErrorInternalError': 'error_wrapper_for_genesis_config_error',
+    'ErrorWrapperForGenesisConfigError': 'error_wrapper_for_genesis_config_error',
+    'RpcProtocolConfigErrorUnknownBlock': 'rpc_protocol_config_error',
+    'RpcProtocolConfigErrorInternalErrorInfo': 'rpc_protocol_config_error',
+    'RpcProtocolConfigErrorInternalError': 'rpc_protocol_config_error',
+    'RpcProtocolConfigError': 'rpc_protocol_config_error',
+    'JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyErrorResult': 'json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error',
+    'JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyErrorError': 'json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error',
+    'JsonRpcResponseForRpcViewAccessKeyResponseAndRpcViewAccessKeyError': 'json_rpc_response_for_rpc_view_access_key_response_and_rpc_view_access_key_error',
+    'GlobalContractIdentifierHash': 'global_contract_identifier',
+    'GlobalContractIdentifierAccountId': 'global_contract_identifier',
+    'GlobalContractIdentifier': 'global_contract_identifier',
+    'InvalidAccessKeyErrorAccessKeyNotFoundPayload': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorAccessKeyNotFound': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorReceiverMismatchPayload': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorReceiverMismatch': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorMethodNameMismatchPayload': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorMethodNameMismatch': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorRequiresFullAccess': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorNotEnoughAllowancePayload': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorNotEnoughAllowance': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorDepositWithFunctionCall': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorDelegateActionRequiresNonGasKey': 'invalid_access_key_error',
+    'InvalidAccessKeyErrorDelegateActionRequiresGasKey': 'invalid_access_key_error',
+    'InvalidAccessKeyError': 'invalid_access_key_error',
+    'JsonRpcRequestForExperimentalMaintenanceWindows': 'json_rpc_request_for_experimental_maintenance_windows',
+    'JsonRpcResponseForRpcBlockResponseAndRpcBlockErrorResult': 'json_rpc_response_for_rpc_block_response_and_rpc_block_error',
+    'JsonRpcResponseForRpcBlockResponseAndRpcBlockErrorError': 'json_rpc_response_for_rpc_block_response_and_rpc_block_error',
+    'JsonRpcResponseForRpcBlockResponseAndRpcBlockError': 'json_rpc_response_for_rpc_block_response_and_rpc_block_error',
+    'JsonRpcResponseForGenesisConfigAndGenesisConfigErrorResult': 'json_rpc_response_for_genesis_config_and_genesis_config_error',
+    'JsonRpcResponseForGenesisConfigAndGenesisConfigErrorError': 'json_rpc_response_for_genesis_config_and_genesis_config_error',
+    'JsonRpcResponseForGenesisConfigAndGenesisConfigError': 'json_rpc_response_for_genesis_config_and_genesis_config_error',
+    'RpcNetworkInfoRequest': 'rpc_network_info_request',
+    'ErrorWrapperForRpcNetworkInfoErrorRequestValidationError': 'error_wrapper_for_rpc_network_info_error',
+    'ErrorWrapperForRpcNetworkInfoErrorHandlerError': 'error_wrapper_for_rpc_network_info_error',
+    'ErrorWrapperForRpcNetworkInfoErrorInternalError': 'error_wrapper_for_rpc_network_info_error',
+    'ErrorWrapperForRpcNetworkInfoError': 'error_wrapper_for_rpc_network_info_error',
+    'ErrorWrapperForRpcBlockErrorRequestValidationError': 'error_wrapper_for_rpc_block_error',
+    'ErrorWrapperForRpcBlockErrorHandlerError': 'error_wrapper_for_rpc_block_error',
+    'ErrorWrapperForRpcBlockErrorInternalError': 'error_wrapper_for_rpc_block_error',
+    'ErrorWrapperForRpcBlockError': 'error_wrapper_for_rpc_block_error',
+    'RpcViewCodeRequestBlockId': 'rpc_view_code_request',
+    'RpcViewCodeRequestFinality': 'rpc_view_code_request',
+    'RpcViewCodeRequestSyncCheckpoint': 'rpc_view_code_request',
+    'RpcViewCodeRequest': 'rpc_view_code_request',
+    'WitnessConfigView': 'witness_config_view',
+    'RpcIndexerBlockErrorDataUnavailableInfo': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorDataUnavailable': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorIncompleteDataInfo': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorIncompleteData': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorUnsupportedInfo': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorUnsupported': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorLimitExceeded': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorBusy': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorInternalErrorInfo': 'rpc_indexer_block_error',
+    'RpcIndexerBlockErrorInternalError': 'rpc_indexer_block_error',
+    'RpcIndexerBlockError': 'rpc_indexer_block_error',
+    'ShardChunkEndorsementsView': 'shard_chunk_endorsements_view',
+    'FinalExecutionOutcomeWithReceiptView': 'final_execution_outcome_with_receipt_view',
+    'StateInitViewDeterministicPayload': 'state_init_view',
+    'StateInitViewDeterministic': 'state_init_view',
+    'StateInitViewUniversal': 'state_init_view',
+    'StateInitView': 'state_init_view',
+    'BandwidthRequest': 'bandwidth_request',
+    'JsonRpcRequestForSendTx': 'json_rpc_request_for_send_tx',
+    'RpcValidatorsOrderedRequest': 'rpc_validators_ordered_request',
+    'ExternalCallChunkLimitComputePayload': 'external_call_chunk_limit',
+    'ExternalCallChunkLimitCompute': 'external_call_chunk_limit',
+    'ExternalCallChunkLimitStorageProofPayload': 'external_call_chunk_limit',
+    'ExternalCallChunkLimitStorageProof': 'external_call_chunk_limit',
+    'ExternalCallChunkLimit': 'external_call_chunk_limit',
+    'JsonRpcRequestForLightClientProof': 'json_rpc_request_for_light_client_proof',
+    'BlockStatusView': 'block_status_view',
+    'JsonRpcRequestForExperimentalLightClientProof': 'json_rpc_request_for_experimental_light_client_proof',
+    'LightClientBlockLiteView': 'light_client_block_lite_view',
+    'RpcViewGasKeyResponse': 'rpc_view_gas_key_response',
+    'RpcLightClientExecutionProofResponse': 'rpc_light_client_execution_proof_response',
+    'RpcSplitStorageInfoErrorInternalErrorInfo': 'rpc_split_storage_info_error',
+    'RpcSplitStorageInfoErrorInternalError': 'rpc_split_storage_info_error',
+    'RpcSplitStorageInfoError': 'rpc_split_storage_info_error',
+    'RpcViewAccessKeyRequestBlockId': 'rpc_view_access_key_request',
+    'RpcViewAccessKeyRequestFinality': 'rpc_view_access_key_request',
+    'RpcViewAccessKeyRequestSyncCheckpoint': 'rpc_view_access_key_request',
+    'RpcViewAccessKeyRequest': 'rpc_view_access_key_request',
+    'ChunkTransactionViewKind': 'chunk_transaction_view',
+    'ChunkTransactionViewKind1': 'chunk_transaction_view',
+    'ChunkTransactionView': 'chunk_transaction_view',
+    'TransferAction': 'transfer_action',
+    'MutableConfigValue': 'mutable_config_value',
+    'JsonRpcRequestForExperimentalProtocolConfig': 'json_rpc_request_for_experimental_protocol_config',
+    'RpcLightClientBlockProofRequest': 'rpc_light_client_block_proof_request',
+    'AccessKeyPermissionViewFullAccess': 'access_key_permission_view',
+    'AccessKeyPermissionViewFunctionCallPayload': 'access_key_permission_view',
+    'AccessKeyPermissionViewFunctionCall': 'access_key_permission_view',
+    'AccessKeyPermissionViewGasKeyFunctionCallPayload': 'access_key_permission_view',
+    'AccessKeyPermissionViewGasKeyFunctionCall': 'access_key_permission_view',
+    'AccessKeyPermissionViewGasKeyFullAccessPayload': 'access_key_permission_view',
+    'AccessKeyPermissionViewGasKeyFullAccess': 'access_key_permission_view',
+    'AccessKeyPermissionView': 'access_key_permission_view',
+    'RpcLightClientBlockProofResponse': 'rpc_light_client_block_proof_response',
+    'JsonRpcRequestForExperimentalCongestionLevel': 'json_rpc_request_for_experimental_congestion_level',
+    'RpcLightClientExecutionOutcomeProofRequestTransaction': 'rpc_light_client_execution_outcome_proof_request',
+    'RpcLightClientExecutionOutcomeProofRequestReceipt': 'rpc_light_client_execution_outcome_proof_request',
+    'RpcLightClientExecutionOutcomeProofRequest': 'rpc_light_client_execution_outcome_proof_request',
+    'ExecutionStatusViewUnknown': 'execution_status_view',
+    'ExecutionStatusViewFailure': 'execution_status_view',
+    'ExecutionStatusViewSuccessValue': 'execution_status_view',
+    'ExecutionStatusViewSuccessReceiptId': 'execution_status_view',
+    'ExecutionStatusView': 'execution_status_view',
+    'RpcMaintenanceWindowsRequest': 'rpc_maintenance_windows_request',
+    'JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoErrorResult': 'json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error',
+    'JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoErrorError': 'json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error',
+    'JsonRpcResponseForRpcSplitStorageInfoResponseAndRpcSplitStorageInfoError': 'json_rpc_response_for_rpc_split_storage_info_response_and_rpc_split_storage_info_error',
+    'RpcValidatorErrorUnknownEpoch': 'rpc_validator_error',
+    'RpcValidatorErrorValidatorInfoUnavailable': 'rpc_validator_error',
+    'RpcValidatorErrorInternalErrorInfo': 'rpc_validator_error',
+    'RpcValidatorErrorInternalError': 'rpc_validator_error',
+    'RpcValidatorError': 'rpc_validator_error',
+    'ShardId': 'shard_id',
+    'JsonRpcRequestForGenesisConfig': 'json_rpc_request_for_genesis_config',
+    'ErrorWrapperForRpcReceiptErrorRequestValidationError': 'error_wrapper_for_rpc_receipt_error',
+    'ErrorWrapperForRpcReceiptErrorHandlerError': 'error_wrapper_for_rpc_receipt_error',
+    'ErrorWrapperForRpcReceiptErrorInternalError': 'error_wrapper_for_rpc_receipt_error',
+    'ErrorWrapperForRpcReceiptError': 'error_wrapper_for_rpc_receipt_error',
+    'DetailedDebugStatus': 'detailed_debug_status',
+    'JsonRpcRequestForExperimentalGenesisConfig': 'json_rpc_request_for_experimental_genesis_config',
+    'JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListErrorResult': 'json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error',
+    'JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListErrorError': 'json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error',
+    'JsonRpcResponseForRpcViewGasKeyListResponseAndRpcViewGasKeyListError': 'json_rpc_response_for_rpc_view_gas_key_list_response_and_rpc_view_gas_key_list_error',
+    'TimeoutErrorCauseCause': 'timeout_error_cause',
+    'TimeoutErrorCauseCauseStatus': 'timeout_error_cause',
+    'TimeoutErrorCauseCauseShardId': 'timeout_error_cause',
+    'TimeoutErrorCauseCauseDebugInfo': 'timeout_error_cause',
+    'TimeoutErrorCause': 'timeout_error_cause',
+    'PeerInfoView': 'peer_info_view',
+    'SignedDelegateAction': 'signed_delegate_action',
+    'CompilationErrorCodeDoesNotExistPayload': 'compilation_error',
+    'CompilationErrorCodeDoesNotExist': 'compilation_error',
+    'CompilationErrorPrepareError': 'compilation_error',
+    'CompilationErrorWasmerCompileErrorPayload': 'compilation_error',
+    'CompilationErrorWasmerCompileError': 'compilation_error',
+    'CompilationError': 'compilation_error',
+    'JsonRpcRequestForNextLightClientBlock': 'json_rpc_request_for_next_light_client_block',
+    'DeterministicAccountStateInitV1': 'deterministic_account_state_init_v1',
+    'GasKey': 'gas_key',
+    'SlashedValidator': 'slashed_validator',
+    'JsonRpcRequestForExperimentalViewGasKey': 'json_rpc_request_for_experimental_view_gas_key',
+    'ChunkHash': 'chunk_hash',
+    'RpcReceiptToTxErrorUnknownReceiptInfo': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorUnknownReceipt': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorDepthExceededInfo': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorDepthExceeded': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorUnsupportedInfo': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorUnsupported': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorInternalErrorInfo': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorInternalError': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorOutcomesNotStored': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorWindowTooLargeInfo': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorWindowTooLarge': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorMalformedHintInfo': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorMalformedHint': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorBudgetExceededInfo': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxErrorBudgetExceeded': 'rpc_receipt_to_tx_error',
+    'RpcReceiptToTxError': 'rpc_receipt_to_tx_error',
+    'GlobalContractIdentifierViewHash': 'global_contract_identifier_view',
+    'GlobalContractIdentifierViewAccountId': 'global_contract_identifier_view',
+    'GlobalContractIdentifierView': 'global_contract_identifier_view',
+    'BlockHeaderView': 'block_header_view',
+    'RpcBlockRequestBlockId': 'rpc_block_request',
+    'RpcBlockRequestFinality': 'rpc_block_request',
+    'RpcBlockRequestSyncCheckpoint': 'rpc_block_request',
+    'RpcBlockRequest': 'rpc_block_request',
+    'RpcNetworkInfoResponse': 'rpc_network_info_response',
+    'RpcHealthRequest': 'rpc_health_request',
+    'JsonRpcRequestForBlock': 'json_rpc_request_for_block',
+    'RpcQueryErrorNoSyncedBlocks': 'rpc_query_error',
+    'RpcQueryErrorUnavailableShardInfo': 'rpc_query_error',
+    'RpcQueryErrorUnavailableShard': 'rpc_query_error',
+    'RpcQueryErrorGarbageCollectedBlockInfo': 'rpc_query_error',
+    'RpcQueryErrorGarbageCollectedBlock': 'rpc_query_error',
+    'RpcQueryErrorUnknownBlockInfo': 'rpc_query_error',
+    'RpcQueryErrorUnknownBlock': 'rpc_query_error',
+    'RpcQueryErrorInvalidAccountInfo': 'rpc_query_error',
+    'RpcQueryErrorInvalidAccount': 'rpc_query_error',
+    'RpcQueryErrorUnknownAccountInfo': 'rpc_query_error',
+    'RpcQueryErrorUnknownAccount': 'rpc_query_error',
+    'RpcQueryErrorUninitializedAccountInfo': 'rpc_query_error',
+    'RpcQueryErrorUninitializedAccount': 'rpc_query_error',
+    'RpcQueryErrorInvalidStateInitInfo': 'rpc_query_error',
+    'RpcQueryErrorInvalidStateInit': 'rpc_query_error',
+    'RpcQueryErrorNoContractCodeInfo': 'rpc_query_error',
+    'RpcQueryErrorNoContractCode': 'rpc_query_error',
+    'RpcQueryErrorTooLargeContractStateInfo': 'rpc_query_error',
+    'RpcQueryErrorTooLargeContractState': 'rpc_query_error',
+    'RpcQueryErrorUnknownAccessKeyInfo': 'rpc_query_error',
+    'RpcQueryErrorUnknownAccessKey': 'rpc_query_error',
+    'RpcQueryErrorUnknownGasKeyInfo': 'rpc_query_error',
+    'RpcQueryErrorUnknownGasKey': 'rpc_query_error',
+    'RpcQueryErrorTooManyAccessKeysInfo': 'rpc_query_error',
+    'RpcQueryErrorTooManyAccessKeys': 'rpc_query_error',
+    'RpcQueryErrorContractExecutionErrorInfo': 'rpc_query_error',
+    'RpcQueryErrorContractExecutionError': 'rpc_query_error',
+    'RpcQueryErrorExternalCallRefusedInfo': 'rpc_query_error',
+    'RpcQueryErrorExternalCallRefused': 'rpc_query_error',
+    'RpcQueryErrorNoGlobalContractCodeInfo': 'rpc_query_error',
+    'RpcQueryErrorNoGlobalContractCode': 'rpc_query_error',
+    'RpcQueryErrorInternalErrorInfo': 'rpc_query_error',
+    'RpcQueryErrorInternalError': 'rpc_query_error',
+    'RpcQueryError': 'rpc_query_error',
+    'RpcStateChangesInBlockByTypeRequestAccountChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestContractCodeChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestDataChangesByBlockId': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestAccountChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestContractCodeChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestDataChangesByFinality': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestAccountChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestSingleAccessKeyChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestAllAccessKeyChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestContractCodeChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequestDataChangesBySyncCheckpoint': 'rpc_state_changes_in_block_by_type_request',
+    'RpcStateChangesInBlockByTypeRequest': 'rpc_state_changes_in_block_by_type_request',
+    'StrictBaseModel': 'strict_model',
+    'JsonRpcRequestForExperimentalLightClientStateProof': 'json_rpc_request_for_experimental_light_client_state_proof',
+    'RpcIndexerBlockRequest': 'rpc_indexer_block_request',
+    'EpochSyncConfig': 'epoch_sync_config',
+    'CreateAccountAction': 'create_account_action',
+    'TxExecutionErrorActionError': 'tx_execution_error',
+    'TxExecutionErrorInvalidTxError': 'tx_execution_error',
+    'TxExecutionError': 'tx_execution_error',
+    'AuthorizationContextExternalContractCall': 'authorization_context',
+    'AuthorizationContextAccessKey': 'authorization_context',
+    'AuthorizationContext': 'authorization_context',
+    'RpcKnownProducer': 'rpc_known_producer',
+    'JsonRpcResponseForRpcQueryResponseAndRpcQueryErrorResult': 'json_rpc_response_for_rpc_query_response_and_rpc_query_error',
+    'JsonRpcResponseForRpcQueryResponseAndRpcQueryErrorError': 'json_rpc_response_for_rpc_query_response_and_rpc_query_error',
+    'JsonRpcResponseForRpcQueryResponseAndRpcQueryError': 'json_rpc_response_for_rpc_query_response_and_rpc_query_error',
+    'FunctionArgs': 'function_args',
+    'ValidatorInfo': 'validator_info',
+    'JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesErrorResult': 'json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error',
+    'JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesErrorError': 'json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error',
+    'JsonRpcResponseForRpcStateChangesInBlockByTypeResponseAndRpcStateChangesError': 'json_rpc_response_for_rpc_state_changes_in_block_by_type_response_and_rpc_state_changes_error',
+    'RpcCallFunctionRequestBlockId': 'rpc_call_function_request',
+    'RpcCallFunctionRequestFinality': 'rpc_call_function_request',
+    'RpcCallFunctionRequestSyncCheckpoint': 'rpc_call_function_request',
+    'RpcCallFunctionRequest': 'rpc_call_function_request',
+    'JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkErrorResult': 'json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error',
+    'JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkErrorError': 'json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error',
+    'JsonRpcResponseForRpcCongestionLevelResponseAndRpcChunkError': 'json_rpc_response_for_rpc_congestion_level_response_and_rpc_chunk_error',
+    'JsonRpcRequestForBroadcastTxAsync': 'json_rpc_request_for_broadcast_tx_async',
+    'RpcLightClientNextBlockResponse': 'rpc_light_client_next_block_response',
+    'RpcStateChangesInBlockRequestBlockId': 'rpc_state_changes_in_block_request',
+    'RpcStateChangesInBlockRequestFinality': 'rpc_state_changes_in_block_request',
+    'RpcStateChangesInBlockRequestSyncCheckpoint': 'rpc_state_changes_in_block_request',
+    'RpcStateChangesInBlockRequest': 'rpc_state_changes_in_block_request',
+    'RpcViewAccessKeyListResponse': 'rpc_view_access_key_list_response',
+    'JsonRpcRequestForExperimentalSplitStorageInfo': 'json_rpc_request_for_experimental_split_storage_info',
+    'FunctionCallErrorWasmUnknownError': 'function_call_error',
+    'FunctionCallErrorCompilationError': 'function_call_error',
+    'FunctionCallErrorLinkErrorPayload': 'function_call_error',
+    'FunctionCallErrorLinkError': 'function_call_error',
+    'FunctionCallErrorMethodResolveError': 'function_call_error',
+    'FunctionCallErrorWasmTrap': 'function_call_error',
+    'FunctionCallErrorHostError': 'function_call_error',
+    'FunctionCallErrorExecutionError': 'function_call_error',
+    'FunctionCallError': 'function_call_error',
+    'JsonRpcRequestForBlockEffects': 'json_rpc_request_for_block_effects',
+    'Tier1ProxyView': 'tier1proxy_view',
+    'ErrorWrapperForRpcChunkErrorRequestValidationError': 'error_wrapper_for_rpc_chunk_error',
+    'ErrorWrapperForRpcChunkErrorHandlerError': 'error_wrapper_for_rpc_chunk_error',
+    'ErrorWrapperForRpcChunkErrorInternalError': 'error_wrapper_for_rpc_chunk_error',
+    'ErrorWrapperForRpcChunkError': 'error_wrapper_for_rpc_chunk_error',
+    'ValidatorStakeViewV2': 'validator_stake_view_v2',
+    'RpcViewAccessKeyListErrorUnknownBlockInfo': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorUnknownBlock': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorInvalidAccountInfo': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorInvalidAccount': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorUnknownAccountInfo': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorUnknownAccount': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorUninitializedAccountInfo': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorUninitializedAccount': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorTooManyAccessKeysInfo': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorTooManyAccessKeys': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorInternalErrorInfo': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListErrorInternalError': 'rpc_view_access_key_list_error',
+    'RpcViewAccessKeyListError': 'rpc_view_access_key_list_error',
+    'ChunkDistributionUris': 'chunk_distribution_uris',
+    'RuntimeConfigView': 'runtime_config_view',
+    'JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofErrorResult': 'json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofErrorError': 'json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error',
+    'JsonRpcResponseForRpcLightClientStateProofResponseAndRpcLightClientProofError': 'json_rpc_response_for_rpc_light_client_state_proof_response_and_rpc_light_client_proof_error',
+    'RpcPeerInfo': 'rpc_peer_info',
+    'SyncCheckpoint': 'sync_checkpoint',
+    'RpcLightClientChunkExecutionProofResponse': 'rpc_light_client_chunk_execution_proof_response',
+    'RangeOfUint64': 'range_of_uint64',
+    'JsonRpcRequestForGasPrice': 'json_rpc_request_for_gas_price',
+    'JsonRpcRequestForTx': 'json_rpc_request_for_tx',
+    'StoreKey': 'store_key',
+    'ReceiptView': 'receipt_view',
+    'JsonRpcRequestForExperimentalViewGasKeyList': 'json_rpc_request_for_experimental_view_gas_key_list',
+    'VMConfigView': 'vmconfig_view',
+    'ProtocolVersionCheckConfig': 'protocol_version_check_config',
 }
 
 def __getattr__(name: str):
