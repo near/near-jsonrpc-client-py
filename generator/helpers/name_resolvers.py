@@ -26,11 +26,8 @@ def to_constant_name(value: str) -> str:
             re.match(r'^[A-Z][a-zA-Z0-9]*$', value)
             or re.match(r'^[a-z][a-zA-Z0-9]*$', value)
     ):
-        return re.sub(
-            r'([a-z0-9])([A-Z])',
-            r'\1_\2',
-            value
-        ).upper()
+        s = re.sub(r'([A-Z]+)([A-Z][a-z])', r'\1_\2', value)
+        return re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', s).upper()
 
     else:
         s = re.sub(r'[^A-Za-z0-9]+', '_', value)
